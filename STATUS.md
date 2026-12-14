@@ -72,7 +72,7 @@ Badges can lag behind recent changes. Check the linked results before making rel
 
 ## Maintaining the dashboard
 
-From the ecosystem root, use these rforge commands in Claude Code:
+Run these commands in Claude Code from the ecosystem root. The three `/rforge:badges` commands require an unreleased version of rforge and are unavailable in v2.28.0.
 
 | Command | Purpose |
 |---|---|
