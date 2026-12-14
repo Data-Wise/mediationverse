@@ -1,37 +1,57 @@
 # Mediationverse Ecosystem Status
 
-> **The live CI/CD badge wall** for the ecosystem. This page is intentionally a
-> badge dashboard — per-package status, blockers, dependency order, and CRAN
-> sequence are **not** hand-maintained here (they drift).
+A quick overview of package maturity, releases, builds, and test coverage.
 
-**Last Updated**: 2026-11-17 — added the missingmed row (a core member since 0.1.1)
+For development progress and blockers, see each package’s `.STATUS` file. For ecosystem planning, see [mediation-planning](https://github.com/Data-Wise/mediation-planning).
 
-> 🩺 **Live health:** `cd ~/projects/r-packages && /rforge:status` (or `:thorough`).
-> Per-package status lives in each repo's `.STATUS` file.
->
-> 🗺️ **Planning & roadmap:** the ecosystem hub —
-> [`mediation-planning`](https://github.com/Data-Wise/mediation-planning)
-> (`PROJECT-HUB.md`, `ECOSYSTEM-MANIFEST.yaml`, `docs/ROADMAP.md`).
+<!-- rforge:badges start -->
+## Package status
 
----
+| Package | Lifecycle | CRAN | R-universe |
+| --- | --- | --- | --- |
+| [medfit](https://github.com/Data-Wise/medfit) | [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) | [![CRAN](https://www.r-pkg.org/badges/version/medfit)](https://CRAN.R-project.org/package=medfit) [![Checks](https://badges.cranchecks.info/worst/medfit.svg)](https://cran.r-project.org/web/checks/check_results_medfit.html) | [![R-universe](https://data-wise.r-universe.dev/badges/medfit)](https://data-wise.r-universe.dev/medfit) |
+| [mediationverse](https://github.com/Data-Wise/mediationverse) [![Repo Status](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip) | [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) | — | [![R-universe](https://data-wise.r-universe.dev/badges/mediationverse)](https://data-wise.r-universe.dev/mediationverse) |
+| [probmed](https://github.com/Data-Wise/probmed) [![Repo Status](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) | [![pmed() core: stable](https://img.shields.io/badge/pmed()%20core-stable-brightgreen.svg)](https://data-wise.github.io/probmed/articles/technical-note-validation.html) [![modern estimands: experimental](https://img.shields.io/badge/modern%20estimands-experimental-orange.svg)](https://data-wise.github.io/probmed/articles/modern-estimands.html#verification-status) | — | [![R-universe](https://data-wise.r-universe.dev/badges/probmed)](https://data-wise.r-universe.dev/probmed) |
+| [RMediation](https://github.com/Data-Wise/rmediation) | [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) | [![CRAN](https://www.r-pkg.org/badges/version/RMediation)](https://CRAN.R-project.org/package=RMediation) [![Checks](https://badges.cranchecks.info/worst/RMediation.svg)](https://cran.r-project.org/web/checks/check_results_RMediation.html) | [![R-universe](https://data-wise.r-universe.dev/badges/RMediation)](https://data-wise.r-universe.dev/RMediation) |
+| [medrobust](https://github.com/Data-Wise/medrobust) [![Repo Status](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) | [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) | — | [![R-universe](https://data-wise.r-universe.dev/badges/medrobust)](https://data-wise.r-universe.dev/medrobust) |
+| [medsim](https://github.com/Data-Wise/medsim) [![Repo Status](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) | [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) | — | [![R-universe](https://data-wise.r-universe.dev/badges/medsim)](https://data-wise.r-universe.dev/medsim) |
+| [missingmed](https://github.com/Data-Wise/missingmed) | [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) | — | [![R-universe](https://data-wise.r-universe.dev/badges/missingmed)](https://data-wise.r-universe.dev/missingmed) |
 
-## Package Status Overview
+## Development
 
-| Package | Lifecycle | Repo Status | Build | Website | R-hub | Coverage | CRAN |
-|---------|-----------|-------------|-------|---------|-------|----------|------|
-| [medfit](https://github.com/data-wise/medfit) | [![Lifecycle](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) | [![Repo Status](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip) | [![R-CMD-check](https://github.com/data-wise/medfit/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/data-wise/medfit/actions/workflows/R-CMD-check.yaml) | [![Website Status](https://github.com/data-wise/medfit/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/data-wise/medfit/actions/workflows/pkgdown.yaml) | [![R-hub](https://github.com/data-wise/medfit/actions/workflows/rhub.yaml/badge.svg)](https://github.com/data-wise/medfit/actions/workflows/rhub.yaml) | [![Codecov](https://codecov.io/gh/data-wise/medfit/graph/badge.svg)](https://codecov.io/gh/data-wise/medfit) | [![CRAN](https://img.shields.io/cran/v/medfit)](https://CRAN.R-project.org/package=medfit) |
-| [probmed](https://github.com/data-wise/probmed) | [![Lifecycle](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) | [![Repo Status](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) | [![R-CMD-check](https://github.com/data-wise/probmed/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/data-wise/probmed/actions/workflows/R-CMD-check.yaml) | [![Website Status](https://github.com/data-wise/probmed/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/data-wise/probmed/actions/workflows/pkgdown.yaml) | [![R-hub](https://github.com/data-wise/probmed/actions/workflows/rhub.yaml/badge.svg)](https://github.com/data-wise/probmed/actions/workflows/rhub.yaml) | [![Codecov](https://codecov.io/gh/data-wise/probmed/graph/badge.svg)](https://codecov.io/gh/data-wise/probmed) | [![CRAN](https://img.shields.io/cran/v/probmed)](https://CRAN.R-project.org/package=probmed) |
-| [RMediation](https://github.com/data-wise/rmediation) | [![Lifecycle](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) | [![Repo Status](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) | [![R-CMD-check](https://github.com/data-wise/rmediation/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/data-wise/rmediation/actions/workflows/R-CMD-check.yaml) | [![Website Status](https://github.com/data-wise/rmediation/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/data-wise/rmediation/actions/workflows/pkgdown.yaml) | [![R-hub](https://github.com/data-wise/rmediation/actions/workflows/rhub.yaml/badge.svg)](https://github.com/data-wise/rmediation/actions/workflows/rhub.yaml) | [![Codecov](https://codecov.io/gh/data-wise/rmediation/graph/badge.svg)](https://codecov.io/gh/data-wise/rmediation) | [![CRAN](https://img.shields.io/cran/v/RMediation)](https://CRAN.R-project.org/package=RMediation) |
-| [medrobust](https://github.com/data-wise/medrobust) | [![Lifecycle](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) | [![Repo Status](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip) | [![R-CMD-check](https://github.com/data-wise/medrobust/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/data-wise/medrobust/actions/workflows/R-CMD-check.yaml) | [![Website Status](https://github.com/data-wise/medrobust/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/data-wise/medrobust/actions/workflows/pkgdown.yaml) | [![R-hub](https://github.com/data-wise/medrobust/actions/workflows/rhub.yaml/badge.svg)](https://github.com/data-wise/medrobust/actions/workflows/rhub.yaml) | [![Codecov](https://codecov.io/gh/data-wise/medrobust/graph/badge.svg)](https://codecov.io/gh/data-wise/medrobust) | [![CRAN](https://img.shields.io/cran/v/medrobust)](https://CRAN.R-project.org/package=medrobust) |
-| [medsim](https://github.com/data-wise/medsim) | [![Lifecycle](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) | [![Repo Status](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip) | [![R-CMD-check](https://github.com/data-wise/medsim/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/data-wise/medsim/actions/workflows/R-CMD-check.yaml) | [![Website Status](https://github.com/data-wise/medsim/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/data-wise/medsim/actions/workflows/pkgdown.yaml) | [![R-hub](https://github.com/data-wise/medsim/actions/workflows/rhub.yaml/badge.svg)](https://github.com/data-wise/medsim/actions/workflows/rhub.yaml) | [![Codecov](https://codecov.io/gh/data-wise/medsim/graph/badge.svg)](https://codecov.io/gh/data-wise/medsim) | [![CRAN](https://img.shields.io/cran/v/medsim)](https://CRAN.R-project.org/package=medsim) |
-| [missingmed](https://github.com/data-wise/missingmed) | [![Lifecycle](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) | [![Repo Status](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip) | [![R-CMD-check](https://github.com/data-wise/missingmed/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/data-wise/missingmed/actions/workflows/R-CMD-check.yaml) | [![Website Status](https://github.com/data-wise/missingmed/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/data-wise/missingmed/actions/workflows/pkgdown.yaml) | [![R-hub](https://github.com/data-wise/missingmed/actions/workflows/rhub.yaml/badge.svg)](https://github.com/data-wise/missingmed/actions/workflows/rhub.yaml) | [![Codecov](https://codecov.io/gh/data-wise/missingmed/graph/badge.svg)](https://codecov.io/gh/data-wise/missingmed) | [![CRAN](https://img.shields.io/cran/v/missingmed)](https://CRAN.R-project.org/package=missingmed) |
-| [mediationverse](https://github.com/data-wise/mediationverse) | [![Lifecycle](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) | [![Repo Status](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip) | [![R-CMD-check](https://github.com/data-wise/mediationverse/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/data-wise/mediationverse/actions/workflows/R-CMD-check.yaml) | [![Website Status](https://github.com/data-wise/mediationverse/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/data-wise/mediationverse/actions/workflows/pkgdown.yaml) | [![R-hub](https://github.com/data-wise/mediationverse/actions/workflows/rhub.yaml/badge.svg)](https://github.com/data-wise/mediationverse/actions/workflows/rhub.yaml) | - | [![CRAN](https://img.shields.io/cran/v/mediationverse)](https://CRAN.R-project.org/package=mediationverse) |
+| Package | main | dev | Coverage |
+| --- | --- | --- | --- |
+| [medfit](https://github.com/Data-Wise/medfit) | [![main](https://img.shields.io/github/actions/workflow/status/Data-Wise/medfit/R-CMD-check.yaml?branch=main&event=push)](https://github.com/Data-Wise/medfit/actions/workflows/R-CMD-check.yaml?query=branch%3Amain) | Manual only | [![Coverage](https://codecov.io/gh/Data-Wise/medfit/branch/main/graph/badge.svg)](https://app.codecov.io/gh/Data-Wise/medfit) |
+| [mediationverse](https://github.com/Data-Wise/mediationverse) | [![main](https://img.shields.io/github/actions/workflow/status/Data-Wise/mediationverse/R-CMD-check.yaml?branch=main&event=push)](https://github.com/Data-Wise/mediationverse/actions/workflows/R-CMD-check.yaml?query=branch%3Amain) | [![dev](https://img.shields.io/github/actions/workflow/status/Data-Wise/mediationverse/R-CMD-check.yaml?branch=dev&event=push)](https://github.com/Data-Wise/mediationverse/actions/workflows/R-CMD-check.yaml?query=branch%3Adev) | — |
+| [probmed](https://github.com/Data-Wise/probmed) | PR/manual | Manual only | — |
+| [RMediation](https://github.com/Data-Wise/rmediation) | [![main](https://img.shields.io/github/actions/workflow/status/Data-Wise/rmediation/R-CMD-check.yaml?branch=main&event=push)](https://github.com/Data-Wise/rmediation/actions/workflows/R-CMD-check.yaml?query=branch%3Amain) | Manual only | [![Coverage](https://codecov.io/gh/Data-Wise/rmediation/branch/main/graph/badge.svg)](https://app.codecov.io/gh/Data-Wise/rmediation) |
+| [medrobust](https://github.com/Data-Wise/medrobust) | [![main](https://img.shields.io/github/actions/workflow/status/Data-Wise/medrobust/R-CMD-check.yaml?branch=main&event=push)](https://github.com/Data-Wise/medrobust/actions/workflows/R-CMD-check.yaml?query=branch%3Amain) | [![dev](https://img.shields.io/github/actions/workflow/status/Data-Wise/medrobust/R-CMD-check.yaml?branch=dev&event=push)](https://github.com/Data-Wise/medrobust/actions/workflows/R-CMD-check.yaml?query=branch%3Adev) | — |
+| [medsim](https://github.com/Data-Wise/medsim) | [![main](https://img.shields.io/github/actions/workflow/status/Data-Wise/medsim/R-CMD-check.yaml?branch=main&event=push)](https://github.com/Data-Wise/medsim/actions/workflows/R-CMD-check.yaml?query=branch%3Amain) | [![dev](https://img.shields.io/github/actions/workflow/status/Data-Wise/medsim/R-CMD-check.yaml?branch=dev&event=push)](https://github.com/Data-Wise/medsim/actions/workflows/R-CMD-check.yaml?query=branch%3Adev) | [![Coverage](https://codecov.io/gh/Data-Wise/medsim/branch/main/graph/badge.svg)](https://app.codecov.io/gh/Data-Wise/medsim) |
+| [missingmed](https://github.com/Data-Wise/missingmed) | [![main](https://img.shields.io/github/actions/workflow/status/Data-Wise/missingmed/check.yml?branch=main&event=push)](https://github.com/Data-Wise/missingmed/actions/workflows/check.yml?query=branch%3Amain) | [![dev](https://img.shields.io/github/actions/workflow/status/Data-Wise/missingmed/check.yml?branch=dev&event=push)](https://github.com/Data-Wise/missingmed/actions/workflows/check.yml?query=branch%3Adev) | — |
+<!-- rforge:badges end -->
 
----
+## How to read the dashboard
+
+| Column | Meaning |
+|---|---|
+| Lifecycle | Package or component maturity |
+| CRAN | Published version and CRAN check results |
+| R-universe | Available development version |
+| main / dev | Branch-specific automated checks |
+| Coverage | Codecov coverage for the production branch |
+
+- **PR/manual** — Checks run on eligible pull requests or by request.
+- **Manual only** — Checks run by request.
+- **—** — No eligible badge.
+- **Site build** — Website build history.
+- **R-hub history** — Previous manual platform checks.
+
+Badges can lag behind recent changes. Check the linked results before making release decisions.
 
 ## Quick Links
 
 ### Package Websites
+
 - [medfit](https://data-wise.github.io/medfit/)
 - [probmed](https://data-wise.github.io/probmed/)
 - [RMediation](https://data-wise.github.io/rmediation/)
@@ -41,89 +61,32 @@
 - [mediationverse](https://data-wise.github.io/mediationverse/)
 
 ### GitHub Actions
-- [medfit workflows](https://github.com/data-wise/medfit/actions)
-- [probmed workflows](https://github.com/data-wise/probmed/actions)
-- [RMediation workflows](https://github.com/data-wise/rmediation/actions)
-- [medrobust workflows](https://github.com/data-wise/medrobust/actions)
-- [medsim workflows](https://github.com/data-wise/medsim/actions)
-- [missingmed workflows](https://github.com/data-wise/missingmed/actions)
-- [mediationverse workflows](https://github.com/data-wise/mediationverse/actions)
 
-### Code Coverage
-- [medfit on Codecov](https://codecov.io/gh/data-wise/medfit)
-- [medrobust on Codecov](https://codecov.io/gh/data-wise/medrobust)
+- [medfit workflows](https://github.com/data-wise/medfit/actions) · [Site build](https://github.com/Data-Wise/medfit/actions/workflows/pkgdown.yaml) · [R-hub history](https://github.com/Data-Wise/medfit/actions/workflows/rhub.yaml)
+- [probmed workflows](https://github.com/data-wise/probmed/actions) · [Site build](https://github.com/Data-Wise/probmed/actions/workflows/pkgdown.yaml) · [R-hub history](https://github.com/Data-Wise/probmed/actions/workflows/rhub.yaml)
+- [RMediation workflows](https://github.com/data-wise/rmediation/actions) · [Site build](https://github.com/Data-Wise/rmediation/actions/workflows/pkgdown.yaml) · [R-hub history](https://github.com/Data-Wise/rmediation/actions/workflows/rhub.yaml)
+- [medrobust workflows](https://github.com/data-wise/medrobust/actions) · [Site build](https://github.com/Data-Wise/medrobust/actions/workflows/pkgdown.yaml) · [R-hub history](https://github.com/Data-Wise/medrobust/actions/workflows/rhub.yaml)
+- [medsim workflows](https://github.com/data-wise/medsim/actions) · [Site build](https://github.com/Data-Wise/medsim/actions/workflows/pkgdown.yaml) · [R-hub history](https://github.com/Data-Wise/medsim/actions/workflows/rhub.yaml)
+- [missingmed workflows](https://github.com/data-wise/missingmed/actions) · [Site build](https://github.com/Data-Wise/missingmed/actions/workflows/pkgdown.yaml)
+- [mediationverse workflows](https://github.com/data-wise/mediationverse/actions) · [Site build](https://github.com/Data-Wise/mediationverse/actions/workflows/pkgdown.yaml) · [R-hub history](https://github.com/Data-Wise/mediationverse/actions/workflows/rhub.yaml)
 
----
+## Maintaining the dashboard
 
-## Standard Badge Template
+From the ecosystem root, use these rforge commands in Claude Code:
 
-All packages should use this badge order in their README.md:
+| Command | Purpose |
+|---|---|
+| `/rforge:badges --eco` | Audit all packages offline |
+| `/rforge:badges --eco --live` | Verify current external evidence |
+| `/rforge:badges --eco --sync` | Preview dashboard changes |
+| `/rforge:status` | Review development progress |
+| `/rforge:release` | Plan CRAN submission order |
 
-```markdown
-<!-- badges: start -->
-[![Lifecycle: {status}](https://img.shields.io/badge/lifecycle-{status}-{color}.svg)](https://lifecycle.r-lib.org/articles/stages.html#{status})
-[![Repo Status](https://www.repostatus.org/badges/latest/{status}.svg)](https://www.repostatus.org/#{status})
-[![CRAN status](https://img.shields.io/cran/v/{package})](https://CRAN.R-project.org/package={package})
-[![R-CMD-check](https://github.com/data-wise/{package}/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/data-wise/{package}/actions/workflows/R-CMD-check.yaml)
-[![pkgdown](https://github.com/data-wise/{package}/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/data-wise/{package}/actions/workflows/pkgdown.yaml)
-[![Codecov](https://codecov.io/gh/data-wise/{package}/graph/badge.svg)](https://codecov.io/gh/data-wise/{package})
-<!-- badges: end -->
-```
+Review the preview before applying changes. Keep manual notes outside the generated tables.
 
-### Lifecycle Options
-- `experimental` (orange) - Under active development
-- `stable` (green) - Ready for production use
-- `deprecated` (orange) - No longer recommended
-- `superseded` (blue) - Replaced by newer package
-
-### Repo Status Options
-- `wip` - Work in Progress
-- `active` - Active development
-- `inactive` - Not actively maintained
-- `unsupported` - No longer supported
-
----
-
-## Current Issues & Per-Package Status
-
-Not tracked here — it drifts. Two sources of truth:
-
-- **Live status / blockers / progress:** `cd ~/projects/r-packages && /rforge:status`
-  (reads each package's `.STATUS`). For the full rollup incl. dependency order and
-  CRAN sequence: `/rforge:thorough`.
-- **Cross-package tasks & roadmap:** the hub —
-  [`mediation-planning/TODOS.md`](https://github.com/Data-Wise/mediation-planning/blob/main/TODOS.md)
-  and [`docs/ROADMAP.md`](https://github.com/Data-Wise/mediation-planning/blob/main/docs/ROADMAP.md).
-
----
-
-## Monitoring Best Practices
-
-1. **Check this page weekly** for build failures
-2. **Badge colors indicate status**:
-   - 🟢 Green = Passing
-   - 🔴 Red = Failing
-   - 🟡 Orange = Warning/In Progress
-3. **Click badges** to see detailed workflow logs
-4. **Priority**: Fix red badges before release
-5. **Expected failures**: Some packages may fail until dependencies published
-
----
-
-## Release Readiness
-
-Per-package CRAN gate and ecosystem submission order are automated — don't track
-them by hand here:
-
-```bash
-cd ~/projects/r-packages
-/rforge:r:cran-prep    # per-package gate: document→lint→spell→urlcheck→test→coverage→check→revdep
-/rforge:release        # dependency-ordered ecosystem CRAN submission sequence
-```
-
----
+For release preparation, run `/rforge:r:cran-prep` from the individual package directory. CRAN submission requires separate maintainer approval.
 
 ## Contact
 
-**Maintainer**: Davood Tofighi (dtofighi@gmail.com)
-**ORCID**: [0000-0001-8523-7776](https://orcid.org/0000-0001-8523-7776)
+**Maintainer:** Davood Tofighi (dtofighi@gmail.com)\
+**ORCID:** [0000-0001-8523-7776](https://orcid.org/0000-0001-8523-7776)
