@@ -47,7 +47,7 @@ mediationverse_citations()
 #> ── medfit ──
 #> 
 #> Tofighi D (2026). _medfit: Infrastructure for Mediation Model Fitting
-#> and Extraction_. R package version 0.19.0,
+#> and Extraction_. R package version 0.22.2,
 #> <https://data-wise.github.io/medfit/>.
 #> 
 #> MacKinnon D, Lockwood C, Williams J (2004). “Confidence Limits for the
@@ -73,8 +73,8 @@ mediationverse_citations()
 #> ── probmed ──
 #> 
 #> Tofighi D (2026). _probmed: Probabilistic Effect Sizes for Causal
-#> Mediation Analysis_. R package version 0.4.1, commit
-#> ab411df7f083e169dd4b56f264e867e4fd51e1c4,
+#> Mediation Analysis_. R package version 0.4.2, commit
+#> 3cb0619d6fe019c51a54dfc5141fe897edf8a147,
 #> <https://github.com/Data-Wise/probmed>.
 #> ── medrobust ──
 #> 
@@ -87,8 +87,8 @@ mediationverse_citations()
 #> ── medsim ──
 #> 
 #> Tofighi D (2026). _medsim: Simulation Infrastructure for Mediation
-#> Analysis_. R package version 0.6.0, commit
-#> 0caced58c78b72e5d47c68c1261709ec974e219a,
+#> Analysis_. R package version 0.7.0, commit
+#> 0f8492e0620f1d6932b19319fd94730a7df3453b,
 #> <https://github.com/Data-Wise/medsim>.
 #> ℹ No citation available for: RMediation
 #> ℹ Not installed: missingmed
@@ -103,7 +103,7 @@ mediationverse_citations(style = "bibtex")
 #>   title = {{medfit}: Infrastructure for Mediation Model Fitting and Extraction},
 #>   author = {Davood Tofighi},
 #>   year = {2026},
-#>   note = {R package version 0.19.0},
+#>   note = {R package version 0.22.2},
 #>   url = {https://data-wise.github.io/medfit/},
 #> }
 #> 
@@ -156,7 +156,7 @@ mediationverse_citations(style = "bibtex")
 #>   title = {probmed: Probabilistic Effect Sizes for Causal Mediation Analysis},
 #>   author = {Davood Tofighi},
 #>   year = {2026},
-#>   note = {R package version 0.4.1, commit ab411df7f083e169dd4b56f264e867e4fd51e1c4},
+#>   note = {R package version 0.4.2, commit 3cb0619d6fe019c51a54dfc5141fe897edf8a147},
 #>   url = {https://github.com/Data-Wise/probmed},
 #> }
 #> ── medrobust ──
@@ -183,7 +183,7 @@ mediationverse_citations(style = "bibtex")
 #>   title = {medsim: Simulation Infrastructure for Mediation Analysis},
 #>   author = {Davood Tofighi},
 #>   year = {2026},
-#>   note = {R package version 0.6.0, commit 0caced58c78b72e5d47c68c1261709ec974e219a},
+#>   note = {R package version 0.7.0, commit 0f8492e0620f1d6932b19319fd94730a7df3453b},
 #>   url = {https://github.com/Data-Wise/medsim},
 #> }
 #> ℹ No citation available for: RMediation
