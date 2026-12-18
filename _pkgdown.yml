@@ -2,7 +2,7 @@ url: https://Data-Wise.github.io/mediationverse/
 
 template:
   bootstrap: 5
-  bootswatch: litera
+  light-switch: true
   bslib:
     # Consistent academic blue across ecosystem
     primary: "#0054AD"
@@ -12,7 +12,7 @@ template:
     base_font: { google: "Inter" }
     heading_font: { google: "Montserrat" }
     code_font: { google: "Fira Code" }
-    font-size-base: 0.925rem
+    font-size-base: 1rem
 
 home:
   title: "mediationverse: Ecosystem for Mediation Analysis in R"
@@ -33,11 +33,12 @@ home:
 logo:
   image: man/figures/logo.png
   align: right
+  width: 155px
 
 navbar:
   structure:
     left:  [start, reference, articles]
-    right: [search, github]
+    right: [search, github, lightswitch]
   components:
     start:
       text: Get started
