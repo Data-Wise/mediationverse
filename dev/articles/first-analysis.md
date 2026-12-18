@@ -132,11 +132,11 @@ if (requireNamespace("probmed", quietly = TRUE)) {
     ====================================
 
     Estimate: 0.55
-    95% CI: [ 0.519 ,  0.58 ]
+    95% CI: [ 0.521 ,  0.58 ]
 
-    Indirect Effect (Product of Coefficients):
-    Estimate: 0.205
-    95% CI: [ 0.0898 ,  0.33 ]
+    Product of Coefficients (fitted scales):
+    Estimate: 0.206
+    95% CI: [ 0.0967 ,  0.338 ]
 
     Inference: parametric_bootstrap
     Bootstrap samples: 1000
@@ -144,8 +144,8 @@ if (requireNamespace("probmed", quietly = TRUE)) {
     Treatment contrast: X = 1 vs. X* = 0
 
     Interpretation:
-      P(Y(1, M(1)) > Y(1, M(0))) = 0.55
-      P that the mediator shift (M(0) -> M(1)) leaves a random individual better off, holding X = 1.
+      Compare Y(1, M(1)) with Y(1, M(0)).
+      P_med = P(first outcome is higher) + 0.5 * P(tie).
 
 ## Where to go next
 

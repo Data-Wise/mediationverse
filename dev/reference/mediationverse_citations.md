@@ -47,7 +47,7 @@ mediationverse_citations()
 #> ── medfit ──
 #> 
 #> Tofighi D (2026). _medfit: Infrastructure for Mediation Model Fitting
-#> and Extraction_. R package version 0.22.2,
+#> and Extraction_. R package version 0.24.2,
 #> <https://data-wise.github.io/medfit/>.
 #> 
 #> MacKinnon D, Lockwood C, Williams J (2004). “Confidence Limits for the
@@ -73,8 +73,8 @@ mediationverse_citations()
 #> ── probmed ──
 #> 
 #> Tofighi D (2026). _probmed: Probabilistic Effect Sizes for Causal
-#> Mediation Analysis_. R package version 0.4.2, commit
-#> 3cb0619d6fe019c51a54dfc5141fe897edf8a147,
+#> Mediation Analysis_. R package version 0.6.1, commit
+#> b51ea219f26f6a650bdf4a62156203da8ac7911a,
 #> <https://github.com/Data-Wise/probmed>.
 #> ── medrobust ──
 #> 
@@ -103,7 +103,7 @@ mediationverse_citations(style = "bibtex")
 #>   title = {{medfit}: Infrastructure for Mediation Model Fitting and Extraction},
 #>   author = {Davood Tofighi},
 #>   year = {2026},
-#>   note = {R package version 0.22.2},
+#>   note = {R package version 0.24.2},
 #>   url = {https://data-wise.github.io/medfit/},
 #> }
 #> 
@@ -156,7 +156,7 @@ mediationverse_citations(style = "bibtex")
 #>   title = {probmed: Probabilistic Effect Sizes for Causal Mediation Analysis},
 #>   author = {Davood Tofighi},
 #>   year = {2026},
-#>   note = {R package version 0.4.2, commit 3cb0619d6fe019c51a54dfc5141fe897edf8a147},
+#>   note = {R package version 0.6.1, commit b51ea219f26f6a650bdf4a62156203da8ac7911a},
 #>   url = {https://github.com/Data-Wise/probmed},
 #> }
 #> ── medrobust ──
