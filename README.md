@@ -129,7 +129,7 @@ The mediationverse uses **selective loading**: only the foundation package (`med
 
 ```r
 library(mediationverse)
-#> ── Attaching mediationverse 0.2.0 ──
+#> ── Attaching mediationverse 0.5.0 ──
 #> ✔ medfit 0.24.2 (foundation package)
 #> ℹ Use library(RMediation) for DOP/MBCO inference
 #> ──────────────────────────────────────────────────────

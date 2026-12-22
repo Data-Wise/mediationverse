@@ -102,7 +102,7 @@ options(mediationverse.quiet = TRUE)  # silence the banner (e.g. in ~/.Rprofile)
 This attaches medfit and displays helpful information:
 
 ```
-── Attaching mediationverse 0.2.0 ──
+── Attaching mediationverse 0.5.0 ──
 ✔ medfit 0.24.2 (foundation package)
 ℹ Use library(probmed) for P_med effect size
 ℹ Use library(RMediation) for DOP/MBCO inference
