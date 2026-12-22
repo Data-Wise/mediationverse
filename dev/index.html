@@ -120,7 +120,7 @@
 </h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Install mediationverse (it requires medfit &gt;= 0.5.0, installed from GitHub via</span></span>
-<span><span class="co"># Remotes: CRAN's 0.3.2 predates result-changing fixes), plus RMediation (opt-in: it</span></span>
+<span><span class="co"># Remotes: CRAN has 0.21.3, GitHub has 0.24.2), plus RMediation (opt-in: it</span></span>
 <span><span class="co"># is not installed automatically with mediationverse)</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Data-Wise/mediationverse"</span>, <span class="st">"RMediation"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -186,8 +186,8 @@
 <h3 id="from-github-development">From GitHub (development)<a class="anchor" aria-label="anchor" href="#from-github-development"></a>
 </h3>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install via pak. medfit is installed from GitHub (listed in Remotes) because</span></span>
-<span><span class="co"># CRAN's 0.3.2 predates result-changing fixes in 0.5.0.</span></span>
+<code class="sourceCode R"><span><span class="co"># Install via pak. medfit is installed from GitHub (listed in Remotes): CRAN has</span></span>
+<span><span class="co"># 0.21.3, and later releases (0.24.2) are GitHub only.</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"Data-Wise/mediationverse"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -207,8 +207,8 @@
 <p>The mediationverse uses <strong>selective loading</strong>: only the foundation package (<code>medfit</code>) is loaded by default. Load other packages as needed for your analysis.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://Data-Wise.github.io/mediationverse/">mediationverse</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; ── Attaching mediationverse 0.2.0 ──</span></span>
-<span><span class="co">#&gt; ✔ medfit 0.3.2 (foundation package)</span></span>
+<span><span class="co">#&gt; ── Attaching mediationverse 0.5.0 ──</span></span>
+<span><span class="co">#&gt; ✔ medfit 0.24.2 (foundation package)</span></span>
 <span><span class="co">#&gt; ℹ Use library(RMediation) for DOP/MBCO inference</span></span>
 <span><span class="co">#&gt; ──────────────────────────────────────────────────────</span></span>
 <span></span>
@@ -320,7 +320,7 @@ medci()        bootstrap_mediation()
 <div class="section level4">
 <h4 id="medfit-foundation-infrastructure">medfit: Foundation Infrastructure<a class="anchor" aria-label="anchor" href="#medfit-foundation-infrastructure"></a>
 </h4>
-<p><strong>Purpose</strong>: Unified S7-based infrastructure for mediation analysis <strong>Status</strong>: Phase 4 in progress <strong>Provides</strong>: - S7 classes (<code>MediationData</code>, <code>SerialMediationData</code>, <code>BootstrapResult</code>) - Model extraction from lm/glm/lavaan - Bootstrap inference (parametric, nonparametric, plugin) - Type-safe data structures</p>
+<p><strong>Purpose</strong>: Unified S7-based infrastructure for mediation analysis <strong>Status</strong>: CRAN 0.21.3 (2026-11-28); GitHub release 0.24.2 (2026-12-18), later releases GitHub only; 0.25.0 in preparation (<code><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">AIC()</a></code>/<code><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">BIC()</a></code> and <code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code> for native two-level fits) <strong>Provides</strong>: - S7 classes: <code>MediationData</code>, <code>InteractionMediationData</code>, <code>SerialMediationData</code>, <code>ParallelMediationData</code>, <code>JointMediationData</code>, <code>ClusterMediationData</code>, <code>TwoLevelMediationData</code>, <code>TwoLevelParallelMediationData</code>, <code>SEMFit</code>, <code>BootstrapResult</code> - Engines: <code>glm</code>, <code>lmer</code> (cluster-level treatment), <code>regmedint</code>, and <code>sem</code>, medfit’s own ML SEM (latent mediators, linear and nonlinear constraints, estimators MLR, MLF, MLM, MLMV and MLMVS, <code>mbco_sem()</code>, <code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code>) - Native two-level fits with <code>fit_sem(cluster = )</code> (experimental), with cluster-robust SEs - Bounded FIML (numerically verified, not statistically admitted) - Model extraction from lm/glm/lmer/lavaan; bootstrap inference (parametric, nonparametric, plugin)</p>
 <p><strong>Links</strong>: <a href="https://data-wise.github.io/medfit/" class="external-link">Website</a> | <a href="https://github.com/data-wise/medfit" class="external-link">GitHub</a> | <a href="https://github.com/data-wise/medfit/issues" class="external-link">Issues</a></p>
 </div>
 <div class="section level4">
@@ -417,7 +417,7 @@ medci()        bootstrap_mediation()
 </h2>
 <p>If you use packages from the mediationverse in your research, please cite the individual packages:</p>
 <pre><code>Tofighi, D. (2026). medfit: Infrastructure for Mediation Model Fitting and
-Extraction. R package version 0.3.2. https://CRAN.R-project.org/package=medfit
+Extraction. R package version 0.24.2. https://github.com/Data-Wise/medfit
 
 Tofighi, D., &amp; MacKinnon, D. P. (2011). RMediation: An R package for
 mediation analysis confidence intervals. Behavior Research Methods, 43,

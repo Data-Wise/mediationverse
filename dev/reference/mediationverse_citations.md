@@ -73,8 +73,8 @@ mediationverse_citations()
 #> ── probmed ──
 #> 
 #> Tofighi D (2026). _probmed: Probabilistic Effect Sizes for Causal
-#> Mediation Analysis_. R package version 0.6.1, commit
-#> b51ea219f26f6a650bdf4a62156203da8ac7911a,
+#> Mediation Analysis_. R package version 0.7.0, commit
+#> 8877976d0122ae39426a0bfe7569502cc1e5f324,
 #> <https://github.com/Data-Wise/probmed>.
 #> ── medrobust ──
 #> 
@@ -156,7 +156,7 @@ mediationverse_citations(style = "bibtex")
 #>   title = {probmed: Probabilistic Effect Sizes for Causal Mediation Analysis},
 #>   author = {Davood Tofighi},
 #>   year = {2026},
-#>   note = {R package version 0.6.1, commit b51ea219f26f6a650bdf4a62156203da8ac7911a},
+#>   note = {R package version 0.7.0, commit 8877976d0122ae39426a0bfe7569502cc1e5f324},
 #>   url = {https://github.com/Data-Wise/probmed},
 #> }
 #> ── medrobust ──

@@ -79,7 +79,7 @@ mediationverse_sitrep()
 #> ── Core packages ──
 #> 
 #> ✔ medfit 0.24.2 (from GitHub) [recommended: GitHub]
-#> ✔ probmed 0.6.1 (from GitHub) [recommended: GitHub]
+#> ✔ probmed 0.7.0 (from GitHub) [recommended: GitHub]
 #> ✔ RMediation 1.11.3 (from CRAN) [recommended: CRAN]
 #> ✔ medrobust 0.4.4 (from GitHub) [recommended: GitHub]
 #> ✔ medsim 0.7.0 (from GitHub) [recommended: GitHub]
@@ -102,7 +102,7 @@ mediationverse_sitrep(checks = TRUE)
 #> ── Core packages ──
 #> 
 #> ✔ medfit 0.24.2 (from GitHub) [recommended: GitHub]
-#> ✔ probmed 0.6.1 (from GitHub) [recommended: GitHub]
+#> ✔ probmed 0.7.0 (from GitHub) [recommended: GitHub]
 #> ✔ RMediation 1.11.3 (from CRAN) [recommended: CRAN]
 #> ✔ medrobust 0.4.4 (from GitHub) [recommended: GitHub]
 #> ✔ medsim 0.7.0 (from GitHub) [recommended: GitHub]

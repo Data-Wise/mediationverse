@@ -116,7 +116,7 @@
 <span><span class="co"># Or with remotes</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"data-wise/mediationverse"</span><span class="op">)</span></span></code></pre></div>
 </div>
-<p>This installs <code>medfit</code> from GitHub (it is listed in <code>Remotes:</code>, because CRAN’s 0.3.2 predates result-changing fixes in 0.5.0). <code>RMediation</code> is optional and not installed automatically: <code>install.packages("RMediation")</code>. <code>probmed</code>, <code>medrobust</code>, <code>medsim</code>, and <code>missingmed</code> are not on CRAN yet — install them individually as needed:</p>
+<p>This installs <code>medfit</code> from GitHub (it is listed in <code>Remotes:</code>, because CRAN has 0.21.3 and later releases, such as 0.24.2, are GitHub only). <code>RMediation</code> is optional and not installed automatically: <code>install.packages("RMediation")</code>. <code>probmed</code>, <code>medrobust</code>, <code>medsim</code>, and <code>missingmed</code> are not on CRAN yet — install them individually as needed:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
@@ -157,8 +157,8 @@
 <span><span class="fu"><a href="../reference/mediationverse_attach_all.html">mediationverse_attach_all</a></span><span class="op">(</span><span class="op">)</span>      <span class="co"># attach every installed member at once</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>mediationverse.quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># silence the banner (e.g. in ~/.Rprofile)</span></span></code></pre></div>
 <p>This attaches medfit and displays helpful information:</p>
-<pre><code>── Attaching mediationverse 0.2.0 ──
-✔ medfit 0.3.2 (foundation package)
+<pre><code>── Attaching mediationverse 0.5.0 ──
+✔ medfit 0.24.2 (foundation package)
 ℹ Use library(probmed) for P_med effect size
 ℹ Use library(RMediation) for DOP/MBCO inference
 ℹ Use library(medrobust) for sensitivity analysis
