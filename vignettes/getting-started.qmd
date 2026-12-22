@@ -42,8 +42,8 @@ pak::pak("data-wise/mediationverse")
 remotes::install_github("data-wise/mediationverse")
 ```
 
-This installs `medfit` from GitHub (it is listed in `Remotes:`, because CRAN's 0.3.2 predates
-result-changing fixes in 0.5.0).
+This installs `medfit` from GitHub (it is listed in `Remotes:`, because CRAN has 0.21.3 and
+later releases, such as 0.24.2, are GitHub only).
 `RMediation` is optional and not installed automatically: `install.packages("RMediation")`.
 `probmed`, `medrobust`, `medsim`, and `missingmed` are not on CRAN yet — install them
 individually as needed:
@@ -103,7 +103,7 @@ This attaches medfit and displays helpful information:
 
 ```
 ── Attaching mediationverse 0.2.0 ──
-✔ medfit 0.3.2 (foundation package)
+✔ medfit 0.24.2 (foundation package)
 ℹ Use library(probmed) for P_med effect size
 ℹ Use library(RMediation) for DOP/MBCO inference
 ℹ Use library(medrobust) for sensitivity analysis
