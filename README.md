@@ -41,7 +41,7 @@ The **mediationverse** is a collection of R packages for mediation analysis, pro
 
 ```r
 # Install mediationverse (it requires medfit >= 0.5.0, installed from GitHub via
-# Remotes: CRAN's 0.3.2 predates result-changing fixes), plus RMediation (opt-in: it
+# Remotes: CRAN has 0.21.3, GitHub has 0.24.2), plus RMediation (opt-in: it
 # is not installed automatically with mediationverse)
 pak::pak(c("Data-Wise/mediationverse", "RMediation"))
 
@@ -109,8 +109,8 @@ install.packages(
 ### From GitHub (development)
 
 ```r
-# Install via pak. medfit is installed from GitHub (listed in Remotes) because
-# CRAN's 0.3.2 predates result-changing fixes in 0.5.0.
+# Install via pak. medfit is installed from GitHub (listed in Remotes): CRAN has
+# 0.21.3, and later releases (0.24.2) are GitHub only.
 pak::pak("Data-Wise/mediationverse")
 ```
 
@@ -129,8 +129,8 @@ The mediationverse uses **selective loading**: only the foundation package (`med
 
 ```r
 library(mediationverse)
-#> ── Attaching mediationverse 0.2.0 ──
-#> ✔ medfit 0.3.2 (foundation package)
+#> ── Attaching mediationverse 0.5.0 ──
+#> ✔ medfit 0.24.2 (foundation package)
 #> ℹ Use library(RMediation) for DOP/MBCO inference
 #> ──────────────────────────────────────────────────────
 
@@ -231,12 +231,13 @@ medci()        bootstrap_mediation()
 
 #### medfit: Foundation Infrastructure
 **Purpose**: Unified S7-based infrastructure for mediation analysis
-**Status**: Phase 4 in progress
+**Status**: CRAN 0.21.3 (2026-11-28); GitHub release 0.24.2 (2026-12-18), later releases GitHub only; 0.25.0 in preparation (`AIC()`/`BIC()` and `anova()` for native two-level fits)
 **Provides**:
-- S7 classes (`MediationData`, `SerialMediationData`, `BootstrapResult`)
-- Model extraction from lm/glm/lavaan
-- Bootstrap inference (parametric, nonparametric, plugin)
-- Type-safe data structures
+- S7 classes: `MediationData`, `InteractionMediationData`, `SerialMediationData`, `ParallelMediationData`, `JointMediationData`, `ClusterMediationData`, `TwoLevelMediationData`, `TwoLevelParallelMediationData`, `SEMFit`, `BootstrapResult`
+- Engines: `glm`, `lmer` (cluster-level treatment), `regmedint`, and `sem`, medfit's own ML SEM (latent mediators, linear and nonlinear constraints, estimators MLR, MLF, MLM, MLMV and MLMVS, `mbco_sem()`, `anova()`)
+- Native two-level fits with `fit_sem(cluster = )` (experimental), with cluster-robust SEs
+- Bounded FIML (numerically verified, not statistically admitted)
+- Model extraction from lm/glm/lmer/lavaan; bootstrap inference (parametric, nonparametric, plugin)
 
 **Links**: [Website](https://data-wise.github.io/medfit/) | [GitHub](https://github.com/data-wise/medfit) | [Issues](https://github.com/data-wise/medfit/issues)
 
@@ -303,7 +304,7 @@ If you use packages from the mediationverse in your research, please cite the in
 
 ```
 Tofighi, D. (2026). medfit: Infrastructure for Mediation Model Fitting and
-Extraction. R package version 0.3.2. https://CRAN.R-project.org/package=medfit
+Extraction. R package version 0.24.2. https://github.com/Data-Wise/medfit
 
 Tofighi, D., & MacKinnon, D. P. (2011). RMediation: An R package for
 mediation analysis confidence intervals. Behavior Research Methods, 43,
