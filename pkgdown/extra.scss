@@ -1,3 +1,4 @@
+/* >>> yazd-standard v1 (do not edit) */
 /* Yazd colors for navigation and the homepage sidebar. */
 $yz-indigo: #1D1946;
 $yz-teal: #0b5d5e;
@@ -208,12 +209,38 @@ html[data-bs-theme="dark"] .template-home .home-hero { background: var(--yz-pane
 }
 .next-action { border-left: 4px solid var(--yz-action-bar); padding: 0.4rem 0.8rem; margin: 1.5rem 0; background: var(--yz-action); }
 
-/* Hub-local: classes the mediationverse articles use that medfit's stylesheet does not define, in the Yazd tokens. */
-.tldr { border-left: 4px solid var(--yz-link); background: var(--yz-panel); padding: 0.75rem 1rem; margin: 1rem 0 1.5rem;
-  border-radius: 0 4px 4px 0; }
-.tldr > :last-child { margin-bottom: 0; }
-.time-line { font-size: 0.85rem; color: var(--yz-muted); margin: 0 0 1rem; }
+/* Standard: the badge standard keeps its two rows as <p class="package-badges"> (rforge reads that markup),
+   so the flex rule above, written for a div wrapper, is repeated for the paragraph form. */
+.template-home p.package-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0 0.35rem; }
+.template-home p.package-badges strong { flex: 0 0 100%; font-size: 0.8rem; color: var(--yz-muted); }
+.template-home p.package-badges br { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+/* <<< yazd-standard v1 */
+/* >>> package-local */
+/* Classes the mediationverse articles use that the shared core does not define, in the Yazd tokens. */
+.tldr { border-left: 4px solid var(--yz-link); background: var(--yz-panel); padding: 0.75rem 1rem; margin: 1rem 0 1.5rem;
+  border-radius: 0 4px 4px 0; }
+.tldr > :last-child { margin-bottom: 0; }
+.time-line { font-size: 0.85rem; color: var(--yz-muted); margin: 0 0 1rem; }
+.time-line > :last-child { margin-bottom: 0; }
+/* Release / Dev switch in the navbar, the same pattern as medfit's. */
+.site-switch { display: inline-flex; margin-inline: 0.5rem; border: 1px solid $yz-ochre; border-radius: 4px; }
+.site-switch a { color: $yz-ivory; background-color: $yz-indigo; min-height: 24px; padding: 0.1rem 0.5rem;
+  font-size: 0.8rem; line-height: 1.5rem; text-decoration: none; }
+.site-switch a + a { border-left: 1px solid $yz-ochre; }
+.site-switch a:hover, .site-switch a:focus { color: #fff; background-color: $yz-teal; text-decoration: underline; }
+.site-switch a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* On phones the long package name, version, switch and menu button do not fit one line, and a two-line navbar covers the
+   page title. Drop the version there (it is also in the footer). */
+@media (max-width: 575.98px) {
+  .navbar small.nav-text { display: none; }
+  .site-switch { margin-inline: auto 0.5rem; }
+  .site-switch a { padding-inline: 0.35rem; }
+  .navbar .navbar-brand { margin-right: 0.25rem; }
+}
+@media (max-width: 359.98px) { .navbar .navbar-brand { font-size: 1rem; } .site-switch a { font-size: 0.75rem; } }
+/* <<< package-local */

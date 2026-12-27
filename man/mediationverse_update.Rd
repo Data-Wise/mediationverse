@@ -42,8 +42,8 @@ falls back to \code{remotes::install_github()} for GitHub packages and
 Package sources:
 \itemize{
 \item \strong{mediationverse}: GitHub (data-wise/mediationverse)
-\item \strong{medfit}: GitHub (data-wise/medfit) — CRAN has 0.3.2, which predates two
-result-changing fixes in 0.5.0 (serial \code{te()}/\code{pm()} and \code{confint(parm = "paths")})
+\item \strong{medfit}: GitHub (data-wise/medfit); GitHub releases can be newer than
+the CRAN release
 \item \strong{probmed}: GitHub (data-wise/probmed)
 \item \strong{RMediation}: CRAN
 \item \strong{medrobust}: GitHub (data-wise/medrobust)
