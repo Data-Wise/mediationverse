@@ -62,7 +62,8 @@ Package sources:
 
 - **probmed**: GitHub (data-wise/probmed)
 
-- **RMediation**: CRAN
+- **RMediation**: CRAN, or the GitHub version that missingmed needs when
+  missingmed is updated too
 
 - **medrobust**: GitHub (data-wise/medrobust)
 

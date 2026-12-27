@@ -78,7 +78,7 @@ mediationverse_sitrep()
 #> 
 #> ── Core packages ──
 #> 
-#> ✔ medfit 0.28.0 (from GitHub) [recommended: GitHub]
+#> ✔ medfit 0.29.0 (from GitHub) [recommended: GitHub]
 #> ✔ probmed 0.9.0 (from GitHub) [recommended: GitHub]
 #> ✔ RMediation 1.11.3 (from CRAN) [recommended: CRAN]
 #> ✔ medrobust 0.5.0 (from GitHub) [recommended: GitHub]
@@ -101,7 +101,7 @@ mediationverse_sitrep(checks = TRUE)
 #> 
 #> ── Core packages ──
 #> 
-#> ✔ medfit 0.28.0 (from GitHub) [recommended: GitHub]
+#> ✔ medfit 0.29.0 (from GitHub) [recommended: GitHub]
 #> ✔ probmed 0.9.0 (from GitHub) [recommended: GitHub]
 #> ✔ RMediation 1.11.3 (from CRAN) [recommended: CRAN]
 #> ✔ medrobust 0.5.0 (from GitHub) [recommended: GitHub]
@@ -118,7 +118,7 @@ mediationverse_sitrep(checks = TRUE)
 #> ── Checks ──
 #> 
 #> ✔ All installed members can be loaded
-#> ✔ medfit 0.28.0 meets the minimum 0.5.0
+#> ✔ medfit 0.29.0 meets the minimum 0.5.0
 #> ✔ RMediation 1.11.3 meets the minimum 1.5.0
 #> ✔ Installed members come from their recommended source
 #> ! OpenMx is not installed; RMediation::mbco() will not work
