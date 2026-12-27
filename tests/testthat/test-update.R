@@ -47,11 +47,14 @@ test_that("mediationverse_update() knows all expected package names (validation 
 ## copies versions from the universe to the library, so tests check the outcome.
 
 local_fake_library <- function(installed, universe, pak = TRUE, broken = character(),
-                               installer = NULL, env = parent.frame()) {
+                               installer = NULL, pak_list = universe, refresh = "works",
+                               env = parent.frame()) {
+  # `pak_list` is the package list pak saved earlier; it can be behind r-universe.
   lib <- new.env()
   lib$installed <- installed
   lib$requested <- character()
   lib$broken <- broken
+  lib$list <- if (pak) pak_list else universe
   fake <- lib
   real_version <- installed_version
   install <- function(pkgs, ...) {
@@ -62,7 +65,7 @@ local_fake_library <- function(installed, universe, pak = TRUE, broken = charact
     pkgs <- sub("?reinstall", "", pkgs, fixed = TRUE)
     lib$repos <- getOption("repos")
     lib$args <- list(...)
-    if (is.null(installer)) lib$installed[pkgs] <- universe[pkgs] else installer(lib, pkgs)
+    if (is.null(installer)) lib$installed[pkgs] <- lib$list[pkgs] else installer(lib, pkgs)
     invisible()
   }
   testthat::local_mocked_bindings(
@@ -85,8 +88,16 @@ local_fake_library <- function(installed, universe, pak = TRUE, broken = charact
     .package = "base", .env = env
   )
   if (pak) {
-    testthat::local_mocked_bindings(pak = function(pkg, ...) install(pkg, ...),
-                                    .package = "pak", .env = env)
+    testthat::local_mocked_bindings(
+      pak = function(pkg, ...) install(pkg, ...),
+      meta_update = function() {
+        lib$refreshed_from <- getOption("repos")
+        if (identical(refresh, "fails")) stop("cannot refresh")
+        lib$list <- universe
+        invisible()
+      },
+      .package = "pak", .env = env
+    )
   }
   testthat::local_mocked_bindings(install.packages = function(pkgs, ...) install(pkgs, ...),
                                   .package = "utils", .env = env)
@@ -186,7 +197,7 @@ test_that("a member the installer left behind is reported, not counted as update
                             installer = function(lib, pkgs) lib$installed["medsim"] <- "0.7.0")
   expect_warning(
     out <- suppressMessages(mediationverse_update(c("medfit", "medsim"))),
-    "medfit"
+    "medfit is 0.21.3, but r-universe has 0.28.0", fixed = TRUE
   )
   expect_identical(out, "medsim")
 })
@@ -205,7 +216,10 @@ test_that("a member that still cannot be loaded is not reported as updated", {
   skip_if_not_installed("pak")
   lib <- local_fake_library(c(probmed = "0.9.0"), universe, broken = "probmed")
   testthat::local_mocked_bindings(pkg_state = function(pkg) "broken")
-  expect_warning(out <- suppressMessages(mediationverse_update("probmed")), "probmed")
+  expect_warning(
+    out <- suppressMessages(mediationverse_update("probmed")),
+    "probmed still cannot be loaded", fixed = TRUE
+  )
   expect_length(out, 0)
 })
 
@@ -225,6 +239,35 @@ test_that("installed_version() reads the first library, not the loaded copy", {
   expect_identical(installed_version("stats", first), "99.0")
   expect_true(is.na(installed_version("medfit", first)))
   expect_true(is.na(installed_version("not.a.package")))
+})
+
+test_that("pak's saved package list is refreshed, so a new release is installed", {
+  skip_if_not_installed("pak")
+  old_list <- replace(universe, "RMediation", "1.12.1")
+  lib <- local_fake_library(c(RMediation = "1.12.1"), universe, pak_list = old_list)
+  out <- suppressMessages(mediationverse_update("RMediation"))
+  expect_identical(out, "RMediation")
+  expect_identical(lib$installed[["RMediation"]], "1.12.2")
+  # Refreshed for the repositories that are used, not the user's own.
+  expect_identical(lib$refreshed_from[[1]], "https://data-wise.r-universe.dev")
+})
+
+test_that("when the list cannot be refreshed, the update goes on and says what is behind", {
+  skip_if_not_installed("pak")
+  old_list <- replace(universe, "RMediation", "1.12.1")
+  lib <- local_fake_library(c(RMediation = "1.11.3"), universe, pak_list = old_list, refresh = "fails")
+  expect_warning(
+    out <- suppressMessages(mediationverse_update(c("RMediation", "medsim"))),
+    "RMediation is 1.12.1, but r-universe has 1.12.2", fixed = TRUE
+  )
+  expect_identical(out, "medsim")
+})
+
+test_that("a member that was not installed at all is named", {
+  lib <- local_fake_library(character(), universe, pak = FALSE, installer = function(...) NULL)
+  expect_warning(
+    suppressMessages(mediationverse_update("medsim")), "medsim is not installed", fixed = TRUE
+  )
 })
 
 test_that("messages work without cli", {
