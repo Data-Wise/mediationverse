@@ -1,4 +1,10 @@
-# mediationverse (development version)
+# mediationverse 0.5.2
+
+`mediationverse_update()` works again, and everything now installs from the Data-Wise r-universe. Distributed through GitHub and
+r-universe; not a CRAN release.
+
+**To update from 0.5.1**, run `mediationverse_update("mediationverse")` and restart R. A plain `mediationverse_update()` can stop
+with "Could not solve package dependencies" in 0.5.1.
 
 ## Changes
 
@@ -13,8 +19,8 @@
 
 ## Bug fixes
 
-* `mediationverse_update()` no longer stops with "Could not solve package dependencies". To get this fix from 0.5.1, run
-  `mediationverse_update("mediationverse")`, then restart R.
+* `mediationverse_update()` no longer stops with "Could not solve package dependencies". It asked for RMediation from CRAN while
+  missingmed needs a newer version from GitHub.
 
 ## Documentation
 

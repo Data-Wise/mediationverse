@@ -32,8 +32,10 @@ jobs:
         with:
           extra-packages: local::., any::pak
 
-      - name: Check the install instructions
-        run: Rscript scripts/check-install.R
-
       - name: Run the documented examples
         run: Rscript scripts/check-article-code.R
+
+      # Needs r-universe, so run it last and even when an example failed.
+      - name: Check the install instructions
+        if: ${{ !cancelled() }}
+        run: Rscript scripts/check-install.R

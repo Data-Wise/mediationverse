@@ -181,23 +181,10 @@ check_optional_deps <- function() {
     ))
   }
 
-  reg <- mv_registry()
-  rmed_min <- reg$min_version[reg$package == "RMediation"]
-  rmed_ver <- pkg_version("RMediation")
-  if (is.na(rmed_ver)) {
+  if (is.na(pkg_version("RMediation"))) {
     return(check_row(
       "optional:OpenMx", "warn",
       "RMediation's version could not be read, so mbco() availability cannot be confirmed",
-      mv_install_code("RMediation")
-    ))
-  }
-  if (package_version(rmed_ver) < package_version(rmed_min)) {
-    return(check_row(
-      "optional:OpenMx", "warn",
-      sprintf(
-        "RMediation %s is older than the required %s, so mbco() availability cannot be confirmed",
-        rmed_ver, rmed_min
-      ),
       mv_install_code("RMediation")
     ))
   }

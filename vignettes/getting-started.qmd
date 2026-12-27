@@ -65,7 +65,7 @@ install.packages(
 
 | You want | Command |
 |---|---|
-| A fixed [release](https://github.com/Data-Wise/mediationverse/releases), for example for a paper | `pak::pak("Data-Wise/mediationverse@v0.5.1")` |
+| A fixed [release](https://github.com/Data-Wise/mediationverse/releases), for example for a paper | `pak::pak("Data-Wise/mediationverse@v0.5.2")` |
 | The development version | `pak::pak("Data-Wise/mediationverse@dev")` |
 
 Both use [pak](https://pak.r-lib.org) (`install.packages("pak")`) and build from source. They fix the
@@ -118,7 +118,7 @@ options(mediationverse.quiet = TRUE)  # silence the banner (e.g. in ~/.Rprofile)
 `library(mediationverse)` attaches medfit and prints a short banner:
 
 ```
-── Attaching mediationverse ─────────────────── 0.5.1 ──
+── Attaching mediationverse ─────────────────── 0.5.2 ──
 ✔ medfit 0.21.3 (foundation package)
 ℹ Use library(probmed) for P_med effect size
 ℹ Use library(RMediation) for DOP/MBCO inference
@@ -160,7 +160,7 @@ mediationverse_packages()
 
 ```{r}
 #| label: update
-# Update all packages from GitHub/CRAN
+# Update all packages from r-universe
 mediationverse_update()
 ```
 
