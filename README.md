@@ -195,6 +195,7 @@ ci_result <- ci(med_data, type = "dop")
 
 ### Getting Started
 - [Quick Start Guide](https://data-wise.github.io/mediationverse/articles/getting-started.html)
+- [Which Package Do I Need?](https://data-wise.github.io/mediationverse/articles/which-package.html)
 - [A First Analysis in Four Calls](https://data-wise.github.io/mediationverse/articles/first-analysis.html)
 - [Complete Workflow](https://data-wise.github.io/mediationverse/articles/mediationverse-workflow.html)
 

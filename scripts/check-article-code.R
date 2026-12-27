@@ -16,6 +16,7 @@ default_files <- c(
   "README.md",
   "pkgdown/index.md",
   "vignettes/getting-started.qmd",
+  "vignettes/which-package.qmd",
   "vignettes/first-analysis.qmd",
   "vignettes/mediationverse-workflow.qmd"
 )
