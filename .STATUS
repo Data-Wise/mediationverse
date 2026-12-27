@@ -34,8 +34,8 @@ Checked 2026-12-27 (CRAN, r-universe and GitHub releases).
 
 ## Open items (2026-12-27)
 
-- **Announce 0.5.2:** ready. r-universe serves it since 14:19 EST (`ab2708f`, binaries for macOS, Windows and Linux), and builds
-  medsim from `main`. The README install command installs 0.5.2.
+- **0.5.2 announcement:** not needed (decided 2026-12-27). r-universe serves 0.5.2 since 14:19 EST
+  (`ab2708f`, binaries for macOS, Windows and Linux), and builds medsim from `main`. The README install command installs 0.5.2.
 - **medfit `dev` with lavaan 0.7.4:** 30 test failures and 3 errors; two-level models with paths constrained to be equal can
   give `NA`. The same tests pass with lavaan 0.7.3. Fix in progress: medfit PR #635.
 - **medfit `dev`, other failures:** the RMediation comparison table lacks a feature of RMediation 1.13.0 (2 failures);
