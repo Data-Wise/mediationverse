@@ -247,5 +247,8 @@ test_that("sitrep() flags members from CRAN and accepts them from GitHub", {
   }
   # The cli report names the real recommended source.
   expect_match(sources_text("CRAN"), "medfit installed from CRAN; recommended: r-universe")
+  # A GitHub copy is accepted, but the report must not call it the recommended source.
   expect_no_match(sources_text("GitHub"), "installed from GitHub; recommended")
+  expect_no_match(sources_text("GitHub"), "come from their recommended source")
+  expect_match(sources_text("GitHub"), "r-universe, GitHub and local builds are all fine")
 })

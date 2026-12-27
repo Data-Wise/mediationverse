@@ -267,7 +267,7 @@ check_sources <- function() {
   }
 
   if (length(off) == 0) {
-    return(check_row("source", "pass", "Installed members come from their recommended source"))
+    return(check_row("source", "pass", sources_ok_text()))
   }
 
   check_row(
