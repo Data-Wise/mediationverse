@@ -11,13 +11,18 @@ This meta-package loads all core packages with a single library() command."><met
 
     <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.0.9000</small>
 
+    <div class="site-switch" role="group" aria-label="Documentation version">
+  <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
+  <a href="https://data-wise.github.io/mediationverse/dev/" aria-label="Dev documentation" class="external-link">Dev</a>
+</div>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../index.html" aria-label="Home"><span class="fa fas fa-home fa-lg"></span></a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guides</button>
@@ -65,7 +70,7 @@ This meta-package loads all core packages with a single <code><a href="https://r
 <p>The mediationverse includes the following packages:</p><ul><li><p><strong>medfit</strong>: Infrastructure for model fitting, extraction, and bootstrap inference</p></li>
 <li><p><strong>probmed</strong>: Probabilistic effect size (P_med)</p></li>
 <li><p><strong>RMediation</strong>: Confidence intervals (DOP, MBCO, MC methods)</p></li>
-<li><p><strong>medrobust</strong>: Sensitivity analysis for unmeasured confounding</p></li>
+<li><p><strong>medrobust</strong>: Sensitivity analysis for a misclassified treatment or mediator</p></li>
 <li><p><strong>medsim</strong>: Simulation infrastructure for mediation research</p></li>
 <li><p><strong>missingmed</strong>: Mediation analysis with multiple imputation and IPW for missing data</p></li>
 </ul></div>
@@ -74,8 +79,11 @@ This meta-package loads all core packages with a single <code><a href="https://r
 <h3 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a></h3>
 
 
-<p>Install all packages at once:</p>
-<p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"mediationverse"</span><span class="op">)</span></span></code></pre><p></p></div>
+<p>Install mediationverse and medfit from r-universe:</p>
+<p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
+<span>  <span class="st">"mediationverse"</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://data-wise.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre><p></p></div>
 <p>Or install development versions from GitHub:</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"Data-Wise/mediationverse"</span><span class="op">)</span></span></code></pre><p></p></div>
 </div>

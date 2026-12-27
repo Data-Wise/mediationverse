@@ -30,6 +30,10 @@
 
     <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.0.9000</small>
 
+    <div class="site-switch" role="group" aria-label="Documentation version">
+  <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
+  <a href="https://data-wise.github.io/mediationverse/dev/" aria-label="Dev documentation" class="external-link">Dev</a>
+</div>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -37,6 +41,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../index.html" aria-label="Home"><span class="fa fas fa-home fa-lg"></span></a></li>
 <li class="nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
@@ -85,7 +90,9 @@
 
     
     
-<p>⏱️ <strong>10 minutes</strong> • 📖 Reference</p>
+<div class="time-line">
+<p>10 minutes · Reference</p>
+</div>
 <div class="tldr">
 <p><strong>TL;DR</strong></p>
 <ul>
@@ -334,17 +341,21 @@ functions: <code>.snake_case()</code> (e.g.,
 <span>                               treatment <span class="op">=</span> <span class="st">"X"</span>, mediator <span class="op">=</span> <span class="st">"M"</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="co"># Verify</span></span>
-<span>  <span class="fu">expect_s3_class</span><span class="op">(</span><span class="va">result</span>, <span class="st">"MediationData"</span><span class="op">)</span></span>
+<span>  <span class="fu">expect_true</span><span class="op">(</span><span class="fu">S7</span><span class="fu">::</span><span class="fu"><a href="https://rconsortium.github.io/S7/reference/S7_inherits.html" class="external-link">S7_inherits</a></span><span class="op">(</span><span class="va">result</span>, <span class="fu">medfit</span><span class="fu">::</span><span class="va"><a href="https://data-wise.github.io/medfit/reference/MediationData.html" class="external-link">MediationData</a></span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu">expect_true</span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">result</span><span class="op">@</span><span class="va">a_path</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu">expect_true</span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">result</span><span class="op">@</span><span class="va">b_path</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="fu">expect_equal</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">result</span><span class="op">@</span><span class="va">vcov</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="fu">expect_equal</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">result</span><span class="op">@</span><span class="va">vcov</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">result</span><span class="op">@</span><span class="va">estimates</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">test_that</span><span class="op">(</span><span class="st">"extract_mediation validates inputs"</span>, <span class="op">{</span></span>
-<span>  <span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">Y</span> <span class="op">~</span> <span class="va">X</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>X <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, Y <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>X <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span>, M <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span>, Y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">fit_m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">M</span> <span class="op">~</span> <span class="va">X</span>, data <span class="op">=</span> <span class="va">data</span><span class="op">)</span></span>
+<span>  <span class="va">fit_y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">Y</span> <span class="op">~</span> <span class="va">X</span> <span class="op">+</span> <span class="va">M</span>, data <span class="op">=</span> <span class="va">data</span><span class="op">)</span></span>
 <span></span>
-<span>  <span class="fu">expect_error</span><span class="op">(</span><span class="fu">extract_mediation</span><span class="op">(</span><span class="va">fit</span>, treatment <span class="op">=</span> <span class="st">"Z"</span><span class="op">)</span>,</span>
-<span>               <span class="st">"treatment.*not found"</span><span class="op">)</span></span>
+<span>  <span class="fu">expect_error</span><span class="op">(</span></span>
+<span>    <span class="fu">extract_mediation</span><span class="op">(</span><span class="va">fit_m</span>, model_y <span class="op">=</span> <span class="va">fit_y</span>, treatment <span class="op">=</span> <span class="st">"Z"</span>, mediator <span class="op">=</span> <span class="st">"M"</span><span class="op">)</span>,</span>
+<span>    <span class="st">"treatment"</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -352,16 +363,17 @@ functions: <code>.snake_case()</code> (e.g.,
 </h3>
 <pre><code>mediationverse/
 ├── R/
-│   ├── aaa-imports.R      # Imports
-│   ├── package.R          # Package documentation
-│   ├── attach.R           # Attachment logic
-│   ├── conflicts.R        # Conflict detection
-│   └── update.R           # Update utilities
+│   ├── registry.R         # Member packages, sources, minimum versions
+│   ├── attach.R, zzz.R    # Selective loading and the startup banner
+│   ├── sitrep.R, checks.R # Situation report and its checks
+│   ├── update.R           # Update utilities
+│   └── ...                # News, citations, conflicts, provenance
 ├── man/                   # Generated documentation
 ├── tests/
 │   └── testthat/          # Tests
 ├── vignettes/             # Long-form documentation
 ├── _pkgdown.yml           # Website configuration
+├── pkgdown/               # Website home page, styles and icons
 ├── DESCRIPTION            # Package metadata
 ├── NAMESPACE              # Generated namespace
 └── NEWS.md                # Changelog</code></pre>
@@ -403,7 +415,7 @@ functions: <code>.snake_case()</code> (e.g.,
 <h3 id="medrobust">medrobust<a class="anchor" aria-label="anchor" href="#medrobust"></a>
 </h3>
 <ul>
-<li>Focus on sensitivity analysis</li>
+<li>Focus on sensitivity to misclassification</li>
 <li>Keep bounds computation efficient</li>
 <li>Provide clear falsification output</li>
 </ul>
@@ -472,9 +484,8 @@ release 6. Submit to CRAN (if applicable) 7. Announce release</p>
 </h3>
 <ul>
 <li>
-<strong>Issues</strong>: Bug reports, feature requests</li>
-<li>
-<strong>Discussions</strong>: Questions, ideas, announcements</li>
+<strong>Issues</strong>: Bug reports, feature requests,
+questions</li>
 <li>
 <strong>Pull requests</strong>: Code contributions</li>
 </ul>
@@ -503,7 +514,7 @@ of Conduct</a>
 </h2>
 <p>Contributors are recognized in: - Package DESCRIPTION (Contributors
 field) - NEWS.md (with GitHub handle) - README.md (significant
-contributions) - Package website (Contributors page)</p>
+contributions) - Package website (Authors page)</p>
 <hr>
 </div>
 <div class="section level2">
@@ -534,8 +545,7 @@ documentation</a></li>
 <h3 id="getting-help">Getting Help<a class="anchor" aria-label="anchor" href="#getting-help"></a>
 </h3>
 <ul>
-<li><a href="https://r-pkgs.org/" class="external-link">R Package Development course</a></li>
-<li><a href="https://community.rstudio.com/" class="external-link">RStudio Community</a></li>
+<li><a href="https://forum.posit.co/" class="external-link">Posit Community</a></li>
 <li><a href="https://stackoverflow.com/questions/tagged/r" class="external-link">Stack
 Overflow</a></li>
 </ul>

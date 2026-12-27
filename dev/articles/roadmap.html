@@ -30,6 +30,10 @@
 
     <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.0.9000</small>
 
+    <div class="site-switch" role="group" aria-label="Documentation version">
+  <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
+  <a href="https://data-wise.github.io/mediationverse/dev/" aria-label="Dev documentation" class="external-link">Dev</a>
+</div>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -37,6 +41,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../index.html" aria-label="Home"><span class="fa fas fa-home fa-lg"></span></a></li>
 <li class="nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
@@ -85,56 +90,45 @@
 
     
     
-<p>⏱️ <strong>2 minutes</strong> • 📖 Reference</p>
+<div class="time-line">
+<p>2 minutes · Reference</p>
+</div>
 <div class="tldr">
 <p><strong>TL;DR</strong></p>
 <ul>
-<li>This page is a short orientation only.</li>
-<li>The authoritative, always-current roadmap lives in the
-mediation-planning hub.</li>
-<li>Read the four-step direction below, then follow the hub links for
-detail.</li>
+<li>This page gives the direction in four steps.</li>
+<li>Detailed phases, milestones and status are in the <a href="https://github.com/data-wise/mediation-planning" class="external-link">mediation-planning
+hub</a>.</li>
 </ul>
 </div>
-<blockquote>
-<p><strong>Authoritative, always-current roadmap:</strong> the <a href="https://github.com/data-wise/mediation-planning" class="external-link">mediation-planning
-hub</a>. This page is a high-level orientation only — detailed phases,
-milestones, and status are maintained in the hub (and generated live by
-tooling), so they are not duplicated here where they would drift.</p>
-</blockquote>
 <div class="section level2">
 <h2 id="what-the-ecosystem-is">What the ecosystem is<a class="anchor" aria-label="anchor" href="#what-the-ecosystem-is"></a>
 </h2>
 <p>See the <a href="ecosystem.html">Ecosystem</a> article for the
-package map, roles, and status — not duplicated here.</p>
+packages and their roles.</p>
 </div>
 <div class="section level2">
 <h2 id="direction-high-level">Direction (high level)<a class="anchor" aria-label="anchor" href="#direction-high-level"></a>
 </h2>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Foundation</strong> — medfit feature-complete: extraction
-(lm/glm, lavaan), GLM fitting, bootstrap, S7 classes, plus tidyverse and
-ADHD-friendly APIs.</li>
+<strong>Foundation</strong> — medfit is on CRAN. It fits and
+extracts models (lm/glm, lmer, lavaan and its own SEM engine) and
+bootstraps effects.</li>
 <li>
-<strong>Integration</strong> — analysis packages consume medfit’s
-shared infrastructure instead of duplicating it (the probmed and
-RMediation integrations have landed).</li>
+<strong>Integration</strong> — probmed, RMediation and missingmed
+work from medfit’s fitted objects instead of duplicating them.</li>
 <li>
-<strong>CRAN</strong> — medfit leads the submission sequence;
-dependents follow in dependency order.</li>
+<strong>CRAN</strong> — medfit and RMediation are published. The
+others follow in dependency order, and mediationverse goes last.</li>
 <li>
-<strong>Beyond the MVP</strong> — interaction (four-way)
-decomposition, estimation-engine adapters (CMAverse g-formula / IPW),
-multilevel (<code>lmer</code>) and Bayesian (<code>brms</code>) engines,
+<strong>Next methods</strong> — Bayesian (<code>brms</code>) engines
 and targeted learning (<code>tmle3</code>).</li>
 </ol>
 </div>
 <div class="section level2">
 <h2 id="current-status-detailed-plan">Current status &amp; detailed plan<a class="anchor" aria-label="anchor" href="#current-status-detailed-plan"></a>
 </h2>
-<p>Maintained in the hub so it stays current (rather than drifting in
-this vignette):</p>
 <ul>
 <li>
 <a href="https://github.com/data-wise/mediation-planning/blob/main/docs/ROADMAP.md" class="external-link">Master
@@ -145,9 +139,6 @@ Roadmap</a> — detailed phases and timeline</li>
 <li>
 <a href="https://github.com/data-wise/mediation-planning/blob/main/TODOS.md" class="external-link">TODOS</a>
 — active cross-package tasks</li>
-<li>Live per-package health:
-<code>cd ~/projects/r-packages &amp;&amp; /rforge:status</code>
-</li>
 </ul>
 </div>
 <div class="section level2">

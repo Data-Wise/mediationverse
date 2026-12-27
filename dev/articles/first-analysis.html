@@ -33,6 +33,10 @@
 
     <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.0.9000</small>
 
+    <div class="site-switch" role="group" aria-label="Documentation version">
+  <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
+  <a href="https://data-wise.github.io/mediationverse/dev/" aria-label="Dev documentation" class="external-link">Dev</a>
+</div>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -40,6 +44,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../index.html" aria-label="Home"><span class="fa fas fa-home fa-lg"></span></a></li>
 <li class="nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
@@ -99,7 +104,9 @@
 <li>Optional packages are guarded, so the page runs even if they are missing.</li>
 </ul>
 </div>
-<p>⏱️ <strong>5 minutes</strong> • 🟢 Beginner • ✓ 4 steps</p>
+<div class="time-line">
+<p>5 minutes · Beginner · 4 steps</p>
+</div>
 <section class="level2"><h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
 <p>mediationverse does not define its own <code>mediate()</code> function. The entry point already exists upstream: <code><a href="https://data-wise.github.io/medfit/reference/med.html" class="external-link">medfit::med()</a></code> takes a data frame and three variable names and returns a fitted mediation object. The other packages then work on that same object.</p>
@@ -183,7 +190,7 @@ $SE
 </div>
 </section><section class="level2"><h2 id="call-4-effect-size">Call 4: effect size<a class="anchor" aria-label="anchor" href="#call-4-effect-size"></a>
 </h2>
-<p><code><a href="https://data-wise.github.io/probmed/reference/pmed.html" class="external-link">probmed::pmed()</a></code> also accepts the fitted object. P<sub>med</sub> is the probability that the mediator shift leaves a random individual better off.</p>
+<p><code><a href="https://data-wise.github.io/probmed/reference/pmed.html" class="external-link">probmed::pmed()</a></code> also accepts the fitted object. P<sub>med</sub> is the probability that the outcome is higher with the mediator at its treated level than at its control level, counting ties as half. A value of 0.5 is neutral.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"probmed"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -196,11 +203,11 @@ P_med: Probability of Mediated Shift
 ====================================
 
 Estimate: 0.55
-95% CI: [ 0.522 ,  0.578 ]
+95% CI: [ 0.524 ,  0.58 ]
 
 Natural Indirect Effect (outcome scale):
-Estimate: 0.205
-95% CI: [ 0.0898 ,  0.33 ]
+Estimate: 0.206
+95% CI: [ 0.0967 ,  0.338 ]
 
 Inference: parametric_bootstrap
 P_med: exact
@@ -221,7 +228,7 @@ Interpretation:
 <li>Assumptions (sequential ignorability, positivity, consistency) still apply; none of the four calls checks them.</li>
 </ul>
 <div class="next-action">
-<p><strong>Next step:</strong> extend this to sensitivity analysis and simulation in the <a href="mediationverse-workflow.html">Complete Mediation Analysis Workflow</a>.</p>
+<p><strong>Next step:</strong> add sensitivity analysis, simulated data and a lavaan model in the <a href="mediationverse-workflow.html">Complete Mediation Analysis Workflow</a>.</p>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

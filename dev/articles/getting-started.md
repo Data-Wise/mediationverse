@@ -10,8 +10,8 @@
 - The core workflow is fit, extract, then choose an analysis (interval,
   effect size, sensitivity, bootstrap).
 
-⏱️ **15 minutes** • 🟢 Beginner • ✓ 5 steps (install, load, manage,
-workflow, design)
+15 minutes · Beginner · 5 steps (install, load, manage, workflow,
+design)
 
 ## Introduction
 
@@ -36,9 +36,10 @@ pak::pak("data-wise/mediationverse")
 remotes::install_github("data-wise/mediationverse")
 ```
 
-This installs `medfit` from GitHub (it is listed in `Remotes:`, because
-CRAN has 0.21.3 and later releases, such as 0.24.2, are GitHub only).
-`RMediation` is optional and not installed automatically:
+This installs `medfit` from GitHub (it is listed in `Remotes:`), which
+can be newer than the [CRAN
+release](https://cran.r-project.org/package=medfit). `RMediation` is
+optional and not installed automatically:
 `install.packages("RMediation")`. `probmed`, `medrobust`, `medsim`, and
 `missingmed` are not on CRAN yet — install them individually as needed:
 
@@ -56,7 +57,8 @@ Core packages in the ecosystem:
   bootstrap)
 - **probmed** - Probabilistic effect size (P_med)
 - **RMediation** - Confidence intervals (Distribution of Product, MBCO)
-- **medrobust** - Sensitivity analysis (bounds, falsification)
+- **medrobust** - Sensitivity analysis for a misclassified treatment or
+  mediator (bounds, falsification)
 - **medsim** - Simulation infrastructure
 - **missingmed** - Mediation with multiple imputation and IPW for
   missing data
@@ -101,15 +103,16 @@ mediationverse_attach_all()      # attach every installed member at once
 options(mediationverse.quiet = TRUE)  # silence the banner (e.g. in ~/.Rprofile)
 ```
 
-This attaches medfit and displays helpful information:
+[`library(mediationverse)`](https://Data-Wise.github.io/mediationverse/)
+attaches medfit and prints a short banner:
 
-    ── Attaching mediationverse 0.5.0 ──
-    ✔ medfit 0.24.2 (foundation package)
+    ── Attaching mediationverse ─────────────────── 0.5.0 ──
+    ✔ medfit 0.21.3 (foundation package)
     ℹ Use library(probmed) for P_med effect size
     ℹ Use library(RMediation) for DOP/MBCO inference
     ℹ Use library(medrobust) for sensitivity analysis
     ℹ Use library(medsim) for simulation utilities
-    ──────────────────────────────────────────
+    ────────────────────────────────────────────────────────
 
 Load additional packages as needed for your analysis:
 
@@ -127,7 +130,7 @@ library(medsim)       # For simulation studies (if needed)
 - **Clean namespace**: Avoids function name conflicts
 - **Explicit**: You control which packages are loaded
 - **Foundation always available**: `medfit` is loaded automatically
-  since all other packages depend on it
+  because the other packages build on it or read its fitted objects
 
 ## Package Management
 
@@ -168,6 +171,7 @@ mediationverse):
 
 library(probmed)      # For this example
 library(RMediation)   # For this example
+library(medrobust)    # For this example
 ```
 
 ### 1. Fit Models
@@ -226,21 +230,30 @@ pmed_result <- pmed(med_data)
 
 ``` r
 
-# Partial identification bounds under misclassification
-# (medrobust works from the raw data; returns a medrobust_bounds object)
+# Bounds on the natural effects when the treatment is misclassified. medrobust
+# works from the raw data, and the mediator and outcome must be binary (0/1).
+sim_dm <- simulate_dm_data(
+  n = 500,
+  true_params = list(beta_AM = 0.405, theta_AY = 0.405, theta_MY = 0.405),
+  dm_params = list(sn0 = 0.85, sp0 = 0.85, psi_sn = 1.5, psi_sp = 1.0),
+  misclass_type = "exposure",
+  seed = 12345
+)
+
 bounds <- bound_ne(
-  data = mydata,
-  exposure = "X",
+  data = sim_dm@observed,
+  exposure = "A_star",
   mediator = "M",
   outcome = "Y",
-  confounders = "C",
+  confounders = "C1",
   misclassified_variable = "exposure",
   sensitivity_region = list(
     sn0_range    = c(0.80, 0.90),
     sp0_range    = c(0.80, 0.90),
     psi_sn_range = c(1.0, 2.0),
     psi_sp_range = c(1.0, 1.0)
-  )
+  ),
+  n_grid = 10
 )
 ```
 
@@ -248,8 +261,14 @@ bounds <- bound_ne(
 
 ``` r
 
-# Nonparametric bootstrap
-boot_result <- bootstrap_mediation(med_data, n_boot = 2000)
+# Parametric bootstrap of the indirect effect a * b
+boot_result <- bootstrap_mediation(
+  function(theta) theta[["a"]] * theta[["b"]],
+  method = "parametric",
+  mediation_data = med_data,
+  n_boot = 2000,
+  seed = 123
+)
 ```
 
 ## Ecosystem Design
@@ -273,23 +292,20 @@ Each package focuses on one methodological contribution:
 |----|----|----|
 | probmed | Effect sizes | [`pmed()`](https://data-wise.github.io/probmed/reference/pmed.html) |
 | RMediation | Confidence intervals | [`ci()`](https://data-wise.github.io/rmediation/reference/ci.html), [`medci()`](https://data-wise.github.io/rmediation/reference/medci.html), [`mbco()`](https://data-wise.github.io/rmediation/reference/mbco.html) |
-| medrobust | Sensitivity | [`bound_ne()`](https://data-wise.github.io/medrobust/reference/bound_ne.html) |
+| medrobust | Sensitivity to misclassification | [`bound_ne()`](https://data-wise.github.io/medrobust/reference/bound_ne.html) |
 | medsim | Simulation | [`medsim_run()`](https://data-wise.github.io/medsim/reference/medsim_run.html) |
+| missingmed | Missing data | See its [website](https://data-wise.github.io/missingmed/) |
 
 ### Type Safety
 
-All packages use S7 classes for type safety and validation:
+medfit stores its results in [S7](https://rconsortium.github.io/S7/)
+classes, which check their contents when they are created or changed.
+Use `@` to read a value:
 
 ``` r
 
-# MediationData validates input
-med_data <- MediationData(
-  a_path = 0.5,
-  b_path = 0.4,
-  c_prime = 0.1,
-  estimates = c(a = 0.5, b = 0.4, c_prime = 0.1),
-  vcov = matrix(c(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01), 3, 3)
-)
+S7::S7_inherits(med_data, MediationData)
+med_data@a_path
 ```
 
 ## Package documentation

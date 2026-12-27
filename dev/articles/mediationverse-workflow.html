@@ -33,6 +33,10 @@
 
     <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.0.9000</small>
 
+    <div class="site-switch" role="group" aria-label="Documentation version">
+  <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
+  <a href="https://data-wise.github.io/mediationverse/dev/" aria-label="Dev documentation" class="external-link">Dev</a>
+</div>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -40,6 +44,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../index.html" aria-label="Home"><span class="fa fas fa-home fa-lg"></span></a></li>
 <li class="nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
@@ -92,12 +97,14 @@
     <div class="tldr">
 <p><strong>TL;DR</strong></p>
 <ul>
-<li>One simulated dataset goes through seven steps: simulate, fit, extract, confidence intervals, effect size, sensitivity, bootstrap.</li>
+<li>Simulated data goes through seven steps: simulate, fit, extract, confidence intervals, effect size, sensitivity, bootstrap.</li>
 <li>Each step uses the package built for it (<code>medfit</code>, <code>RMediation</code>, <code>probmed</code>, <code>medrobust</code>).</li>
-<li>The true indirect effect is 0.20, so you can check every result against the truth.</li>
+<li>The true indirect effect is 0.20, so you can check the intervals against the truth.</li>
 </ul>
 </div>
-<p>⏱️ <strong>25 minutes</strong> • 🟡 Intermediate • ✓ 7 steps</p>
+<div class="time-line">
+<p>25 minutes · Intermediate · 7 steps</p>
+</div>
 <section class="level2"><h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
 <p>This vignette demonstrates a complete mediation analysis workflow using all packages in the mediationverse ecosystem. We will:</p>
@@ -200,7 +207,7 @@
 <p>Use <code>RMediation</code> (already loaded) to compute confidence intervals for the indirect effect:</p>
 <section class="level3"><h3 id="distribution-of-product-method">Distribution of Product Method<a class="anchor" aria-label="anchor" href="#distribution-of-product-method"></a>
 </h3>
-<p>The most accurate method for normal theory CIs:</p>
+<p>Uses the exact distribution of <code>a * b</code> when both estimates are normal, so the interval can be asymmetric:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ci_dop</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://data-wise.github.io/rmediation/reference/ci.html" class="external-link">ci</a></span><span class="op">(</span><span class="va">med_data</span>, type <span class="op">=</span> <span class="st">"dop"</span>, level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span>
@@ -208,7 +215,7 @@
 </div>
 </section><section class="level3"><h3 id="monte-carlo-method">Monte Carlo Method<a class="anchor" aria-label="anchor" href="#monte-carlo-method"></a>
 </h3>
-<p>Simulation-based CIs that work for any distribution:</p>
+<p>Draws <code>a</code> and <code>b</code> from their estimated normal sampling distribution and takes quantiles of the product. It should agree closely with the first method:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ci_mc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://data-wise.github.io/rmediation/reference/ci.html" class="external-link">ci</a></span><span class="op">(</span><span class="va">med_data</span>, type <span class="op">=</span> <span class="st">"MC"</span>, n.mc <span class="op">=</span> <span class="fl">10000</span>, level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span>
@@ -230,20 +237,22 @@
 </div>
 </section></section><section class="level2"><h2 id="step-5-probabilistic-effect-size-probmed">Step 5: Probabilistic Effect Size (probmed)<a class="anchor" aria-label="anchor" href="#step-5-probabilistic-effect-size-probmed"></a>
 </h2>
-<p>Compute P_med (using <code>probmed</code> already loaded), the probability of a positive indirect effect:</p>
+<p>Compute P_med (using <code>probmed</code> already loaded), the probability that the outcome is higher with the mediator at its treated level than at its control level, counting ties as half:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pmed_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://data-wise.github.io/probmed/reference/pmed.html" class="external-link">pmed</a></span><span class="op">(</span><span class="va">med_data</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">pmed_result</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># P_med interpretation:</span></span>
-<span><span class="co"># - 0.5 = no evidence of effect (coin flip)</span></span>
-<span><span class="co"># - &gt; 0.8 = strong evidence of positive effect</span></span>
-<span><span class="co"># - &lt; 0.2 = strong evidence of negative effect</span></span></code></pre></div>
+<span><span class="co"># - 0.5 = neutral: higher and lower outcomes balance</span></span>
+<span><span class="co"># - &gt; 0.5 = the mediator shift tends to raise the outcome</span></span>
+<span><span class="co"># - &lt; 0.5 = the mediator shift tends to lower the outcome</span></span>
+<span><span class="co"># It measures the size of the effect, not the strength of the evidence:</span></span>
+<span><span class="co"># read it with its confidence interval.</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h2 id="step-6-sensitivity-analysis-medrobust">Step 6: Sensitivity Analysis (medrobust)<a class="anchor" aria-label="anchor" href="#step-6-sensitivity-analysis-medrobust"></a>
 </h2>
-<p>Assess robustness to unmeasured confounding (using <code>medrobust</code> already loaded):</p>
+<p>Ask how the effects change if the treatment was recorded with error (using <code>medrobust</code>, already loaded). This step uses its own simulated dataset, because <code>medrobust</code> needs a binary mediator and outcome. It does not address unmeasured confounding:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># medrobust derives partial-identification bounds for the natural effects when a</span></span>
@@ -287,12 +296,13 @@
 <p>Perform bootstrap inference for the indirect effect:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Nonparametric bootstrap</span></span>
+<code class="sourceCode R"><span><span class="co"># Parametric bootstrap of the indirect effect a * b</span></span>
 <span><span class="va">boot_result</span> <span class="op">&lt;-</span> <span class="fu">bootstrap_mediation</span><span class="op">(</span></span>
-<span>  <span class="va">med_data</span>,</span>
+<span>  <span class="kw">function</span><span class="op">(</span><span class="va">theta</span><span class="op">)</span> <span class="va">theta</span><span class="op">[[</span><span class="st">"a"</span><span class="op">]</span><span class="op">]</span> <span class="op">*</span> <span class="va">theta</span><span class="op">[[</span><span class="st">"b"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>  method <span class="op">=</span> <span class="st">"parametric"</span>,</span>
+<span>  mediation_data <span class="op">=</span> <span class="va">med_data</span>,</span>
 <span>  n_boot <span class="op">=</span> <span class="fl">2000</span>,</span>
-<span>  method <span class="op">=</span> <span class="st">"nonparametric"</span>,</span>
-<span>  ci_level <span class="op">=</span> <span class="fl">0.95</span></span>
+<span>  seed <span class="op">=</span> <span class="fl">123</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">boot_result</span><span class="op">)</span></span>
@@ -360,10 +370,12 @@
 <p>Based on our analysis:</p>
 <ol type="1">
 <li><p><strong>Point Estimate</strong>: The indirect effect estimate should be close to the true value of 0.20.</p></li>
-<li><p><strong>Confidence Intervals</strong>: All three methods (DOP, Monte Carlo, Bootstrap) provide similar intervals, suggesting robust inference.</p></li>
-<li><p><strong>Effect Size</strong>: P_med &gt; 0.8 indicates strong evidence that the indirect effect is positive.</p></li>
-<li><p><strong>Sensitivity</strong>: The effect remains significant across reasonable levels of unmeasured confounding.</p></li>
-</ol></section><section class="level2"><h2 id="using-sem-with-lavaan">Using SEM with lavaan<a class="anchor" aria-label="anchor" href="#using-sem-with-lavaan"></a>
+<li><p><strong>Confidence Intervals</strong>: The three methods should give similar intervals here. All three start from the same fitted models, so agreement does not check the model itself.</p></li>
+<li><p><strong>Effect Size</strong>: P_med above 0.5 means the mediator shift tends to raise the outcome. A real effect can still have a P_med close to 0.5.</p></li>
+<li><p><strong>Sensitivity</strong>: The bounds show the range of effects consistent with the assumed misclassification rates. An odds ratio of 1 means no effect, so check whether the bounds include 1.</p></li>
+</ol>
+<p>These effects are causal only if there is no unmeasured confounding of the treatment, mediator and outcome, every combination of treatment and mediator is possible, and the treatment is well defined.</p>
+</section><section class="level2"><h2 id="using-sem-with-lavaan">Using SEM with lavaan<a class="anchor" aria-label="anchor" href="#using-sem-with-lavaan"></a>
 </h2>
 <p>The mediationverse also supports structural equation models:</p>
 <div class="cell">
@@ -384,7 +396,11 @@
 <span><span class="va">fit_lavaan</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/lavaan/man/sem.html" class="external-link">sem</a></span><span class="op">(</span><span class="va">model</span>, data <span class="op">=</span> <span class="va">sim_data</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Extract mediation structure</span></span>
-<span><span class="va">med_data_lavaan</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://data-wise.github.io/medfit/reference/extract_mediation.html" class="external-link">extract_mediation</a></span><span class="op">(</span><span class="va">fit_lavaan</span><span class="op">)</span></span>
+<span><span class="va">med_data_lavaan</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://data-wise.github.io/medfit/reference/extract_mediation.html" class="external-link">extract_mediation</a></span><span class="op">(</span></span>
+<span>  <span class="va">fit_lavaan</span>,</span>
+<span>  treatment <span class="op">=</span> <span class="st">"X"</span>,</span>
+<span>  mediator <span class="op">=</span> <span class="st">"M"</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Use same analysis pipeline</span></span>
 <span><span class="va">ci_lavaan</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://data-wise.github.io/rmediation/reference/ci.html" class="external-link">ci</a></span><span class="op">(</span><span class="va">med_data_lavaan</span>, type <span class="op">=</span> <span class="st">"dop"</span><span class="op">)</span></span>

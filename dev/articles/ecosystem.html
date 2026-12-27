@@ -33,6 +33,10 @@
 
     <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.0.9000</small>
 
+    <div class="site-switch" role="group" aria-label="Documentation version">
+  <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
+  <a href="https://data-wise.github.io/mediationverse/dev/" aria-label="Dev documentation" class="external-link">Dev</a>
+</div>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -40,6 +44,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../index.html" aria-label="Home"><span class="fa fas fa-home fa-lg"></span></a></li>
 <li class="nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
@@ -89,20 +94,22 @@
 
 
 
-    <p>⏱️ <strong>3 minutes</strong> • 📖 Reference</p>
+    <div class="time-line">
+<p>3 minutes · Reference</p>
+</div>
 <div class="tldr">
 <p><strong>TL;DR</strong></p>
 <ul>
 <li>
-<strong>medfit</strong> is the shared foundation; the other packages build on it.</li>
+<strong>medfit</strong> is the shared foundation: it fits models and stores the results other packages read.</li>
 <li>The <strong>mediationverse</strong> meta-package loads only <code>medfit</code> by default.</li>
 <li>Use the package table below to find the right package and its website.</li>
 </ul>
 </div>
 <section class="level2"><h2 id="what-the-ecosystem-is">What the ecosystem is<a class="anchor" aria-label="anchor" href="#what-the-ecosystem-is"></a>
 </h2>
-<p>The mediationverse builds outward from a shared foundation — <strong>medfit</strong> (S7 data classes, model extraction, fitting, and bootstrap inference) — that the analysis packages build on.</p>
-<p>The <strong>mediationverse</strong> meta-package ties them together with selective loading: only <code>medfit</code> loads by default, and <code><a href="https://Data-Wise.github.io/mediationverse/">library(mediationverse)</a></code> makes the others available without forcing every dependency into memory.</p>
+<p>The mediationverse builds outward from a shared foundation — <strong>medfit</strong> (S7 data classes, model extraction, fitting, and bootstrap inference). <code>probmed</code> and <code>missingmed</code> build on it, and <code>RMediation</code> reads its fitted objects. <code>medrobust</code> and <code>medsim</code> also work on their own.</p>
+<p>The <strong>mediationverse</strong> meta-package ties them together with selective loading: <code><a href="https://Data-Wise.github.io/mediationverse/">library(mediationverse)</a></code> attaches only <code>medfit</code>. Load the others with <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library()</a></code> when you need them, or all at once with <code><a href="../reference/mediationverse_attach_all.html">mediationverse_attach_all()</a></code>.</p>
 </section><section class="level2"><h2 id="packages">Packages<a class="anchor" aria-label="anchor" href="#packages"></a>
 </h2>
 <table class="table caption-top">
@@ -126,7 +133,7 @@
 <td>Foundation</td>
 <td>S7 data classes, model extraction (<code>lm</code>/<code>glm</code>/<code>lavaan</code>), fitting, bootstrap</td>
 <td><a href="https://data-wise.github.io/medfit/" class="external-link">site</a></td>
-<td>✅</td>
+<td>Yes</td>
 </tr>
 <tr class="odd">
 <td><a href="https://data-wise.github.io/probmed/" class="external-link"><strong>probmed</strong></a></td>
@@ -138,14 +145,14 @@
 <tr class="even">
 <td><a href="https://data-wise.github.io/rmediation/" class="external-link"><strong>RMediation</strong></a></td>
 <td>Application</td>
-<td>Confidence intervals (DOP, MBCO, Monte Carlo)</td>
+<td>Confidence intervals (DOP, Monte Carlo) and MBCO tests</td>
 <td><a href="https://data-wise.github.io/rmediation/" class="external-link">site</a></td>
-<td>✅</td>
+<td>Yes</td>
 </tr>
 <tr class="odd">
 <td><a href="https://data-wise.github.io/medrobust/" class="external-link"><strong>medrobust</strong></a></td>
 <td>Application</td>
-<td>Sensitivity analysis for unmeasured confounding</td>
+<td>Sensitivity bounds when the treatment or mediator is misclassified</td>
 <td><a href="https://data-wise.github.io/medrobust/" class="external-link">site</a></td>
 <td>Not yet</td>
 </tr>
@@ -166,13 +173,10 @@
 </tbody>
 </table></section><section class="level2"><h2 id="live-status">Live status<a class="anchor" aria-label="anchor" href="#live-status"></a>
 </h2>
-<p>Per-package CI/coverage/CRAN badges are maintained as a dashboard, not duplicated here (badge walls drift fast when hand-copied into prose):</p>
-<ul>
-<li><a href="https://github.com/data-wise/mediationverse/blob/main/STATUS.md" class="external-link">Package Status Dashboard</a></li>
-<li>Live local check: <code>cd ~/projects/r-packages &amp;&amp; /rforge:status</code> (or <code>:thorough</code>)</li>
-</ul></section><section class="level2"><h2 id="roadmap-planning">Roadmap &amp; planning<a class="anchor" aria-label="anchor" href="#roadmap-planning"></a>
+<p>The <a href="https://github.com/data-wise/mediationverse/blob/main/STATUS.md" class="external-link">Package Status Dashboard</a> shows each package’s current version, CRAN status and checks. To see what you have installed, run <code><a href="../reference/mediationverse_sitrep.html">mediationverse_sitrep()</a></code>.</p>
+</section><section class="level2"><h2 id="roadmap-planning">Roadmap &amp; planning<a class="anchor" aria-label="anchor" href="#roadmap-planning"></a>
 </h2>
-<p>Direction, phases, and active cross-package tasks live in the <a href="https://github.com/data-wise/mediation-planning" class="external-link">mediation-planning hub</a> and the <a href="roadmap.html">Development Roadmap</a> article — not duplicated here.</p>
+<p>Direction, phases, and active cross-package tasks live in the <a href="https://github.com/data-wise/mediation-planning" class="external-link">mediation-planning hub</a> and the <a href="roadmap.html">Development Roadmap</a> article.</p>
 </section><section class="level2"><h2 id="get-involved">Get involved<a class="anchor" aria-label="anchor" href="#get-involved"></a>
 </h2>
 <ul>
@@ -181,7 +185,7 @@
 <li><a href="https://github.com/data-wise/mediationverse/issues/new" class="external-link">Request a feature</a></li>
 </ul>
 <div class="next-action">
-<p><strong>Next step:</strong> Open the <a href="contributing.html">Contributing Guide</a> to help with any of these packages.</p>
+<p><strong>Next step:</strong> run <a href="first-analysis.html">A First Analysis in Four Calls</a>.</p>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

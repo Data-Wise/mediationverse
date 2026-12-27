@@ -17,7 +17,8 @@ The mediationverse includes the following packages:
 
 - **RMediation**: Confidence intervals (DOP, MBCO, MC methods)
 
-- **medrobust**: Sensitivity analysis for unmeasured confounding
+- **medrobust**: Sensitivity analysis for a misclassified treatment or
+  mediator
 
 - **medsim**: Simulation infrastructure for mediation research
 
@@ -26,9 +27,12 @@ The mediationverse includes the following packages:
 
 ### Installation
 
-Install all packages at once:
+Install mediationverse and medfit from r-universe:
 
-    install.packages("mediationverse")
+    install.packages(
+      "mediationverse",
+      repos = c("https://data-wise.r-universe.dev", "https://cloud.r-project.org")
+    )
 
 Or install development versions from GitHub:
 

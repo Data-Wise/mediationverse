@@ -9,7 +9,7 @@
 - Optional packages are guarded, so the page runs even if they are
   missing.
 
-⏱️ **5 minutes** • 🟢 Beginner • ✓ 4 steps
+5 minutes · Beginner · 4 steps
 
 ## Overview
 
@@ -117,7 +117,8 @@ if (requireNamespace("RMediation", quietly = TRUE)) {
 
 [`probmed::pmed()`](https://data-wise.github.io/probmed/reference/pmed.html)
 also accepts the fitted object. P_(med) is the probability that the
-mediator shift leaves a random individual better off.
+outcome is higher with the mediator at its treated level than at its
+control level, counting ties as half. A value of 0.5 is neutral.
 
 ``` r
 
@@ -132,11 +133,11 @@ if (requireNamespace("probmed", quietly = TRUE)) {
     ====================================
 
     Estimate: 0.55
-    95% CI: [ 0.522 ,  0.578 ]
+    95% CI: [ 0.524 ,  0.58 ]
 
     Natural Indirect Effect (outcome scale):
-    Estimate: 0.205
-    95% CI: [ 0.0898 ,  0.33 ]
+    Estimate: 0.206
+    95% CI: [ 0.0967 ,  0.338 ]
 
     Inference: parametric_bootstrap
     P_med: exact
@@ -157,6 +158,6 @@ if (requireNamespace("probmed", quietly = TRUE)) {
 - Assumptions (sequential ignorability, positivity, consistency) still
   apply; none of the four calls checks them.
 
-**Next step:** extend this to sensitivity analysis and simulation in the
-[Complete Mediation Analysis
+**Next step:** add sensitivity analysis, simulated data and a lavaan
+model in the [Complete Mediation Analysis
 Workflow](https://Data-Wise.github.io/mediationverse/dev/articles/mediationverse-workflow.md).

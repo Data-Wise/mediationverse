@@ -9,13 +9,18 @@
 
     <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.0.9000</small>
 
+    <div class="site-switch" role="group" aria-label="Documentation version">
+  <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
+  <a href="https://data-wise.github.io/mediationverse/dev/" aria-label="Dev documentation" class="external-link">Dev</a>
+</div>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../index.html" aria-label="Home"><span class="fa fas fa-home fa-lg"></span></a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guides</button>
@@ -48,6 +53,12 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="mediationverse-development-version">mediationverse (development version)<a class="anchor" aria-label="anchor" href="#mediationverse-development-version"></a></h2>
+<div class="section level3">
+<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<ul><li>Fixed examples that stopped with an error: <code>bootstrap_mediation()</code> in the README, “Getting Started” and “Complete Mediation Analysis Workflow”, <code><a href="https://data-wise.github.io/medrobust/reference/bound_ne.html" class="external-link">bound_ne()</a></code> and <code>MediationData()</code> in “Getting Started”, and <code><a href="https://data-wise.github.io/medfit/reference/extract_mediation.html" class="external-link">extract_mediation()</a></code> for a lavaan fit in the workflow article.</li>
+<li>Corrected what two packages do. P_med is the probability that the outcome is higher with the mediator at its treated level (0.5 is neutral), not the probability of a positive indirect effect. medrobust gives bounds under misclassification, not under unmeasured confounding.</li>
+<li>New website home page with a worked example, package badges and a Release/Dev switch. The site now follows the shared Yazd stylesheet.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.0" id="mediationverse-050">mediationverse 0.5.0<a class="anchor" aria-label="anchor" href="#mediationverse-050"></a></h2>

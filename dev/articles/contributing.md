@@ -1,6 +1,6 @@
 # Contributing to mediationverse
 
-⏱️ **10 minutes** • 📖 Reference
+10 minutes · Reference
 
 **TL;DR**
 
@@ -242,17 +242,21 @@ test_that("extract_mediation works for lm", {
                                treatment = "X", mediator = "M")
 
   # Verify
-  expect_s3_class(result, "MediationData")
+  expect_true(S7::S7_inherits(result, medfit::MediationData))
   expect_true(!is.na(result@a_path))
   expect_true(!is.na(result@b_path))
-  expect_equal(nrow(result@vcov), 2)
+  expect_equal(nrow(result@vcov), length(result@estimates))
 })
 
 test_that("extract_mediation validates inputs", {
-  fit <- lm(Y ~ X, data = data.frame(X = 1:10, Y = 1:10))
+  data <- data.frame(X = rnorm(20), M = rnorm(20), Y = rnorm(20))
+  fit_m <- lm(M ~ X, data = data)
+  fit_y <- lm(Y ~ X + M, data = data)
 
-  expect_error(extract_mediation(fit, treatment = "Z"),
-               "treatment.*not found")
+  expect_error(
+    extract_mediation(fit_m, model_y = fit_y, treatment = "Z", mediator = "M"),
+    "treatment"
+  )
 })
 ```
 
@@ -260,16 +264,17 @@ test_that("extract_mediation validates inputs", {
 
     mediationverse/
     ├── R/
-    │   ├── aaa-imports.R      # Imports
-    │   ├── package.R          # Package documentation
-    │   ├── attach.R           # Attachment logic
-    │   ├── conflicts.R        # Conflict detection
-    │   └── update.R           # Update utilities
+    │   ├── registry.R         # Member packages, sources, minimum versions
+    │   ├── attach.R, zzz.R    # Selective loading and the startup banner
+    │   ├── sitrep.R, checks.R # Situation report and its checks
+    │   ├── update.R           # Update utilities
+    │   └── ...                # News, citations, conflicts, provenance
     ├── man/                   # Generated documentation
     ├── tests/
     │   └── testthat/          # Tests
     ├── vignettes/             # Long-form documentation
     ├── _pkgdown.yml           # Website configuration
+    ├── pkgdown/               # Website home page, styles and icons
     ├── DESCRIPTION            # Package metadata
     ├── NAMESPACE              # Generated namespace
     └── NEWS.md                # Changelog
@@ -299,7 +304,7 @@ test_that("extract_mediation validates inputs", {
 
 ### medrobust
 
-- Focus on sensitivity analysis
+- Focus on sensitivity to misclassification
 - Keep bounds computation efficient
 - Provide clear falsification output
 
@@ -345,8 +350,7 @@ CRAN (if applicable) 7. Announce release
 
 ### GitHub
 
-- **Issues**: Bug reports, feature requests
-- **Discussions**: Questions, ideas, announcements
+- **Issues**: Bug reports, feature requests, questions
 - **Pull requests**: Code contributions
 
 ### Email
@@ -367,7 +371,7 @@ For private inquiries: <dtofighi@gmail.com>
 
 Contributors are recognized in: - Package DESCRIPTION (Contributors
 field) - NEWS.md (with GitHub handle) - README.md (significant
-contributions) - Package website (Contributors page)
+contributions) - Package website (Authors page)
 
 ------------------------------------------------------------------------
 
@@ -388,8 +392,7 @@ contributions) - Package website (Contributors page)
 
 ### Getting Help
 
-- [R Package Development course](https://r-pkgs.org/)
-- [RStudio Community](https://community.rstudio.com/)
+- [Posit Community](https://forum.posit.co/)
 - [Stack Overflow](https://stackoverflow.com/questions/tagged/r)
 
 ------------------------------------------------------------------------

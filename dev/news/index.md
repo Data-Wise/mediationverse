@@ -2,6 +2,23 @@
 
 ## mediationverse (development version)
 
+### Documentation
+
+- Fixed examples that stopped with an error: `bootstrap_mediation()` in
+  the README, “Getting Started” and “Complete Mediation Analysis
+  Workflow”,
+  [`bound_ne()`](https://data-wise.github.io/medrobust/reference/bound_ne.html)
+  and `MediationData()` in “Getting Started”, and
+  [`extract_mediation()`](https://data-wise.github.io/medfit/reference/extract_mediation.html)
+  for a lavaan fit in the workflow article.
+- Corrected what two packages do. P_med is the probability that the
+  outcome is higher with the mediator at its treated level (0.5 is
+  neutral), not the probability of a positive indirect effect. medrobust
+  gives bounds under misclassification, not under unmeasured
+  confounding.
+- New website home page with a worked example, package badges and a
+  Release/Dev switch. The site now follows the shared Yazd stylesheet.
+
 ## mediationverse 0.5.0
 
 Feature release: `sitrep()` can now check that the installed members

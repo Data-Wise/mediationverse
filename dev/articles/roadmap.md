@@ -1,46 +1,32 @@
 # Development Roadmap
 
-⏱️ **2 minutes** • 📖 Reference
+2 minutes · Reference
 
 **TL;DR**
 
-- This page is a short orientation only.
-- The authoritative, always-current roadmap lives in the
-  mediation-planning hub.
-- Read the four-step direction below, then follow the hub links for
-  detail.
-
-> **Authoritative, always-current roadmap:** the [mediation-planning
-> hub](https://github.com/data-wise/mediation-planning). This page is a
-> high-level orientation only — detailed phases, milestones, and status
-> are maintained in the hub (and generated live by tooling), so they are
-> not duplicated here where they would drift.
+- This page gives the direction in four steps.
+- Detailed phases, milestones and status are in the [mediation-planning
+  hub](https://github.com/data-wise/mediation-planning).
 
 ## What the ecosystem is
 
 See the
 [Ecosystem](https://Data-Wise.github.io/mediationverse/dev/articles/ecosystem.md)
-article for the package map, roles, and status — not duplicated here.
+article for the packages and their roles.
 
 ## Direction (high level)
 
-1.  **Foundation** — medfit feature-complete: extraction (lm/glm,
-    lavaan), GLM fitting, bootstrap, S7 classes, plus tidyverse and
-    ADHD-friendly APIs.
-2.  **Integration** — analysis packages consume medfit’s shared
-    infrastructure instead of duplicating it (the probmed and RMediation
-    integrations have landed).
-3.  **CRAN** — medfit leads the submission sequence; dependents follow
-    in dependency order.
-4.  **Beyond the MVP** — interaction (four-way) decomposition,
-    estimation-engine adapters (CMAverse g-formula / IPW), multilevel
-    (`lmer`) and Bayesian (`brms`) engines, and targeted learning
+1.  **Foundation** — medfit is on CRAN. It fits and extracts models
+    (lm/glm, lmer, lavaan and its own SEM engine) and bootstraps
+    effects.
+2.  **Integration** — probmed, RMediation and missingmed work from
+    medfit’s fitted objects instead of duplicating them.
+3.  **CRAN** — medfit and RMediation are published. The others follow in
+    dependency order, and mediationverse goes last.
+4.  **Next methods** — Bayesian (`brms`) engines and targeted learning
     (`tmle3`).
 
 ## Current status & detailed plan
-
-Maintained in the hub so it stays current (rather than drifting in this
-vignette):
 
 - [Master
   Roadmap](https://github.com/data-wise/mediation-planning/blob/main/docs/ROADMAP.md)
@@ -49,7 +35,6 @@ vignette):
   — dashboard and current focus
 - [TODOS](https://github.com/data-wise/mediation-planning/blob/main/TODOS.md)
   — active cross-package tasks
-- Live per-package health: `cd ~/projects/r-packages && /rforge:status`
 
 ## See also
 

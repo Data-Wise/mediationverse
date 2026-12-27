@@ -2,14 +2,14 @@
 
 **TL;DR**
 
-- One simulated dataset goes through seven steps: simulate, fit,
-  extract, confidence intervals, effect size, sensitivity, bootstrap.
+- Simulated data goes through seven steps: simulate, fit, extract,
+  confidence intervals, effect size, sensitivity, bootstrap.
 - Each step uses the package built for it (`medfit`, `RMediation`,
   `probmed`, `medrobust`).
-- The true indirect effect is 0.20, so you can check every result
+- The true indirect effect is 0.20, so you can check the intervals
   against the truth.
 
-⏱️ **25 minutes** • 🟡 Intermediate • ✓ 7 steps
+25 minutes · Intermediate · 7 steps
 
 ## Overview
 
@@ -128,7 +128,8 @@ the indirect effect:
 
 ### Distribution of Product Method
 
-The most accurate method for normal theory CIs:
+Uses the exact distribution of `a * b` when both estimates are normal,
+so the interval can be asymmetric:
 
 ``` r
 
@@ -138,7 +139,9 @@ print(ci_dop)
 
 ### Monte Carlo Method
 
-Simulation-based CIs that work for any distribution:
+Draws `a` and `b` from their estimated normal sampling distribution and
+takes quantiles of the product. It should agree closely with the first
+method:
 
 ``` r
 
@@ -163,8 +166,9 @@ print(ci_comparison)
 
 ## Step 5: Probabilistic Effect Size (probmed)
 
-Compute P_med (using `probmed` already loaded), the probability of a
-positive indirect effect:
+Compute P_med (using `probmed` already loaded), the probability that the
+outcome is higher with the mediator at its treated level than at its
+control level, counting ties as half:
 
 ``` r
 
@@ -172,15 +176,19 @@ pmed_result <- pmed(med_data)
 print(pmed_result)
 
 # P_med interpretation:
-# - 0.5 = no evidence of effect (coin flip)
-# - > 0.8 = strong evidence of positive effect
-# - < 0.2 = strong evidence of negative effect
+# - 0.5 = neutral: higher and lower outcomes balance
+# - > 0.5 = the mediator shift tends to raise the outcome
+# - < 0.5 = the mediator shift tends to lower the outcome
+# It measures the size of the effect, not the strength of the evidence:
+# read it with its confidence interval.
 ```
 
 ## Step 6: Sensitivity Analysis (medrobust)
 
-Assess robustness to unmeasured confounding (using `medrobust` already
-loaded):
+Ask how the effects change if the treatment was recorded with error
+(using `medrobust`, already loaded). This step uses its own simulated
+dataset, because `medrobust` needs a binary mediator and outcome. It
+does not address unmeasured confounding:
 
 ``` r
 
@@ -227,12 +235,13 @@ Perform bootstrap inference for the indirect effect:
 
 ``` r
 
-# Nonparametric bootstrap
+# Parametric bootstrap of the indirect effect a * b
 boot_result <- bootstrap_mediation(
-  med_data,
+  function(theta) theta[["a"]] * theta[["b"]],
+  method = "parametric",
+  mediation_data = med_data,
   n_boot = 2000,
-  method = "nonparametric",
-  ci_level = 0.95
+  seed = 123
 )
 
 print(boot_result)
@@ -304,14 +313,21 @@ Based on our analysis:
 1.  **Point Estimate**: The indirect effect estimate should be close to
     the true value of 0.20.
 
-2.  **Confidence Intervals**: All three methods (DOP, Monte Carlo,
-    Bootstrap) provide similar intervals, suggesting robust inference.
+2.  **Confidence Intervals**: The three methods should give similar
+    intervals here. All three start from the same fitted models, so
+    agreement does not check the model itself.
 
-3.  **Effect Size**: P_med \> 0.8 indicates strong evidence that the
-    indirect effect is positive.
+3.  **Effect Size**: P_med above 0.5 means the mediator shift tends to
+    raise the outcome. A real effect can still have a P_med close to
+    0.5.
 
-4.  **Sensitivity**: The effect remains significant across reasonable
-    levels of unmeasured confounding.
+4.  **Sensitivity**: The bounds show the range of effects consistent
+    with the assumed misclassification rates. An odds ratio of 1 means
+    no effect, so check whether the bounds include 1.
+
+These effects are causal only if there is no unmeasured confounding of
+the treatment, mediator and outcome, every combination of treatment and
+mediator is possible, and the treatment is well defined.
 
 ## Using SEM with lavaan
 
@@ -335,7 +351,11 @@ model <- "
 fit_lavaan <- sem(model, data = sim_data)
 
 # Extract mediation structure
-med_data_lavaan <- extract_mediation(fit_lavaan)
+med_data_lavaan <- extract_mediation(
+  fit_lavaan,
+  treatment = "X",
+  mediator = "M"
+)
 
 # Use same analysis pipeline
 ci_lavaan <- ci(med_data_lavaan, type = "dop")
