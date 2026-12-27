@@ -133,11 +133,11 @@ if (requireNamespace("probmed", quietly = TRUE)) {
     ====================================
 
     Estimate: 0.55
-    95% CI: [ 0.524 ,  0.58 ]
+    95% CI: [ 0.522 ,  0.578 ]
 
     Natural Indirect Effect (outcome scale):
-    Estimate: 0.206
-    95% CI: [ 0.0967 ,  0.338 ]
+    Estimate: 0.205
+    95% CI: [ 0.0898 ,  0.33 ]
 
     Inference: parametric_bootstrap
     P_med: exact

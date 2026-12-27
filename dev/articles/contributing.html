@@ -250,9 +250,10 @@ Code refactoring - <code>style:</code> - Code style (formatting) -
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co"># Target: dev branch (not main!)</span></span></code></pre></div>
 <p><strong>Pull request checklist</strong>: - [ ] Tests pass
 (<code>devtools::test()</code>) - [ ] R CMD check passes
-(<code>devtools::check()</code>) - [ ] Documentation updated - [ ]
-NEWS.md updated - [ ] Code follows style guide - [ ] Commits are clear
-and atomic</p>
+(<code>devtools::check()</code>) - [ ] Documented examples run
+(<code>Rscript scripts/check-article-code.R</code>, if you changed the
+README or an article) - [ ] Documentation updated - [ ] NEWS.md updated
+- [ ] Code follows style guide - [ ] Commits are clear and atomic</p>
 <hr>
 </div>
 </div>
@@ -437,8 +438,8 @@ functions: <code>.snake_case()</code> (e.g.,
 <p>All contributions go through code review:</p>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Automated checks</strong>: CI/CD runs R CMD check, tests,
-coverage</li>
+<strong>Automated checks</strong>: CI/CD runs R CMD check, tests and
+the code in the README and articles</li>
 <li>
 <strong>Maintainer review</strong>: Code quality, design,
 documentation</li>
