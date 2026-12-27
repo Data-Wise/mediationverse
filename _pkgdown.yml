@@ -80,6 +80,8 @@ navbar:
     articles:
       text: Guides
       menu:
+      - text: "Which package do I need?"
+        href: articles/which-package.html
       - text: "A first analysis in four calls"
         href: articles/first-analysis.html
       - text: "Workflow"
@@ -119,6 +121,7 @@ articles:
     navbar: ~
     contents:
       - getting-started
+      - which-package
       - first-analysis
   - title: "Guides"
     contents:

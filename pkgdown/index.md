@@ -80,6 +80,8 @@ mediationverse_sitrep()
 
 </div>
 
+Not sure? [Which package do I need?](articles/which-package.html) starts from your question.
+
 `library(mediationverse)` attaches medfit only. Load the others with `library()`, or all at once with `mediationverse_attach_all()`.
 
 ## When something fails
