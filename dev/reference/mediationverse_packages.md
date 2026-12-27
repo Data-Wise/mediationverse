@@ -34,10 +34,10 @@ mediationverse_packages()
 #> 
 #> ── mediationverse packages ─────────────────────────────────────────────────────
 #> ✔ mediationverse 0.5.0.9000 (attached)
-#> ✔ medfit 0.24.2 (attached)
-#> ✔ probmed 0.7.0
+#> ✔ medfit 0.28.0 (attached)
+#> ✔ probmed 0.9.0
 #> ✔ RMediation 1.11.3
-#> ✔ medrobust 0.4.4
+#> ✔ medrobust 0.5.0
 #> ✔ medsim 0.7.0
 #> ✖ missingmed (not installed)
 ```

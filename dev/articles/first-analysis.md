@@ -132,13 +132,14 @@ if (requireNamespace("probmed", quietly = TRUE)) {
     ====================================
 
     Estimate: 0.55
-    95% CI: [ 0.519 ,  0.58 ]
+    95% CI: [ 0.522 ,  0.578 ]
 
-    Product of Coefficients (fitted scales):
+    Natural Indirect Effect (outcome scale):
     Estimate: 0.205
     95% CI: [ 0.0898 ,  0.33 ]
 
     Inference: parametric_bootstrap
+    P_med: exact
     Bootstrap samples: 1000
 
     Treatment contrast: X = 1 vs. X* = 0
