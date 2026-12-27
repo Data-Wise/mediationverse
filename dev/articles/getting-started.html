@@ -25,9 +25,10 @@
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
-
-
-    <nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
+    <aside class="dev-note" aria-label="Development version">
+  Development docs. To install this version:
+  <code>pak::pak("Data-Wise/mediationverse@dev")</code>
+</aside><nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">mediationverse</a>
 
@@ -98,7 +99,8 @@
     <div class="tldr">
 <p><strong>TL;DR</strong></p>
 <ul>
-<li>Install the meta-package with <code>pak::pak("data-wise/mediationverse")</code>.</li>
+<li>
+<a href="#installation">Install</a> mediationverse, RMediation and probmed with one command.</li>
 <li>
 <code><a href="https://Data-Wise.github.io/mediationverse/">library(mediationverse)</a></code> attaches only <code>medfit</code>; load the other packages when you need them.</li>
 <li>
@@ -115,23 +117,47 @@
 <p>This vignette introduces the core concepts and shows how to get started with the mediationverse ecosystem.</p>
 </section><section class="level2"><h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install the mediationverse meta-package from GitHub:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install with pak (recommended)</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"data-wise/mediationverse"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Or with remotes</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"data-wise/mediationverse"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mediationverse"</span>, <span class="st">"RMediation"</span>, <span class="st">"probmed"</span><span class="op">)</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"https://data-wise.r-universe.dev"</span>,</span>
+<span>    <span class="st">"https://cloud.r-project.org"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
-<p>This installs <code>medfit</code> from GitHub (it is listed in <code>Remotes:</code>), which can be newer than the <a href="https://cran.r-project.org/package=medfit" class="external-link">CRAN release</a>. <code>RMediation</code> is optional and not installed automatically: <code>install.packages("RMediation")</code>. <code>probmed</code>, <code>medrobust</code>, <code>medsim</code>, and <code>missingmed</code> are not on CRAN yet — install them individually as needed:</p>
+<p>medfit comes with mediationverse. The packages come from the <a href="https://data-wise.r-universe.dev" class="external-link">Data-Wise r-universe</a>, which offers ready-made binaries for recent R versions on many systems; elsewhere R builds them from source.</p>
+<p>Add the other packages when you need them (<a href="which-package.html">which one?</a>):</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Data-Wise/probmed"</span>, <span class="st">"Data-Wise/medrobust"</span>, <span class="st">"Data-Wise/medsim"</span>,</span>
-<span>  <span class="st">"Data-Wise/missingmed"</span></span>
-<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"missingmed"</span>, <span class="st">"medrobust"</span>, <span class="st">"medsim"</span><span class="op">)</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"https://data-wise.r-universe.dev"</span>,</span>
+<span>    <span class="st">"https://cloud.r-project.org"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
+<section class="level3"><h3 id="other-versions">Other versions<a class="anchor" aria-label="anchor" href="#other-versions"></a>
+</h3>
+<table class="table caption-top">
+<thead><tr class="header">
+<th>You want</th>
+<th>Command</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>A fixed <a href="https://github.com/Data-Wise/mediationverse/releases" class="external-link">release</a>, for example for a paper</td>
+<td><code>pak::pak("Data-Wise/mediationverse@v0.5.1")</code></td>
+</tr>
+<tr class="even">
+<td>The development version</td>
+<td><code>pak::pak("Data-Wise/mediationverse@dev")</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both use <a href="https://pak.r-lib.org" class="external-link">pak</a> (<code>install.packages("pak")</code>) and build from source. They fix the version of mediationverse only; record the others with <code><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo()</a></code> or a lockfile.</p>
 <p>Core packages in the ecosystem:</p>
 <ul>
 <li>
@@ -146,7 +172,7 @@
 <strong>medsim</strong> - Simulation infrastructure</li>
 <li>
 <strong>missingmed</strong> - Mediation with multiple imputation and IPW for missing data</li>
-</ul></section><section class="level2"><h2 id="loading-the-ecosystem">Loading the Ecosystem<a class="anchor" aria-label="anchor" href="#loading-the-ecosystem"></a>
+</ul></section></section><section class="level2"><h2 id="loading-the-ecosystem">Loading the Ecosystem<a class="anchor" aria-label="anchor" href="#loading-the-ecosystem"></a>
 </h2>
 <p>The mediationverse uses <strong>selective loading</strong>: only the foundation package (<code>medfit</code>) is loaded by default. This keeps your namespace clean and lets you load only what you need.</p>
 <div class="cell">
@@ -157,7 +183,7 @@
 <span><span class="fu"><a href="../reference/mediationverse_sitrep.html">mediationverse_sitrep</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p><code><a href="../reference/mediationverse_sitrep.html">mediationverse_sitrep()</a></code> prints a situation report of all ecosystem packages, their versions, and installation sources — useful for diagnosing missing or outdated packages.</p>
-<p>Add <code>updates = TRUE</code> to look up the newest version of each installed package (this contacts CRAN and r-universe), and use <code>mediationverse_update(only_outdated = TRUE)</code> to update only what is behind (<code>dry_run = TRUE</code> previews it).</p>
+<p>Add <code>updates = TRUE</code> to look up the newest version of each installed package (this contacts r-universe), and use <code>mediationverse_update(only_outdated = TRUE)</code> to update only what is behind (<code>dry_run = TRUE</code> previews it). An update never replaces a package that is newer than the one on r-universe, such as a development version.</p>
 <p>Add <code>contracts = TRUE</code> to confirm the installed packages still work together: it fits a small simulated analysis with <code><a href="https://data-wise.github.io/medfit/reference/med.html" class="external-link">medfit::med()</a></code> and hands the fit to RMediation and probmed, reporting a failing row if a hand-off breaks (it takes a few seconds and leaves your random-number state alone).</p>
 <p>Three more helpers cover everyday sessions:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
@@ -368,7 +394,18 @@
 <code class="sourceCode R"><span><span class="fu">S7</span><span class="fu">::</span><span class="fu"><a href="https://rconsortium.github.io/S7/reference/S7_inherits.html" class="external-link">S7_inherits</a></span><span class="op">(</span><span class="va">med_data</span>, <span class="va">MediationData</span><span class="op">)</span></span>
 <span><span class="va">med_data</span><span class="op">@</span><span class="va">a_path</span></span></code></pre></div>
 </div>
-</section></section><section class="level2"><h2 id="package-documentation">Package documentation<a class="anchor" aria-label="anchor" href="#package-documentation"></a>
+</section></section><section class="level2"><h2 id="troubleshooting">Troubleshooting<a class="anchor" aria-label="anchor" href="#troubleshooting"></a>
+</h2>
+<p><strong>“Could not solve package dependencies” from <code><a href="../reference/mediationverse_update.html">mediationverse_update()</a></code>.</strong> mediationverse 0.5.1 and earlier asked for two versions of RMediation at once. Update mediationverse on its own, restart R, then update the rest:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/mediationverse_update.html">mediationverse_update</a></span><span class="op">(</span><span class="st">"mediationverse"</span><span class="op">)</span></span>
+<span><span class="co"># Restart R, then:</span></span>
+<span><span class="fu"><a href="../reference/mediationverse_update.html">mediationverse_update</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<p><strong>“Could not read the r-universe version”.</strong> The update needs a connection to <code>data-wise.r-universe.dev</code>. Nothing was installed, so you can try again later.</p>
+<p><strong>RMediation “is older than the required 1.12.2”.</strong> Earlier versions gave a wrong indirect effect, without a warning, when <code><a href="https://data-wise.github.io/rmediation/reference/ci_mediation_data.html" class="external-link">ci_mediation_data()</a></code> got a model with serial mediators or a treatment-by-mediator interaction. Update RMediation and rerun such analyses. Results for a single mediator without an interaction were right.</p>
+</section><section class="level2"><h2 id="package-documentation">Package documentation<a class="anchor" aria-label="anchor" href="#package-documentation"></a>
 </h2>
 <ul>
 <li>Explore individual package documentation:
@@ -384,7 +421,7 @@
 </ul></section><section class="level2"><h2 id="session-info">Session Info<a class="anchor" aria-label="anchor" href="#session-info"></a>
 </h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>R version 4.6.2 (2026-10-29)

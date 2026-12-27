@@ -27,9 +27,10 @@
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
-
-
-    <nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
+    <aside class="dev-note" aria-label="Development version">
+  Development docs. To install this version:
+  <code>pak::pak("Data-Wise/mediationverse@dev")</code>
+</aside><nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="index.html">mediationverse</a>
 
@@ -140,7 +141,7 @@
 <span>    <span class="st">"https://cloud.r-project.org"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>mediationverse installs medfit. The other packages are optional: add them when you need them. To install from GitHub instead, use <code>pak::pak("Data-Wise/mediationverse")</code>.</p>
+<p>medfit comes with mediationverse. For the other packages, a fixed release or the development version, see <a href="articles/getting-started.html#installation">Installation</a>.</p>
 <p>Then check your setup:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/mediationverse_sitrep.html">mediationverse_sitrep</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -171,12 +172,10 @@
 <h2 id="when-something-fails">When something fails<a class="anchor" aria-label="anchor" href="#when-something-fails"></a>
 </h2>
 <ul>
-<li>
-<code>mediationverse_sitrep(checks = TRUE)</code> finds old versions, missing packages and function conflicts.</li>
-<li>
-<code>mediationverse_sitrep(contracts = TRUE)</code> tests that the installed packages work together.</li>
-<li>
-<code>mediationverse_update(only_outdated = TRUE, dry_run = TRUE)</code> previews which packages would be updated.</li>
+<li><p><code>mediationverse_sitrep(checks = TRUE)</code> finds old versions, missing packages and function conflicts.</p></li>
+<li><p><code>mediationverse_sitrep(contracts = TRUE)</code> tests that the installed packages work together.</p></li>
+<li><p><code>mediationverse_update(only_outdated = TRUE, dry_run = TRUE)</code> previews which packages would be updated.</p></li>
+<li><p>“Could not solve package dependencies” from <code><a href="reference/mediationverse_update.html">mediationverse_update()</a></code> is a <a href="articles/getting-started.html#troubleshooting">known problem in 0.5.1</a>.</p></li>
 </ul>
 <p>Still stuck? <a href="https://github.com/Data-Wise/mediationverse/issues" class="external-link">Report an issue</a>.</p>
 </div>

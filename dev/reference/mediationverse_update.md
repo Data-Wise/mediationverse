@@ -1,7 +1,7 @@
 # Update mediationverse Packages
 
-Updates all mediationverse packages to their latest versions from GitHub
-or CRAN.
+Updates the mediationverse packages to their versions on the [Data-Wise
+r-universe](https://data-wise.r-universe.dev).
 
 ## Usage
 
@@ -18,20 +18,20 @@ mediationverse_update(
 
 - packages:
 
-  Character vector of package names to update. Default is all core
-  packages.
+  Character vector of package names to update. Default is mediationverse
+  and all its members.
 
 - ...:
 
-  Additional arguments passed to the installation function.
+  Additional arguments passed to the installation function, such as
+  `lib`. `repos` replaces your own repositories; r-universe always comes
+  first.
 
 - only_outdated:
 
-  Logical. If `TRUE`, update only members whose installed version is
-  older than the newest on their recommended source, plus members that
-  are not installed. A member whose newest version cannot be determined
-  (for example offline) is kept. This makes network requests to look up
-  the newest versions. Default `FALSE`.
+  Logical. If `TRUE`, also skip members that are already at the
+  r-universe version. Members that are not installed, or that cannot be
+  loaded, are still installed. Default `FALSE`.
 
 - dry_run:
 
@@ -45,31 +45,22 @@ Invisibly returns a character vector of updated package names (with
 
 ## Details
 
-This function uses
-[`pak::pak()`](https://pak.r-lib.org/reference/pak.html) if available
-(recommended), otherwise falls back to
-[`remotes::install_github()`](https://remotes.r-lib.org/reference/install_github.html)
-for GitHub packages and
-[`utils::install.packages()`](https://rdrr.io/r/utils/install.packages.html)
-for CRAN packages.
+The version of each package on r-universe is looked up first, so this
+needs a network connection, also with `dry_run = TRUE`. If a version
+cannot be read, the function stops and installs nothing.
 
-Package sources:
+A package that is newer than the r-universe version, such as a
+development version from GitHub, is kept and reported. To replace it,
+use
+[`install.packages()`](https://rdrr.io/r/utils/install.packages.html) or
+[`pak::pak()`](https://pak.r-lib.org/reference/pak.html) directly.
 
-- **mediationverse**: GitHub (data-wise/mediationverse)
-
-- **medfit**: GitHub (data-wise/medfit); GitHub releases can be newer
-  than the CRAN release
-
-- **probmed**: GitHub (data-wise/probmed)
-
-- **RMediation**: CRAN, or the GitHub version that missingmed needs when
-  missingmed is updated too
-
-- **medrobust**: GitHub (data-wise/medrobust)
-
-- **medsim**: GitHub (data-wise/medsim)
-
-- **missingmed**: GitHub (data-wise/missingmed)
+Packages are installed with
+[`pak::pak()`](https://pak.r-lib.org/reference/pak.html) if pak is
+available, otherwise with
+[`utils::install.packages()`](https://rdrr.io/r/utils/install.packages.html).
+Other dependencies come from your own repositories
+(`getOption("repos")`).
 
 ## Examples
 

@@ -5,9 +5,10 @@ check and update the other members."><meta property="og:description" content="Th
 This meta-package installs and attaches medfit, and helps you install, load,
 check and update the other members."><meta property="og:image" content="https://Data-Wise.github.io/mediationverse/logo.png"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
-
-
-    <nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
+    <aside class="dev-note" aria-label="Development version">
+  Development docs. To install this version:
+  <code>pak::pak("Data-Wise/mediationverse@dev")</code>
+</aside><nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">mediationverse</a>
 
@@ -83,13 +84,17 @@ check and update the other members.</p>
 <h3 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a></h3>
 
 
-<p>Install mediationverse and medfit from r-universe:</p>
+<p>Install mediationverse (medfit comes with it), RMediation and probmed from
+r-universe:</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
-<span>  <span class="st">"mediationverse"</span>,</span>
-<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://data-wise.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mediationverse"</span>, <span class="st">"RMediation"</span>, <span class="st">"probmed"</span><span class="op">)</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"https://data-wise.r-universe.dev"</span>,</span>
+<span>    <span class="st">"https://cloud.r-project.org"</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre><p></p></div>
-<p>Or install development versions from GitHub:</p>
-<p></p><div class="sourceCode r"><pre><code><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"Data-Wise/mediationverse"</span><span class="op">)</span></span></code></pre><p></p></div>
+<p>For a fixed release or the development version, see
+<code><a href="../articles/getting-started.html">vignette("getting-started", package = "mediationverse")</a></code>.</p>
 </div>
 
 <div class="section">

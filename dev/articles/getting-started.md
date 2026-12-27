@@ -2,7 +2,8 @@
 
 **TL;DR**
 
-- Install the meta-package with `pak::pak("data-wise/mediationverse")`.
+- [Install](#installation) mediationverse, RMediation and probmed with
+  one command.
 - [`library(mediationverse)`](https://Data-Wise.github.io/mediationverse/)
   attaches only `medfit`; load the other packages when you need them.
 - [`mediationverse_sitrep()`](https://Data-Wise.github.io/mediationverse/dev/reference/mediationverse_sitrep.md)
@@ -26,31 +27,48 @@ with the mediationverse ecosystem.
 
 ## Installation
 
-Install the mediationverse meta-package from GitHub:
+``` r
+
+install.packages(
+  c("mediationverse", "RMediation", "probmed"),
+  repos = c(
+    "https://data-wise.r-universe.dev",
+    "https://cloud.r-project.org"
+  )
+)
+```
+
+medfit comes with mediationverse. The packages come from the [Data-Wise
+r-universe](https://data-wise.r-universe.dev), which offers ready-made
+binaries for recent R versions on many systems; elsewhere R builds them
+from source.
+
+Add the other packages when you need them ([which
+one?](https://Data-Wise.github.io/mediationverse/dev/articles/which-package.md)):
 
 ``` r
 
-# Install with pak (recommended)
-pak::pak("data-wise/mediationverse")
-
-# Or with remotes
-remotes::install_github("data-wise/mediationverse")
+install.packages(
+  c("missingmed", "medrobust", "medsim"),
+  repos = c(
+    "https://data-wise.r-universe.dev",
+    "https://cloud.r-project.org"
+  )
+)
 ```
 
-This installs `medfit` from GitHub (it is listed in `Remotes:`), which
-can be newer than the [CRAN
-release](https://cran.r-project.org/package=medfit). `RMediation` is
-optional and not installed automatically:
-`install.packages("RMediation")`. `probmed`, `medrobust`, `medsim`, and
-`missingmed` are not on CRAN yet — install them individually as needed:
+### Other versions
 
-``` r
+| You want | Command |
+|----|----|
+| A fixed [release](https://github.com/Data-Wise/mediationverse/releases), for example for a paper | `pak::pak("Data-Wise/mediationverse@v0.5.1")` |
+| The development version | `pak::pak("Data-Wise/mediationverse@dev")` |
 
-pak::pak(c(
-  "Data-Wise/probmed", "Data-Wise/medrobust", "Data-Wise/medsim",
-  "Data-Wise/missingmed"
-))
-```
+Both use [pak](https://pak.r-lib.org) (`install.packages("pak")`) and
+build from source. They fix the version of mediationverse only; record
+the others with
+[`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) or a
+lockfile.
 
 Core packages in the ecosystem:
 
@@ -84,9 +102,11 @@ installation sources — useful for diagnosing missing or outdated
 packages.
 
 Add `updates = TRUE` to look up the newest version of each installed
-package (this contacts CRAN and r-universe), and use
+package (this contacts r-universe), and use
 `mediationverse_update(only_outdated = TRUE)` to update only what is
-behind (`dry_run = TRUE` previews it).
+behind (`dry_run = TRUE` previews it). An update never replaces a
+package that is newer than the one on r-universe, such as a development
+version.
 
 Add `contracts = TRUE` to confirm the installed packages still work
 together: it fits a small simulated analysis with
@@ -308,6 +328,31 @@ Use `@` to read a value:
 S7::S7_inherits(med_data, MediationData)
 med_data@a_path
 ```
+
+## Troubleshooting
+
+**“Could not solve package dependencies” from
+[`mediationverse_update()`](https://Data-Wise.github.io/mediationverse/dev/reference/mediationverse_update.md).**
+mediationverse 0.5.1 and earlier asked for two versions of RMediation at
+once. Update mediationverse on its own, restart R, then update the rest:
+
+``` r
+
+mediationverse_update("mediationverse")
+# Restart R, then:
+mediationverse_update()
+```
+
+**“Could not read the r-universe version”.** The update needs a
+connection to `data-wise.r-universe.dev`. Nothing was installed, so you
+can try again later.
+
+**RMediation “is older than the required 1.12.2”.** Earlier versions
+gave a wrong indirect effect, without a warning, when
+[`ci_mediation_data()`](https://data-wise.github.io/rmediation/reference/ci_mediation_data.html)
+got a model with serial mediators or a treatment-by-mediator
+interaction. Update RMediation and rerun such analyses. Results for a
+single mediator without an interaction were right.
 
 ## Package documentation
 
