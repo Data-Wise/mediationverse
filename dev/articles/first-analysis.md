@@ -152,7 +152,8 @@ if (requireNamespace("probmed", quietly = TRUE)) {
 ## Where to go next
 
 - [`mediationverse_sitrep()`](https://Data-Wise.github.io/mediationverse/dev/reference/mediationverse_sitrep.md)
-  shows which of these packages are installed and current;
+  shows which of these packages are installed (add `updates = TRUE` to
+  see which are out of date);
   [`mediationverse_news()`](https://Data-Wise.github.io/mediationverse/dev/reference/mediationverse_news.md)
   shows what changed in each.
 - Assumptions (sequential ignorability, positivity, consistency) still

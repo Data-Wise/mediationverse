@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mediationverse</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.0.9000</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.1.9000</small>
 
     <div class="site-switch" role="group" aria-label="Documentation version">
   <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
@@ -53,11 +53,22 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="mediationverse-development-version">mediationverse (development version)<a class="anchor" aria-label="anchor" href="#mediationverse-development-version"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.1" id="mediationverse-051">mediationverse 0.5.1<a class="anchor" aria-label="anchor" href="#mediationverse-051"></a></h2>
+<p>Documentation release: the examples in the README and articles run again, and the descriptions of probmed and medrobust are correct. No function changed. Distributed through GitHub and r-universe; not a CRAN release.</p>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-0-5-1">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-5-1"></a></h3>
 <ul><li>Fixed examples that stopped with an error: <code>bootstrap_mediation()</code> in the README, “Getting Started” and “Complete Mediation Analysis Workflow”, <code><a href="https://data-wise.github.io/medrobust/reference/bound_ne.html" class="external-link">bound_ne()</a></code> and <code>MediationData()</code> in “Getting Started”, and <code><a href="https://data-wise.github.io/medfit/reference/extract_mediation.html" class="external-link">extract_mediation()</a></code> for a lavaan fit in the workflow article.</li>
 <li>Corrected what two packages do. P_med is the probability that the outcome is higher with the mediator at its treated level (0.5 is neutral), not the probability of a positive indirect effect. medrobust gives bounds under misclassification, not under unmeasured confounding.</li>
 <li>New website home page with a worked example, package badges and a Release/Dev switch. The site now follows the shared Yazd stylesheet.</li>
+<li>Articles open with a short summary, a time estimate and one next step.</li>
+<li>The <code><a href="../reference/mediationverse_update.html">mediationverse_update()</a></code> help page no longer describes CRAN’s medfit as outdated. The package help page shows how to install from r-universe, and says that <code><a href="https://Data-Wise.github.io/mediationverse/">library(mediationverse)</a></code> attaches medfit only.</li>
+<li>The README workflow diagram names <code><a href="https://data-wise.github.io/rmediation/reference/ci.html" class="external-link">RMediation::ci()</a></code>, which accepts a medfit result, instead of <code><a href="https://data-wise.github.io/rmediation/reference/medci.html" class="external-link">medci()</a></code>, which does not.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="internal-0-5-1">Internal<a class="anchor" aria-label="anchor" href="#internal-0-5-1"></a></h3>
+<ul><li>A new CI check runs the code shown in the README, home page and tutorial articles on every pull request and once a week.</li>
 </ul></div>
 </div>
     <div class="section level2">

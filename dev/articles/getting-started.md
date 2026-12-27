@@ -6,7 +6,8 @@
 - [`library(mediationverse)`](https://Data-Wise.github.io/mediationverse/)
   attaches only `medfit`; load the other packages when you need them.
 - [`mediationverse_sitrep()`](https://Data-Wise.github.io/mediationverse/dev/reference/mediationverse_sitrep.md)
-  shows what is installed and current.
+  shows what is installed; add `updates = TRUE` to see what is out of
+  date.
 - The core workflow is fit, extract, then choose an analysis (interval,
   effect size, sensitivity, bootstrap).
 
@@ -106,7 +107,7 @@ options(mediationverse.quiet = TRUE)  # silence the banner (e.g. in ~/.Rprofile)
 [`library(mediationverse)`](https://Data-Wise.github.io/mediationverse/)
 attaches medfit and prints a short banner:
 
-    ── Attaching mediationverse ─────────────────── 0.5.0 ──
+    ── Attaching mediationverse ─────────────────── 0.5.1 ──
     ✔ medfit 0.21.3 (foundation package)
     ℹ Use library(probmed) for P_med effect size
     ℹ Use library(RMediation) for DOP/MBCO inference

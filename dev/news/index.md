@@ -2,6 +2,13 @@
 
 ## mediationverse (development version)
 
+## mediationverse 0.5.1
+
+Documentation release: the examples in the README and articles run
+again, and the descriptions of probmed and medrobust are correct. No
+function changed. Distributed through GitHub and r-universe; not a CRAN
+release.
+
 ### Documentation
 
 - Fixed examples that stopped with an error: `bootstrap_mediation()` in
@@ -18,6 +25,23 @@
   confounding.
 - New website home page with a worked example, package badges and a
   Release/Dev switch. The site now follows the shared Yazd stylesheet.
+- Articles open with a short summary, a time estimate and one next step.
+- The
+  [`mediationverse_update()`](https://Data-Wise.github.io/mediationverse/dev/reference/mediationverse_update.md)
+  help page no longer describes CRAN’s medfit as outdated. The package
+  help page shows how to install from r-universe, and says that
+  [`library(mediationverse)`](https://Data-Wise.github.io/mediationverse/)
+  attaches medfit only.
+- The README workflow diagram names
+  [`RMediation::ci()`](https://data-wise.github.io/rmediation/reference/ci.html),
+  which accepts a medfit result, instead of
+  [`medci()`](https://data-wise.github.io/rmediation/reference/medci.html),
+  which does not.
+
+### Internal
+
+- A new CI check runs the code shown in the README, home page and
+  tutorial articles on every pull request and once a week.
 
 ## mediationverse 0.5.0
 
