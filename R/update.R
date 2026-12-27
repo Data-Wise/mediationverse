@@ -122,6 +122,10 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
 
   if (requireNamespace("pak", quietly = TRUE)) {
     update_message("Updating packages using pak...")
+    # pak keeps its own copy of the package list, which can be older than the
+    # versions looked up above. If the refresh fails, pak uses the old list and
+    # the check below reports what is behind.
+    tryCatch(pak::meta_update(), error = function(e) NULL)
     refs <- ifelse(packages %in% broken, paste0(packages, "?reinstall"), packages)
     do.call(pak::pak, c(list(refs), dots))
   } else {
@@ -136,10 +140,16 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
       (pkg %in% broken && !identical(pkg_state(pkg), "ok"))
   }, logical(1))
   if (any(behind)) {
-    warning(
-      "Could not be updated or repaired: ", paste(packages[behind], collapse = ", "), ".",
-      call. = FALSE
-    )
+    why <- vapply(packages[behind], function(pkg) {
+      if (is.na(now[[pkg]])) {
+        sprintf("%s is not installed", pkg)
+      } else if (isFALSE(is_outdated(now[[pkg]], latest[[pkg]]))) {
+        sprintf("%s still cannot be loaded", pkg)
+      } else {
+        sprintf("%s is %s, but r-universe has %s", pkg, now[[pkg]], latest[[pkg]])
+      }
+    }, character(1))
+    warning("Not everything was updated: ", paste(why, collapse = "; "), ".", call. = FALSE)
   }
   done <- packages[!behind]
   if (length(done) > 0L) {
