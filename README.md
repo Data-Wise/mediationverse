@@ -3,19 +3,22 @@
 > Unified ecosystem for mediation analysis in R: fit a mediation model, get confidence intervals, and check your install in a few lines.
 
 <!-- badges: start -->
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) [![Repo Status](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip) [![R-CMD-check](https://github.com/Data-Wise/mediationverse/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Data-Wise/mediationverse/actions/workflows/R-CMD-check.yaml) [![Website Status](https://github.com/Data-Wise/mediationverse/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/Data-Wise/mediationverse/actions/workflows/pkgdown.yaml) [![r-universe](https://data-wise.r-universe.dev/badges/mediationverse)](https://data-wise.r-universe.dev/mediationverse)
+**Install and cite:**
+[![r-universe version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdata-wise.r-universe.dev%2Fapi%2Fpackages%2Fmediationverse&query=%24.Version&label=r-universe&color=0b5d5e&labelColor=49465f)](https://data-wise.r-universe.dev/mediationverse)
+[![GitHub release](https://img.shields.io/github/v/release/Data-Wise/mediationverse?label=GitHub&color=0b5d5e&labelColor=49465f)](https://github.com/Data-Wise/mediationverse/releases/latest)
+[![License](https://img.shields.io/badge/license-GPL--3-0b5d5e?labelColor=49465f)](https://github.com/Data-Wise/mediationverse/blob/main/LICENSE.md)<br>
+**Health:**
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![Repo status](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+[![R-CMD-check](https://img.shields.io/github/actions/workflow/status/Data-Wise/mediationverse/R-CMD-check.yaml?branch=main&label=R-CMD-check)](https://github.com/Data-Wise/mediationverse/actions/workflows/R-CMD-check.yaml)
+[![website](https://img.shields.io/github/actions/workflow/status/Data-Wise/mediationverse/pkgdown.yaml?branch=main&label=website)](https://github.com/Data-Wise/mediationverse/actions/workflows/pkgdown.yaml)
+[![Commits since release](https://img.shields.io/github/commits-since/Data-Wise/mediationverse/latest/dev?label=dev%20since%20release)](https://github.com/Data-Wise/mediationverse/compare/main...dev)
 <!-- badges: end -->
 
-::: {.tldr}
-**TL;DR:** Install with `pak`, load with `library(mediationverse)`, then run `mediationverse_sitrep()` to confirm everything works.
-:::
-
-## ⏱️ First 30 Seconds
-
-⏱️ **30 seconds** • 🟢 Beginner • ✓ 3 steps
+## First 30 Seconds
 
 ```r
-# 1. Install (medfit >= 0.5.0 comes from GitHub via Remotes; RMediation is opt-in)
+# 1. Install (medfit is installed with it; RMediation is opt-in)
 pak::pak(c("Data-Wise/mediationverse", "RMediation"))
 
 # 2. Load (attaches the foundation package, medfit)
@@ -25,24 +28,21 @@ library(mediationverse)
 mediationverse_sitrep()
 ```
 
-::: {.next-action}
 **Next:** [A First Analysis in Four Calls](https://data-wise.github.io/mediationverse/articles/first-analysis.html)
-:::
 
 ## Overview
 
 The **mediationverse** is a collection of R packages for mediation analysis, providing a unified ecosystem for:
 
-- 🔧 Model fitting and extraction
-- 📈 Confidence interval estimation
+- Model fitting and extraction
+- Confidence interval estimation
 
 
 ## Quick Start
 
 ```r
-# Install mediationverse (it requires medfit >= 0.5.0, installed from GitHub via
-# Remotes: CRAN has 0.21.3, GitHub has 0.24.2), plus RMediation (opt-in: it
-# is not installed automatically with mediationverse)
+# Install mediationverse (medfit comes with it), plus RMediation (opt-in: it is
+# not installed automatically with mediationverse)
 pak::pak(c("Data-Wise/mediationverse", "RMediation"))
 
 # Load foundation package + packages you need
@@ -109,8 +109,8 @@ install.packages(
 ### From GitHub (development)
 
 ```r
-# Install via pak. medfit is installed from GitHub (listed in Remotes): CRAN has
-# 0.21.3, and later releases (0.24.2) are GitHub only.
+# Install via pak. This also installs medfit from GitHub (it is listed in
+# Remotes), which can be newer than the CRAN release.
 pak::pak("Data-Wise/mediationverse")
 ```
 
@@ -129,10 +129,13 @@ The mediationverse uses **selective loading**: only the foundation package (`med
 
 ```r
 library(mediationverse)
-#> ── Attaching mediationverse 0.5.0 ──
-#> ✔ medfit 0.24.2 (foundation package)
+#> ── Attaching mediationverse ─────────────────── 0.5.0 ──
+#> ✔ medfit 0.21.3 (foundation package)
+#> ℹ Use library(probmed) for P_med effect size
 #> ℹ Use library(RMediation) for DOP/MBCO inference
-#> ──────────────────────────────────────────────────────
+#> ℹ Use library(medrobust) for sensitivity analysis
+#> ℹ Use library(medsim) for simulation utilities
+#> ────────────────────────────────────────────────────────
 
 # Load additional packages as needed
 library(RMediation)   # For confidence intervals
@@ -141,7 +144,7 @@ library(RMediation)   # For confidence intervals
 **Why selective loading?**
 - Clean namespace (avoids function conflicts)
 - Only load what you need for your analysis
-- `medfit` is always available (foundation for all packages)
+- `medfit` is always available (the shared foundation)
 
 ### Package Management
 
@@ -175,7 +178,14 @@ med_data <- extract_mediation(fit_m, model_y = fit_y,
                                treatment = "X", mediator = "M")
 
 # 3. Bootstrap inference (medfit)
-boot_result <- bootstrap_mediation(med_data, n_boot = 2000)
+# Parametric bootstrap of the indirect effect a * b
+boot_result <- bootstrap_mediation(
+  function(theta) theta[["a"]] * theta[["b"]],
+  method = "parametric",
+  mediation_data = med_data,
+  n_boot = 2000,
+  seed = 123
+)
 
 # 4. Get confidence intervals (RMediation)
 ci_result <- ci(med_data, type = "dop")
@@ -189,11 +199,11 @@ ci_result <- ci(med_data, type = "dop")
 - [Complete Workflow](https://data-wise.github.io/mediationverse/articles/mediationverse-workflow.html)
 
 ### Status & Planning
-- [📊 Package Status Dashboard](https://github.com/data-wise/mediationverse/blob/main/STATUS.md)
-- [🗺️ Development Roadmap](https://data-wise.github.io/mediationverse/articles/roadmap.html)
-- [🤝 Contributing Guide](https://data-wise.github.io/mediationverse/articles/contributing.html)
-- [🧭 Planning Hub](https://github.com/data-wise/mediation-planning/blob/main/PROJECT-HUB.md) — roadmap, specs, coordination
-- [📋 Ecosystem Coordination](https://github.com/data-wise/mediation-planning/blob/main/docs/ECOSYSTEM-COORDINATION.md)
+- [Package Status Dashboard](https://github.com/data-wise/mediationverse/blob/main/STATUS.md)
+- [Development Roadmap](https://data-wise.github.io/mediationverse/articles/roadmap.html)
+- [Contributing Guide](https://data-wise.github.io/mediationverse/articles/contributing.html)
+- [Planning Hub](https://github.com/data-wise/mediation-planning/blob/main/PROJECT-HUB.md) — roadmap, specs, coordination
+- [Ecosystem Coordination](https://github.com/data-wise/mediation-planning/blob/main/docs/ECOSYSTEM-COORDINATION.md)
 
 ### Package Documentation
 - [medfit Documentation](https://data-wise.github.io/medfit/)
@@ -231,7 +241,7 @@ medci()        bootstrap_mediation()
 
 #### medfit: Foundation Infrastructure
 **Purpose**: Unified S7-based infrastructure for mediation analysis
-**Status**: CRAN 0.21.3 (2026-11-28); GitHub release 0.24.2 (2026-12-18), later releases GitHub only; 0.25.0 in preparation (`AIC()`/`BIC()` and `anova()` for native two-level fits)
+**Status**: On CRAN; GitHub releases can be newer. See the [release notes](https://data-wise.github.io/medfit/news/index.html)
 **Provides**:
 - S7 classes: `MediationData`, `InteractionMediationData`, `SerialMediationData`, `ParallelMediationData`, `JointMediationData`, `ClusterMediationData`, `TwoLevelMediationData`, `TwoLevelParallelMediationData`, `SEMFit`, `BootstrapResult`
 - Engines: `glm`, `lmer` (cluster-level treatment), `regmedint`, and `sem`, medfit's own ML SEM (latent mediators, linear and nonlinear constraints, estimators MLR, MLF, MLM, MLMV and MLMVS, `mbco_sem()`, `anova()`)
@@ -247,22 +257,18 @@ medci()        bootstrap_mediation()
 **Provides**:
 - Distribution of Product (DOP) method
 - Monte Carlo (MC) confidence intervals
-- MBCO bootstrap method
+- MBCO tests of indirect effects
 - Integration with standard R models
 
 **Links**: [CRAN](https://cran.r-project.org/package=RMediation) | [Website](https://data-wise.github.io/rmediation/) | [GitHub](https://github.com/data-wise/rmediation)
 
 ## Ecosystem Status Dashboard
 
-> **📊 [View Full Dashboard](https://github.com/data-wise/mediationverse/blob/main/STATUS.md)** | **🗺️ [Development Roadmap](https://data-wise.github.io/mediationverse/articles/roadmap.html)**
+> **[View Full Dashboard](https://github.com/data-wise/mediationverse/blob/main/STATUS.md)** | **[Development Roadmap](https://data-wise.github.io/mediationverse/articles/roadmap.html)**
 
 ### Package Overview
 
-> **CRAN** and **Build** columns are live badges (shields.io / GitHub Actions) — they reflect
-> real-time status and update automatically as packages are submitted, accepted, or re-checked.
-> No manual edits needed here when a package's CRAN state changes. (Deliberately using
-> `img.shields.io/cran/v/<pkg>`, not `r-pkg.org/badges/version/<pkg>` — the latter 404s with a
-> broken HTML error page, not a valid SVG, for packages not yet on CRAN.)
+The CRAN and Build columns are live badges.
 
 | Package                                                         | CRAN                                                                                                            | Build                                                                                                                                                       | Website                                                                                                                              | Role                      |
 | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
@@ -279,16 +285,16 @@ Following principles from [tidyverse](https://design.tidyverse.org/) and [easyst
 3. **Consistent API**: Unified interfaces across all packages
 4. **Type Safety**: S7 classes ensure data integrity
 5. **Low Dependencies**: Minimal external dependencies for stability
-6. **Comprehensive Testing**: >90% code coverage across packages
+6. **Automated Testing**: Every package has a test suite and automated checks
 
 ## Contributing
 
 The mediationverse is in active development. Contributions are welcome!
 
-- 🐛 **Report bugs**: [GitHub Issues](https://github.com/data-wise/mediationverse/issues)
-- 💡 **Suggest features**: [GitHub Issues](https://github.com/data-wise/mediationverse/issues/new)
-- 🔧 **Contribute code**: See our [Contributing Guide](https://data-wise.github.io/mediationverse/articles/contributing.html)
-- 📖 **Improve docs**: Submit pull requests
+- **Report bugs**: [GitHub Issues](https://github.com/data-wise/mediationverse/issues)
+- **Suggest features**: [GitHub Issues](https://github.com/data-wise/mediationverse/issues/new)
+- **Contribute code**: See our [Contributing Guide](https://data-wise.github.io/mediationverse/articles/contributing.html)
+- **Improve docs**: Submit pull requests
 
 **Development Workflow**:
 1. Fork the repository
@@ -296,7 +302,6 @@ The mediationverse is in active development. Contributions are welcome!
 3. Make your changes with tests
 4. Submit a pull request to `dev`
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 ## Citation
 
@@ -304,14 +309,15 @@ If you use packages from the mediationverse in your research, please cite the in
 
 ```
 Tofighi, D. (2026). medfit: Infrastructure for Mediation Model Fitting and
-Extraction. R package version 0.24.2. https://github.com/Data-Wise/medfit
+Extraction. R package. https://github.com/Data-Wise/medfit
 
 Tofighi, D., & MacKinnon, D. P. (2011). RMediation: An R package for
 mediation analysis confidence intervals. Behavior Research Methods, 43,
 692-700. https://CRAN.R-project.org/package=RMediation
 ```
 
-Full citations available via `citation("packagename")`.
+For the version you have installed, run `citation("medfit")`, or
+`mediationverse_citations()` for every installed package.
 
 ## Related Ecosystems
 

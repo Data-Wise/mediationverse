@@ -12,15 +12,18 @@
 #' - **medfit**: Infrastructure for model fitting, extraction, and bootstrap inference
 #' - **probmed**: Probabilistic effect size (P_med)
 #' - **RMediation**: Confidence intervals (DOP, MBCO, MC methods)
-#' - **medrobust**: Sensitivity analysis for unmeasured confounding
+#' - **medrobust**: Sensitivity analysis for a misclassified treatment or mediator
 #' - **medsim**: Simulation infrastructure for mediation research
 #' - **missingmed**: Mediation analysis with multiple imputation and IPW for missing data
 #'
 #' ## Installation
 #'
-#' Install all packages at once:
+#' Install mediationverse and medfit from r-universe:
 #' ```r
-#' install.packages("mediationverse")
+#' install.packages(
+#'   "mediationverse",
+#'   repos = c("https://data-wise.r-universe.dev", "https://cloud.r-project.org")
+#' )
 #' ```
 #'
 #' Or install development versions from GitHub:

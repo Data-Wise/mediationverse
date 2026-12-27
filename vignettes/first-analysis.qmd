@@ -15,7 +15,9 @@ vignette: >
 - Optional packages are guarded, so the page runs even if they are missing.
 :::
 
-⏱️ **5 minutes** • 🟢 Beginner • ✓ 4 steps
+::: {.time-line}
+5 minutes · Beginner · 4 steps
+:::
 
 ## Overview
 
@@ -86,7 +88,8 @@ if (requireNamespace("RMediation", quietly = TRUE)) {
 ## Call 4: effect size
 
 `probmed::pmed()` also accepts the fitted object. P~med~ is the probability
-that the mediator shift leaves a random individual better off.
+that the outcome is higher with the mediator at its treated level than at its control
+level, counting ties as half. A value of 0.5 is neutral.
 
 ```{r}
 #| label: pmed
@@ -104,5 +107,5 @@ if (requireNamespace("probmed", quietly = TRUE)) {
   none of the four calls checks them.
 
 ::: {.next-action}
-**Next step:** extend this to sensitivity analysis and simulation in the [Complete Mediation Analysis Workflow](mediationverse-workflow.html).
+**Next step:** add sensitivity analysis, simulated data and a lavaan model in the [Complete Mediation Analysis Workflow](mediationverse-workflow.html).
 :::
