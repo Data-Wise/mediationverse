@@ -2,7 +2,7 @@ test_that("registry has the expected shape and one row per package", {
   reg <- mediationverse:::mv_registry()
 
   expect_s3_class(reg, "data.frame")
-  expect_named(reg, c("package", "repo", "source", "core", "min_version"))
+  expect_named(reg, c("package", "repo", "source", "core", "min_version", "installed_by"))
   expect_false(anyDuplicated(reg$package) > 0)
   expect_type(reg$core, "logical")
   expect_true(all(reg$source %in% c("CRAN", "GitHub")))
@@ -47,6 +47,13 @@ test_that("minimum versions are valid version strings or NA", {
   expect_no_error(lapply(declared, package_version))
   expect_identical(reg$min_version[reg$package == "medfit"], "0.5.0")
   expect_identical(reg$min_version[reg$package == "RMediation"], "1.5.0")
+})
+
+test_that("installed_by names another GitHub member, or is NA", {
+  reg <- mediationverse:::mv_registry()
+  via <- reg$installed_by[!is.na(reg$installed_by)]
+  expect_true(all(via %in% mediationverse:::mv_github_packages()))
+  expect_identical(reg$installed_by[reg$package == "RMediation"], "missingmed")
 })
 
 test_that("DESCRIPTION's medfit constraint matches the registry minimum", {

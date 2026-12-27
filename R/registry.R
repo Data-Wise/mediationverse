@@ -18,6 +18,10 @@
 #               (checked 2026-12-27).
 #               RMediation's 1.5.0 comes from missingmed's declared
 #               constraint (checked against sibling DESCRIPTIONs 2026-11-16).
+#   installed_by Member that installs this one itself, at a version it pins
+#               (NA for none). missingmed's Remotes pin a GitHub RMediation
+#               newer than CRAN's (checked 2026-12-27), so the CRAN version
+#               must not be requested together with missingmed.
 #
 # Row order is the order members are listed to users: mediationverse first,
 # then the core members.
@@ -40,6 +44,7 @@ mv_registry <- function() {
     ),
     core = c(FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE),
     min_version = c(NA, "0.5.0", NA, "1.5.0", NA, NA, NA),
+    installed_by = c(NA, NA, NA, "missingmed", NA, NA, NA),
     stringsAsFactors = FALSE
   )
 }
@@ -64,6 +69,13 @@ mv_repos <- function() {
   repos <- reg$repo
   names(repos) <- reg$package
   repos
+}
+
+# Which of `packages` another package in `packages` installs itself.
+#' @noRd
+mv_installed_with <- function(packages) {
+  reg <- mv_registry()
+  reg$package[reg$package %in% packages & reg$installed_by %in% packages]
 }
 
 # Names of packages whose recommended install source is CRAN.

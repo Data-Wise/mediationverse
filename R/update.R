@@ -26,7 +26,8 @@
 #' - **medfit**: GitHub (data-wise/medfit); GitHub releases can be newer than
 #'   the CRAN release
 #' - **probmed**: GitHub (data-wise/probmed)
-#' - **RMediation**: CRAN
+#' - **RMediation**: CRAN, or the GitHub version that missingmed needs when
+#'   missingmed is updated too
 #' - **medrobust**: GitHub (data-wise/medrobust)
 #' - **medsim**: GitHub (data-wise/medsim)
 #' - **missingmed**: GitHub (data-wise/missingmed)
@@ -95,8 +96,17 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
     }
   }
 
+  # A member that another one installs is not requested separately: asking for
+  # both sources fails in pak, and lets remotes replace the pinned version.
+  brought <- mv_installed_with(packages)
+  requested <- setdiff(packages, brought)
+
   if (dry_run) {
     lines <- vapply(packages, function(pkg) {
+      if (pkg %in% brought) {
+        reg <- mv_registry()
+        return(sprintf("%s (installed with %s)", pkg, reg$installed_by[reg$package == pkg]))
+      }
       sprintf("%s (from %s)", pkg, mv_source(pkg))
     }, character(1))
     message("Dry run: nothing installed. Would update:")
@@ -117,7 +127,7 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
 
     # Build package specs
     specs <- character(0)
-    for (pkg in packages) {
+    for (pkg in requested) {
       if (pkg %in% names(github_pkgs)) {
         specs <- c(specs, github_pkgs[pkg])
       } else {
@@ -139,7 +149,7 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
     }
 
     # GitHub packages
-    github_to_update <- intersect(packages, names(github_pkgs))
+    github_to_update <- intersect(requested, names(github_pkgs))
     if (length(github_to_update) > 0) {
       if (!requireNamespace("remotes", quietly = TRUE)) {
         stop("Package 'remotes' required. Install with: install.packages('remotes')",
@@ -152,7 +162,7 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
     }
 
     # CRAN packages
-    cran_to_update <- intersect(packages, cran_pkgs)
+    cran_to_update <- intersect(requested, cran_pkgs)
     if (length(cran_to_update) > 0) {
       utils::install.packages(cran_to_update, ...)
     }

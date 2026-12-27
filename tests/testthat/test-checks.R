@@ -506,6 +506,16 @@ test_that("source check warns when a member comes from another source", {
   expect_match(res$fix, "pak::pak")
 })
 
+test_that("source check accepts a GitHub RMediation when missingmed is installed", {
+  from_github <- c(RMediation = "GitHub")
+  mock_env(c(medfit = "0.28.0", RMediation = "1.12.2", missingmed = "0.12.3"),
+           provenance = from_github)
+  expect_identical(mediationverse:::check_sources()$status, "pass")
+
+  mock_env(c(medfit = "0.28.0", RMediation = "1.12.2"), provenance = from_github)
+  expect_identical(mediationverse:::check_sources()$status, "warn")
+})
+
 test_that("source check accepts r-universe for GitHub members and ignores local installs", {
   mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"),
            provenance = c(medfit = "r-universe", probmed = "local"))

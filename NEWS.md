@@ -1,5 +1,12 @@
 # mediationverse (development version)
 
+## Bug fixes
+
+* `mediationverse_update()` no longer stops with "Could not solve package dependencies" when it updates RMediation and
+  missingmed together, which includes the default of updating everything. missingmed needs a newer RMediation than CRAN has
+  and installs it from GitHub, so RMediation is no longer requested from CRAN as well. `dry_run = TRUE` shows this.
+* `mediationverse_sitrep(checks = TRUE)` no longer warns about RMediation from GitHub when missingmed is installed.
+
 ## Documentation
 
 * New article "Which Package Do I Need?": start from your question and find the package, the function and an example to run.

@@ -147,7 +147,7 @@ mediationverse_sitrep <- function(checks = FALSE, updates = FALSE, contracts = F
   # numbers or claims about what CRAN currently has.
   mismatched <- Filter(function(pd) {
     isTRUE(pd$installed) && !is.na(pd$installed_from) &&
-      !source_matches(pd$installed_from, pd$source)
+      !source_expected(pd$package, pd$installed_from)
   }, pkg_data)
 
   if (use_cli) {
@@ -248,6 +248,18 @@ source_matches <- function(from, recommended) {
   } else {
     from %in% c("GitHub", "r-universe")
   }
+}
+
+# TRUE when member `pkg` came from its recommended source, or from GitHub because
+# another installed member installs it from there (missingmed and RMediation).
+#' @noRd
+source_expected <- function(pkg, from) {
+  if (source_matches(from, mv_source(pkg))) {
+    return(TRUE)
+  }
+  reg <- mv_registry()
+  via <- reg$installed_by[match(pkg, reg$package)]
+  !is.na(via) && source_matches(from, "GitHub") && identical(pkg_state(via), "ok")
 }
 
 # TRUE when `installed` is an older version than `latest`; NA when either is

@@ -45,7 +45,8 @@ Package sources:
 \item \strong{medfit}: GitHub (data-wise/medfit); GitHub releases can be newer than
 the CRAN release
 \item \strong{probmed}: GitHub (data-wise/probmed)
-\item \strong{RMediation}: CRAN
+\item \strong{RMediation}: CRAN, or the GitHub version that missingmed needs when
+missingmed is updated too
 \item \strong{medrobust}: GitHub (data-wise/medrobust)
 \item \strong{medsim}: GitHub (data-wise/medsim)
 \item \strong{missingmed}: GitHub (data-wise/missingmed)
