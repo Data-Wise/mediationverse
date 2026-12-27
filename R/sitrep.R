@@ -13,9 +13,7 @@
 #'   Default `FALSE` leaves the report unchanged apart from a one-line hint.
 #'
 #' @param updates Logical. If `TRUE`, look up the newest version of each
-#'   installed member on its recommended source (CRAN for CRAN-recommended
-#'   members, the Data-Wise r-universe for GitHub-recommended ones) and report
-#'   which are outdated. This makes network requests (a few seconds at most);
+#'   installed member on the Data-Wise r-universe and report which are outdated. This makes network requests (a few seconds at most);
 #'   a failed lookup is reported as "Could not check", never an error. Default
 #'   `FALSE` makes no requests.
 #'
@@ -33,8 +31,8 @@
 #'   the installed copy's `DESCRIPTION`: `"CRAN"`, `"GitHub"`, `"r-universe"`,
 #'   `"base"`, `"local"` (source or `load_all()` installs), `"other"`, or `NA`
 #'   (not installed or unreadable). `source` is the *recommended* install source
-#'   (`"CRAN"` or `"GitHub"`) from the ecosystem registry; compare it with
-#'   `installed_from` to see whether an install matches. With `updates = TRUE`
+#'   from the ecosystem registry (`"r-universe"`). A `"GitHub"` copy of a member
+#'   is the same package, so it also counts as matching. With `updates = TRUE`
 #'   two more columns are added: `latest` (newest version on the recommended
 #'   source, `NA` when unknown or not installed) and `outdated` (`TRUE` when the
 #'   installed version is older than `latest`, `NA` when either is unknown).
@@ -47,7 +45,7 @@
 #' mediationverse_sitrep()
 #' mediationverse_sitrep(checks = TRUE)
 #' \dontrun{
-#' mediationverse_sitrep(updates = TRUE)  # contacts CRAN and r-universe
+#' mediationverse_sitrep(updates = TRUE)  # contacts r-universe
 #' mediationverse_sitrep(contracts = TRUE)  # fits a small analysis through the members
 #' }
 #'
@@ -60,9 +58,8 @@ mediationverse_sitrep <- function(checks = FALSE, updates = FALSE, contracts = F
     cli::cli_abort("{.arg contracts} must be TRUE or FALSE.")
   }
 
-  # Members, install sources and repositories come from the internal registry.
+  # Members and install sources come from the internal registry.
   core <- mv_core_packages()
-  github_repos <- mv_repos()
 
   use_cli <- requireNamespace("cli", quietly = TRUE)
 
@@ -102,11 +99,7 @@ mediationverse_sitrep <- function(checks = FALSE, updates = FALSE, contracts = F
 
   for (pd in pkg_data) {
     if (use_cli) {
-      src_label <- if (pd$source == "CRAN") {
-        cli::col_blue("CRAN")
-      } else {
-        cli::col_cyan("GitHub")
-      }
+      src_label <- cli::col_cyan(pd$source)
 
       if (pd$installed) {
         tick <- cli::col_green(cli::symbol$tick)
@@ -120,12 +113,7 @@ mediationverse_sitrep <- function(checks = FALSE, updates = FALSE, contracts = F
         cli::cli_text(
           "  {cross} {.pkg {pd$package}} {.emph (not installed)} [recommended: {src_label}]"
         )
-        repo <- github_repos[pd$package]
-        if (!is.na(repo)) {
-          cli::cli_text(
-            "    Install: {.code pak::pak(\"{repo}\")}"
-          )
-        }
+        cli::cli_text("    Install: {.code {mv_install_code(pd$package)}}")
       }
     } else {
       status <- if (pd$installed) "[x]" else "[ ]"
@@ -147,7 +135,7 @@ mediationverse_sitrep <- function(checks = FALSE, updates = FALSE, contracts = F
   # numbers or claims about what CRAN currently has.
   mismatched <- Filter(function(pd) {
     isTRUE(pd$installed) && !is.na(pd$installed_from) &&
-      !source_expected(pd$package, pd$installed_from)
+      !source_matches(pd$installed_from, pd$source)
   }, pkg_data)
 
   if (use_cli) {
@@ -235,8 +223,8 @@ from_text <- function(from) {
 }
 
 # Whether an installed copy's provenance satisfies the recommended source.
-# Recommended "GitHub" is satisfied by GitHub and r-universe (the same Data-Wise
-# builds); a development install ("local") is never flagged. "CRAN" is
+# Recommended "r-universe" is satisfied by r-universe and GitHub (the same
+# Data-Wise packages); a development install ("local") is never flagged. "CRAN" is
 # satisfied only by CRAN.
 #' @noRd
 source_matches <- function(from, recommended) {
@@ -248,18 +236,6 @@ source_matches <- function(from, recommended) {
   } else {
     from %in% c("GitHub", "r-universe")
   }
-}
-
-# TRUE when member `pkg` came from its recommended source, or from GitHub because
-# another installed member installs it from there (missingmed and RMediation).
-#' @noRd
-source_expected <- function(pkg, from) {
-  if (source_matches(from, mv_source(pkg))) {
-    return(TRUE)
-  }
-  reg <- mv_registry()
-  via <- reg$installed_by[match(pkg, reg$package)]
-  !is.na(via) && source_matches(from, "GitHub") && identical(pkg_state(via), "ok")
 }
 
 # TRUE when `installed` is an older version than `latest`; NA when either is

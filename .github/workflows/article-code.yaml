@@ -1,6 +1,6 @@
 # Runs the R code shown in the README, home page and articles, which use `eval: false` and are
 # therefore not run by R CMD check or the site build. The weekly run catches examples that a new
-# release of a member package breaks.
+# release of a member package breaks. It also checks that every page shows the same install command and that it works.
 on:
   push:
     branches: [main, dev]
@@ -30,7 +30,10 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: local::.
+          extra-packages: local::., any::pak
+
+      - name: Check the install instructions
+        run: Rscript scripts/check-install.R
 
       - name: Run the documented examples
         run: Rscript scripts/check-article-code.R

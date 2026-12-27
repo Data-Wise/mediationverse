@@ -6,9 +6,11 @@
 #
 # Columns:
 #   package     Package name.
-#   repo        GitHub repository ("owner/name"), also used for CRAN members
-#               as an install hint.
-#   source      Where the recommended install comes from: "CRAN" or "GitHub".
+#   repo        GitHub repository ("owner/name").
+#   source      Where the recommended install comes from: "CRAN", "GitHub" or
+#               "r-universe". Every member uses r-universe: all of them resolve
+#               together there, while missingmed pins an exact GitHub RMediation
+#               and CRAN's RMediation is below the minimum (checked 2026-12-27).
 #   core        TRUE for ecosystem members, FALSE for mediationverse itself.
 #   min_version Minimum version the ecosystem requires (NA when none is
 #               declared). Below this the checks fail. For medfit it is 0.5.0,
@@ -16,12 +18,9 @@
 #               te()/pm() and confint(parm = "paths")); mediationverse's
 #               DESCRIPTION requires the same, and CRAN's 0.21.3 meets it
 #               (checked 2026-12-27).
-#               RMediation's 1.5.0 comes from missingmed's declared
-#               constraint (checked against sibling DESCRIPTIONs 2026-11-16).
-#   installed_by Member that installs this one itself, at a version it pins
-#               (NA for none). missingmed's Remotes pin a GitHub RMediation
-#               newer than CRAN's (checked 2026-12-27), so the CRAN version
-#               must not be requested together with missingmed.
+#               RMediation's 1.12.2 is the first version whose
+#               ci_mediation_data() is right for serial and interaction fits
+#               (releases since 1.5.0 gave a wrong indirect effect silently).
 #
 # Row order is the order members are listed to users: mediationverse first,
 # then the core members.
@@ -38,13 +37,9 @@ mv_registry <- function() {
       "Data-Wise/rmediation", "Data-Wise/medrobust", "Data-Wise/medsim",
       "Data-Wise/missingmed"
     ),
-    source = c(
-      "GitHub", "GitHub", "GitHub", "CRAN",
-      "GitHub", "GitHub", "GitHub"
-    ),
+    source = "r-universe",
     core = c(FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE),
-    min_version = c(NA, "0.5.0", NA, "1.5.0", NA, NA, NA),
-    installed_by = c(NA, NA, NA, "missingmed", NA, NA, NA),
+    min_version = c(NA, "0.5.0", NA, "1.12.2", NA, NA, NA),
     stringsAsFactors = FALSE
   )
 }
@@ -71,28 +66,27 @@ mv_repos <- function() {
   repos
 }
 
-# Which of `packages` another package in `packages` installs itself.
+# The Data-Wise r-universe, and the CRAN mirror used when none is set.
 #' @noRd
-mv_installed_with <- function(packages) {
-  reg <- mv_registry()
-  reg$package[reg$package %in% packages & reg$installed_by %in% packages]
+mv_universe <- function() "https://data-wise.r-universe.dev"
+
+#' @noRd
+mv_cran_mirror <- function() "https://cloud.r-project.org"
+
+# Code that installs `packages` from r-universe, for hints and error messages.
+#' @noRd
+mv_install_code <- function(packages) {
+  pkgs <- sprintf("\"%s\"", packages)
+  if (length(pkgs) > 1L) {
+    pkgs <- sprintf("c(%s)", paste(pkgs, collapse = ", "))
+  }
+  sprintf(
+    "install.packages(%s, repos = c(\"%s\", \"%s\"))",
+    pkgs, mv_universe(), mv_cran_mirror()
+  )
 }
 
-# Names of packages whose recommended install source is CRAN.
-#' @noRd
-mv_cran_packages <- function() {
-  reg <- mv_registry()
-  reg$package[reg$source == "CRAN"]
-}
-
-# Names of packages whose recommended install source is GitHub.
-#' @noRd
-mv_github_packages <- function() {
-  reg <- mv_registry()
-  reg$package[reg$source == "GitHub"]
-}
-
-# Recommended install source ("CRAN" or "GitHub") for one package.
+# Recommended install source for one package.
 #' @noRd
 mv_source <- function(package) {
   reg <- mv_registry()
