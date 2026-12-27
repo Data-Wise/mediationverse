@@ -1,6 +1,6 @@
 # Spec Delta: install and update from r-universe (0.5.2)
 
-Status: approved for implementation (owner asked for spec, implementation and tests in one go, 2026-12-27)
+Status: implemented (owner asked for spec, implementation and tests in one go, 2026-12-27)
 Inputs: `BRAINSTORM-install-instructions-2026-12-27.md`, `GRILL-release-0-5-2-2026-12-27.md` (decisions 3-6), and an
 independent adversarial review of the plan (findings folded in below).
 
@@ -62,13 +62,13 @@ label has the same class on both sites and loses its `title` in the browser.
 
 ## Success criteria
 
-- [ ] With medfit 0.29.0 installed and 0.28.0 on r-universe, an update leaves medfit alone.
-- [ ] With r-universe unreachable, an update stops and nothing changes.
-- [ ] A real default update on a copy of an old library completes with RMediation >= 1.12.2.
-- [ ] The user's `repos` option is the same before and after, also after an error.
-- [ ] Changing one copy of the main command makes `check-install.R` fail.
-- [ ] The bar shows on a development build and not on a release build, on desktop and phone.
-- [ ] All tests pass offline; R CMD check has no errors or warnings.
+- [x] With medfit 0.29.0 installed and 0.28.0 on r-universe, an update leaves medfit alone.
+- [x] With r-universe unreachable, an update stops and nothing changes.
+- [x] A real default update on a copy of an old library completes with RMediation >= 1.12.2.
+- [x] The user's `repos` option is the same before and after, also after an error.
+- [x] Changing one copy of the main command makes `check-install.R` fail.
+- [x] The bar shows on a development build and not on a release build, on desktop and phone.
+- [x] All tests pass offline; R CMD check has no errors or warnings.
 
 ## Boundaries
 

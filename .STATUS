@@ -23,8 +23,8 @@ Checked 2026-12-27 (CRAN, r-universe and GitHub releases).
 
 | Package | CRAN | GitHub / r-universe | Notes |
 |---------|------|---------------------|-------|
-| medfit | ✅ 0.21.3 (2026-11-28) | 0.28.0 | `Imports (>= 0.5.0)`, met by CRAN; still in `Remotes` and installed from GitHub by `mediationverse_update()` |
-| RMediation | ✅ 1.11.3 (2026-12-01) | 1.12.2 | 1.12.x is GitHub only; CRAN submission held by the owner (missingmed `.STATUS`, 2026-12-26) |
+| medfit | ✅ 0.21.3 (2026-11-28) | 0.28.0 | `Imports (>= 0.5.0)`, met by CRAN; still in `Remotes`; `mediationverse_update()` installs it from r-universe |
+| RMediation | ✅ 1.11.3 (2026-12-01) | 1.12.2 | `sitrep()` needs >= 1.12.2 (wrong results before); 1.12.x is GitHub and r-universe only; CRAN submission held by the owner (missingmed `.STATUS`, 2026-12-26) |
 | probmed | ❌ | 0.9.0 | CRAN on hold; still in `Remotes` here |
 | medsim | ❌ | 0.7.0 | Blocked on medrobust; still in `Remotes` here |
 | medrobust | ❌ | 0.5.0 | On hold (manuscript); still in `Remotes` here |

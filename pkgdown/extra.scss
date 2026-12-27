@@ -234,6 +234,16 @@ html[data-bs-theme="dark"] .template-home .home-hero { background: var(--yz-pane
 .site-switch a + a { border-left: 1px solid $yz-ochre; }
 .site-switch a:hover, .site-switch a:focus { color: #fff; background-color: $yz-teal; text-decoration: underline; }
 .site-switch a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Install note for the development site. pkgdown marks only development builds "noindex"; the version label cannot be used,
+   because it has the same class on both sites. */
+.dev-note { display: none; }
+html:has(meta[name="robots"][content="noindex"]) {
+  /* The menu bar is fixed, so the note clears it with padding and the page below no longer needs its own gap. */
+  .dev-note { display: block; padding: 5rem 1rem 0.5rem; text-align: center; color: var(--yz-ink);
+    background: var(--yz-panel); border-bottom: 1px solid $yz-ochre; }
+  main, main + aside { margin-top: 1rem; }
+  @media (max-width: 991.98px) { .dev-note { padding-top: 4.25rem; } }
+}
 /* On phones the long package name, version, switch and menu button do not fit one line, and a two-line navbar covers the
    page title. Drop the version there (it is also in the footer). */
 @media (max-width: 575.98px) {
