@@ -13,8 +13,9 @@
 #   min_version Minimum version the ecosystem requires (NA when none is
 #               declared). Below this the checks fail. For medfit it is 0.5.0,
 #               the first version with two result-changing fixes (serial
-#               te()/pm() and confint(parm = "paths")) that CRAN's 0.3.2
-#               predates; mediationverse's DESCRIPTION requires the same.
+#               te()/pm() and confint(parm = "paths")); mediationverse's
+#               DESCRIPTION requires the same, and CRAN's 0.21.3 meets it
+#               (checked 2026-12-27).
 #               RMediation's 1.5.0 comes from missingmed's declared
 #               constraint (checked against sibling DESCRIPTIONs 2026-11-16).
 #

@@ -7,7 +7,8 @@
 \title{mediationverse: Ecosystem for Mediation Analysis in R}
 \description{
 The mediationverse is a collection of R packages for mediation analysis.
-This meta-package loads all core packages with a single \code{library()} command.
+This meta-package installs and attaches medfit, and helps you install, load,
+check and update the other members.
 }
 \details{
 \subsection{Core Packages}{
@@ -17,7 +18,7 @@ The mediationverse includes the following packages:
 \item \strong{medfit}: Infrastructure for model fitting, extraction, and bootstrap inference
 \item \strong{probmed}: Probabilistic effect size (P_med)
 \item \strong{RMediation}: Confidence intervals (DOP, MBCO, MC methods)
-\item \strong{medrobust}: Sensitivity analysis for unmeasured confounding
+\item \strong{medrobust}: Sensitivity analysis for a misclassified treatment or mediator
 \item \strong{medsim}: Simulation infrastructure for mediation research
 \item \strong{missingmed}: Mediation analysis with multiple imputation and IPW for missing data
 }
@@ -25,9 +26,12 @@ The mediationverse includes the following packages:
 
 \subsection{Installation}{
 
-Install all packages at once:
+Install mediationverse and medfit from r-universe:
 
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{install.packages("mediationverse")
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{install.packages(
+  "mediationverse",
+  repos = c("https://data-wise.r-universe.dev", "https://cloud.r-project.org")
+)
 }\if{html}{\out{</div>}}
 
 Or install development versions from GitHub:
@@ -38,9 +42,15 @@ Or install development versions from GitHub:
 
 \subsection{Usage}{
 
-Load all packages:
+Attach medfit, the foundation package:
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{library(mediationverse)
+}\if{html}{\out{</div>}}
+
+Attach the other members with \code{library()} as you need them, or attach every
+installed member at once:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{mediationverse_attach_all()
 }\if{html}{\out{</div>}}
 
 Check installed packages:

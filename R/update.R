@@ -23,8 +23,8 @@
 #'
 #' Package sources:
 #' - **mediationverse**: GitHub (data-wise/mediationverse)
-#' - **medfit**: GitHub (data-wise/medfit) — CRAN has 0.3.2, which predates two
-#'   result-changing fixes in 0.5.0 (serial `te()`/`pm()` and `confint(parm = "paths")`)
+#' - **medfit**: GitHub (data-wise/medfit); GitHub releases can be newer than
+#'   the CRAN release
 #' - **probmed**: GitHub (data-wise/probmed)
 #' - **RMediation**: CRAN
 #' - **medrobust**: GitHub (data-wise/medrobust)

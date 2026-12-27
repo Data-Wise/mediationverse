@@ -1,0 +1,8 @@
+# rforge site checks: /rforge:docs:check --standard (Yazd site standard) and /rforge:r:site --check-leaks.
+site:
+  profile: mediationverse
+  allowlist:
+    # CI deletes it before the build (.github/workflows/pkgdown.yaml), so it never reaches the site.
+    - CLAUDE.md
+    # The public status dashboard, rendered on purpose.
+    - STATUS.md

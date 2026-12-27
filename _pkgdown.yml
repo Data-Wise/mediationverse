@@ -2,7 +2,13 @@ url: https://Data-Wise.github.io/mediationverse/
 
 template:
   bootstrap: 5
-  bootswatch: litera
+  light-switch: true
+  includes:
+    before_navbar: |
+      <div class="site-switch" role="group" aria-label="Documentation version">
+        <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation">Release</a>
+        <a href="https://data-wise.github.io/mediationverse/dev/" aria-label="Dev documentation">Dev</a>
+      </div>
   bslib:
     # Consistent academic blue across ecosystem
     primary: "#0054AD"
@@ -12,92 +18,80 @@ template:
     base_font: { google: "Inter" }
     heading_font: { google: "Montserrat" }
     code_font: { google: "Fira Code" }
-    font-size-base: 0.925rem
+    font-size-base: 1rem
 
 home:
   title: "mediationverse: Ecosystem for Mediation Analysis in R"
   description: >
-    Meta-package that loads all core packages in the mediation analysis
-    ecosystem with a single library() call. Provides unified access to
-    medfit, probmed, RMediation, medrobust, medsim, and missingmed.
+    Meta-package for mediation analysis in R. Attaches medfit and helps you
+    install, load, check and update probmed, RMediation, medrobust, medsim,
+    and missingmed.
   sidebar:
-    structure: [links, license, citation, authors, dev]
+    structure: [package, links, license, citation, authors]
+    components:
+      package:
+        title: Package
+        # Badges live here because pkgdown/index.md, not the README, is the home page.
+        # No CRAN badge: mediationverse is not on CRAN.
+        text: |
+          <div class="package-links">
+          <a href="news/index.html">Release notes</a>
+          <a href="#install">Installation</a>
+          <a href="reference/index.html">Function reference</a>
+          </div>
+          <p class="package-badges"><strong>Install and cite</strong><br>
+          <a href="https://data-wise.r-universe.dev/mediationverse"><img alt="r-universe version" height="20" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdata-wise.r-universe.dev%2Fapi%2Fpackages%2Fmediationverse&amp;query=%24.Version&amp;label=r-universe&amp;color=0b5d5e&amp;labelColor=49465f"></a>
+          <a href="https://github.com/Data-Wise/mediationverse/releases/latest"><img alt="GitHub release" height="20" src="https://img.shields.io/github/v/release/Data-Wise/mediationverse?label=GitHub&amp;color=0b5d5e&amp;labelColor=49465f"></a>
+          <a href="https://github.com/Data-Wise/mediationverse/blob/main/LICENSE.md"><img alt="License" height="20" src="https://img.shields.io/badge/license-GPL--3-0b5d5e?labelColor=49465f"></a>
+          </p>
+          <p class="package-badges"><strong>Health</strong><br>
+          <a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img alt="Lifecycle: experimental" height="20" src="https://img.shields.io/badge/lifecycle-experimental-orange"></a>
+          <a href="https://www.repostatus.org/#wip"><img alt="Repo status" height="20" src="https://www.repostatus.org/badges/latest/wip.svg"></a>
+          <a href="https://github.com/Data-Wise/mediationverse/actions/workflows/R-CMD-check.yaml"><img alt="R-CMD-check" height="20" src="https://img.shields.io/github/actions/workflow/status/Data-Wise/mediationverse/R-CMD-check.yaml?branch=main&amp;label=R-CMD-check"></a>
+          <a href="https://github.com/Data-Wise/mediationverse/actions/workflows/pkgdown.yaml"><img alt="website" height="20" src="https://img.shields.io/github/actions/workflow/status/Data-Wise/mediationverse/pkgdown.yaml?branch=main&amp;label=website"></a>
+          <a href="https://github.com/Data-Wise/mediationverse/compare/main...dev"><img alt="Commits since release" height="20" src="https://img.shields.io/github/commits-since/Data-Wise/mediationverse/latest/dev?label=dev%20since%20release"></a>
+          </p>
   links:
   - text: "r-universe (binaries)"
     href: https://data-wise.r-universe.dev/mediationverse
-  - text: "Report Issues"
-    href: https://github.com/Data-Wise/mediationverse/issues
   - text: "Request Feature"
     href: https://github.com/Data-Wise/mediationverse/issues/new
 
 logo:
   image: man/figures/logo.png
   align: right
+  width: 155px
 
 navbar:
   structure:
-    left:  [home, reference, articles, ecosystem, status, news]
-    right: [search, github]
+    left:  [home, start, reference, articles]
+    right: [search, github, lightswitch]
   components:
     home:
       icon: fas fa-home fa-lg
       href: index.html
       aria-label: Home
+    start:
+      text: Get started
+      href: articles/getting-started.html
     reference:
       text: Reference
       href: reference/index.html
     articles:
-      text: Articles
+      text: Guides
       menu:
-      - text: "Getting Started"
-        href: articles/getting-started.html
-      - text: "A First Analysis in Four Calls"
+      - text: "A first analysis in four calls"
         href: articles/first-analysis.html
+      - text: "Workflow"
+        href: articles/mediationverse-workflow.html
       - text: "Ecosystem"
         href: articles/ecosystem.html
-      - text: "---------"
-      - text: "Ecosystem Overview"
-      - text: "mediationverse Workflow"
-        href: articles/mediationverse-workflow.html
-    ecosystem:
-      text: Ecosystem
-      menu:
-      - text: "📖 Ecosystem Overview (full page)"
-        href: articles/ecosystem.html
-      - text: "---------"
-      - text: "Core Packages"
-      - text: "medfit (Foundation)"
-        href: https://Data-Wise.github.io/medfit/
-      - text: "probmed (P_med Effect Size)"
-        href: https://Data-Wise.github.io/probmed/
-      - text: "RMediation (Confidence Intervals)"
-        href: https://Data-Wise.github.io/rmediation/
-      - text: "medrobust (Sensitivity Analysis)"
-        href: https://Data-Wise.github.io/medrobust/
-      - text: "missingmed (Missing Data)"
-        href: https://Data-Wise.github.io/missingmed/
-      - text: "---------"
-      - text: "Support Packages"
-      - text: "medsim (Simulation Infrastructure)"
-        href: https://Data-Wise.github.io/medsim/
-    status:
-      icon: fas fa-chart-line
-      text: Status
-      menu:
-      - text: "📊 Package Status Dashboard"
-        href: https://github.com/Data-Wise/mediationverse/blob/main/STATUS.md
-      - text: "🗺️ Development Roadmap"
+      - text: "Roadmap"
         href: articles/roadmap.html
-      - text: "🤝 Contributing Guide"
+      - text: "Contributing"
         href: articles/contributing.html
-      - text: "---------"
-      - text: "🧭 Planning Hub"
-        href: https://github.com/Data-Wise/mediation-planning/blob/main/PROJECT-HUB.md
-      - text: "📋 Ecosystem Coordination"
-        href: https://github.com/Data-Wise/mediation-planning/blob/main/docs/ECOSYSTEM-COORDINATION.md
-    news:
-      text: News
-      href: news/index.html
+      - text: "News"
+        href: news/index.html
     github:
       icon: fab fa-github fa-lg
       href: https://github.com/Data-Wise/mediationverse
@@ -120,6 +114,21 @@ reference:
     contents:
       - mediationverse-package
 
+articles:
+  - title: "Start"
+    navbar: ~
+    contents:
+      - getting-started
+      - first-analysis
+  - title: "Guides"
+    contents:
+      - mediationverse-workflow
+      - ecosystem
+  - title: "Project"
+    contents:
+      - roadmap
+      - contributing
+
 development:
   mode: auto
   version_label: default
@@ -133,6 +142,7 @@ authors:
 footer:
   structure:
     left: [developed_by, built_with]
+    center: [ecosystem, status]
     right: [package_version]
   components:
     package_version: "Version {version}"
@@ -140,3 +150,14 @@ footer:
       Developed by [Davood Tofighi](https://orcid.org/0000-0001-8523-7776)
     built_with: |
       Built with [pkgdown](https://pkgdown.r-lib.org/)
+    ecosystem: |
+      **Ecosystem:** [medfit](https://Data-Wise.github.io/medfit/),
+      [probmed](https://Data-Wise.github.io/probmed/),
+      [RMediation](https://Data-Wise.github.io/rmediation/),
+      [medrobust](https://Data-Wise.github.io/medrobust/),
+      [missingmed](https://Data-Wise.github.io/missingmed/),
+      [medsim](https://Data-Wise.github.io/medsim/)
+    status: |
+      **Status:** [Package dashboard](https://github.com/Data-Wise/mediationverse/blob/main/STATUS.md),
+      [Planning hub](https://github.com/Data-Wise/mediation-planning/blob/main/PROJECT-HUB.md),
+      [Ecosystem coordination](https://github.com/Data-Wise/mediation-planning/blob/main/docs/ECOSYSTEM-COORDINATION.md)

@@ -1,3 +1,27 @@
+# mediationverse 0.5.1
+
+Documentation release: the examples in the README and articles run again, and the descriptions of probmed
+and medrobust are correct. No function changed. Distributed through GitHub and r-universe; not a CRAN release.
+
+## Documentation
+
+* Fixed examples that stopped with an error: `bootstrap_mediation()` in the README, "Getting Started" and "Complete
+  Mediation Analysis Workflow", `bound_ne()` and `MediationData()` in "Getting Started", and `extract_mediation()` for a
+  lavaan fit in the workflow article.
+* Corrected what two packages do. P_med is the probability that the outcome is higher with the mediator at its treated
+  level (0.5 is neutral), not the probability of a positive indirect effect. medrobust gives bounds under
+  misclassification, not under unmeasured confounding.
+* New website home page with a worked example, package badges and a Release/Dev switch. The site now follows the shared
+  Yazd stylesheet.
+* Articles open with a short summary, a time estimate and one next step.
+* The `mediationverse_update()` help page no longer describes CRAN's medfit as outdated. The package help page shows how
+  to install from r-universe, and says that `library(mediationverse)` attaches medfit only.
+* The README workflow diagram names `RMediation::ci()`, which accepts a medfit result, instead of `medci()`, which does not.
+
+## Internal
+
+* A new CI check runs the code shown in the README, home page and tutorial articles on every pull request and once a week.
+
 # mediationverse 0.5.0
 
 Feature release: `sitrep()` can now check that the installed members still work together, not only that
