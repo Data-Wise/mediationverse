@@ -2,6 +2,15 @@
 
 ## mediationverse (development version)
 
+### Bug fixes
+
+- [`mediationverse_update()`](https://Data-Wise.github.io/mediationverse/dev/reference/mediationverse_update.md)
+  installs a member’s newest version also right after its release. pak
+  could use a saved package list that was a few hours old, and then
+  installed the previous version.
+- The warning about members that were not updated now says why, for
+  example “RMediation is 1.12.2, but r-universe has 1.13.0”.
+
 ## mediationverse 0.5.2
 
 [`mediationverse_update()`](https://Data-Wise.github.io/mediationverse/dev/reference/mediationverse_update.md)
