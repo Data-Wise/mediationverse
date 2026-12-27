@@ -8,7 +8,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mediationverse</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.1.9000</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.5.2.9000</small>
 
     <div class="site-switch" role="group" aria-label="Documentation version">
   <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
@@ -55,25 +55,30 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="mediationverse-development-version">mediationverse (development version)<a class="anchor" aria-label="anchor" href="#mediationverse-development-version"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.2" id="mediationverse-052">mediationverse 0.5.2<a class="anchor" aria-label="anchor" href="#mediationverse-052"></a></h2>
+<p><code><a href="../reference/mediationverse_update.html">mediationverse_update()</a></code> works again, and everything now installs from the Data-Wise r-universe. Distributed through GitHub and r-universe; not a CRAN release.</p>
+<p><strong>To update from 0.5.1</strong>, run <code>mediationverse_update("mediationverse")</code> and restart R. A plain <code><a href="../reference/mediationverse_update.html">mediationverse_update()</a></code> can stop with “Could not solve package dependencies” in 0.5.1.</p>
 <div class="section level3">
-<h3 id="changes-development-version">Changes<a class="anchor" aria-label="anchor" href="#changes-development-version"></a></h3>
+<h3 id="changes-0-5-2">Changes<a class="anchor" aria-label="anchor" href="#changes-0-5-2"></a></h3>
 <ul><li>
 <code><a href="../reference/mediationverse_update.html">mediationverse_update()</a></code> installs from the Data-Wise r-universe instead of GitHub and CRAN, so all members come from one place and fit together. It never replaces a package that is newer than the r-universe version, stops without installing anything when r-universe cannot be reached, and reports members that were not updated. <code>dry_run = TRUE</code> shows old and new versions. The remotes package is no longer used.</li>
 <li>RMediation 1.12.2 or newer is now required by <code>mediationverse_sitrep(checks = TRUE)</code>. Earlier versions gave a wrong indirect effect, without a warning, when <code><a href="https://data-wise.github.io/rmediation/reference/ci_mediation_data.html" class="external-link">ci_mediation_data()</a></code> got a model with serial mediators or an interaction. If you used them that way, update and rerun those analyses.</li>
 <li>Install hints use r-universe.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-0-5-2">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-5-2"></a></h3>
 <ul><li>
-<code><a href="../reference/mediationverse_update.html">mediationverse_update()</a></code> no longer stops with “Could not solve package dependencies”. To get this fix from 0.5.1, run <code>mediationverse_update("mediationverse")</code>, then restart R.</li>
+<code><a href="../reference/mediationverse_update.html">mediationverse_update()</a></code> no longer stops with “Could not solve package dependencies”. It asked for RMediation from CRAN while missingmed needs a newer version from GitHub.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-0-5-2">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-5-2"></a></h3>
 <ul><li>New article “Which Package Do I Need?”: start from your question and find the package, the function and an example to run.</li>
 <li>One install command on every page. “Getting Started” also covers fixed releases, the development version and troubleshooting.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="internal-development-version">Internal<a class="anchor" aria-label="anchor" href="#internal-development-version"></a></h3>
+<h3 id="internal-0-5-2">Internal<a class="anchor" aria-label="anchor" href="#internal-0-5-2"></a></h3>
 <ul><li>A new CI check compares the install commands and makes sure that all members can be installed together.</li>
 </ul></div>
 </div>
