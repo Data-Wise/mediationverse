@@ -146,12 +146,11 @@ test_that("OpenMx present but RMediation without mbco() warns", {
   expect_match(res$message, "does not export mbco")
 })
 
-test_that("mbco() is not reported available when RMediation is below its minimum", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.4.0"), openmx = TRUE, mbco = TRUE)
-  res <- mediationverse:::check_optional_deps()
-  expect_identical(res$status, "warn")
-  expect_match(res$message, "RMediation 1.4.0 is older than the required 1.12.2")
-  expect_match(res$fix, "RMediation")
+test_that("the mbco() check looks at the export; an old RMediation fails its own version check", {
+  mock_env(c(medfit = "0.7.0", RMediation = "1.11.3"), openmx = TRUE, mbco = TRUE)
+  expect_identical(mediationverse:::check_optional_deps()$status, "pass")
+  res <- mediationverse:::check_min_versions()
+  expect_identical(res$status[res$check == "version:RMediation"], "fail")
 })
 
 test_that("RMediation at its minimum with mbco() passes", {

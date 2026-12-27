@@ -51,8 +51,15 @@ local_fake_library <- function(installed, universe, pak = TRUE, broken = charact
   lib <- new.env()
   lib$installed <- installed
   lib$requested <- character()
+  lib$broken <- broken
+  fake <- lib
+  real_version <- installed_version
   install <- function(pkgs, ...) {
     lib$requested <- c(lib$requested, pkgs)
+    # pak leaves a current package alone, even a broken one, unless told to reinstall.
+    forced <- sub("?reinstall", "", grep("?reinstall", pkgs, value = TRUE, fixed = TRUE), fixed = TRUE)
+    lib$broken <- setdiff(lib$broken, forced)
+    pkgs <- sub("?reinstall", "", pkgs, fixed = TRUE)
     lib$repos <- getOption("repos")
     lib$args <- list(...)
     if (is.null(installer)) lib$installed[pkgs] <- universe[pkgs] else installer(lib, pkgs)
@@ -63,8 +70,11 @@ local_fake_library <- function(installed, universe, pak = TRUE, broken = charact
       if (pkg %in% names(universe)) universe[[pkg]] else NA_character_
     },
     pkg_on_disk = function(pkg) pkg %in% names(lib$installed),
-    pkg_installed = function(pkg) pkg %in% setdiff(names(lib$installed), broken),
-    pkg_version = function(pkg) lib$installed[[pkg]],
+    pkg_installed = function(pkg) pkg %in% setdiff(names(lib$installed), lib$broken),
+    installed_version = function(pkg, lib = NULL) {
+      if (!is.null(lib)) return(real_version(pkg, lib))
+      if (pkg %in% names(fake$installed)) fake$installed[[pkg]] else NA_character_
+    },
     .env = env
   )
   real_require <- base::requireNamespace
@@ -181,6 +191,42 @@ test_that("a member the installer left behind is reported, not counted as update
   expect_identical(out, "medsim")
 })
 
+test_that("a broken member is reinstalled, even when its version is current", {
+  skip_if_not_installed("pak")
+  for (only in c(TRUE, FALSE)) {
+    lib <- local_fake_library(c(probmed = "0.9.0"), universe, broken = "probmed")
+    out <- suppressMessages(mediationverse_update("probmed", only_outdated = only))
+    expect_identical(out, "probmed")
+    expect_length(lib$broken, 0)
+  }
+})
+
+test_that("a member that still cannot be loaded is not reported as updated", {
+  skip_if_not_installed("pak")
+  lib <- local_fake_library(c(probmed = "0.9.0"), universe, broken = "probmed")
+  testthat::local_mocked_bindings(pkg_state = function(pkg) "broken")
+  expect_warning(out <- suppressMessages(mediationverse_update("probmed")), "probmed")
+  expect_length(out, 0)
+})
+
+test_that("installed_version() reads the first library, not the loaded copy", {
+  # stats is loaded from R's own library; a newer copy sits in an earlier one.
+  first <- tempfile("lib")
+  dir.create(file.path(first, "stats"), recursive = TRUE)
+  writeLines(c("Package: stats", "Version: 99.0", "Built: R 4.6.0; ; 2026-12-27; unix"),
+             file.path(first, "stats", "DESCRIPTION"))
+  old <- .libPaths()
+  on.exit({
+    .libPaths(old)
+    unlink(first, recursive = TRUE)
+  })
+  .libPaths(c(first, old))
+  expect_identical(installed_version("stats"), "99.0")
+  expect_identical(installed_version("stats", first), "99.0")
+  expect_true(is.na(installed_version("medfit", first)))
+  expect_true(is.na(installed_version("not.a.package")))
+})
+
 test_that("messages work without cli", {
   skip_if_not_installed("pak")
   lib <- local_fake_library(c(medfit = "0.29.0"), universe)
@@ -190,7 +236,7 @@ test_that("messages work without cli", {
   )
   txt <- update_text(c("medfit", "medsim"))
   expect_match(txt, "medfit 0.29.0, which is newer than 0.28.0")
-  expect_match(txt, "Updated 1 package")
+  expect_match(txt, "1 package now at the r-universe version")
 })
 
 ## ---- only_outdated and dry_run -----------------------------------------------

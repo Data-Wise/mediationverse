@@ -90,12 +90,16 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
   }
   packages <- packages[!newer]
 
+  # pak leaves a package at the right version alone, even when it cannot be
+  # loaded, so a broken one needs a forced reinstall.
+  current <- packages[vapply(packages, function(pkg) {
+    isFALSE(is_outdated(installed[[pkg]], latest[[pkg]]))
+  }, logical(1))]
+  broken <- if (is.null(lib)) {
+    current[vapply(current, function(pkg) identical(pkg_state(pkg), "broken"), logical(1))]
+  }
   if (only_outdated) {
-    current <- vapply(packages, function(pkg) {
-      isFALSE(is_outdated(installed[[pkg]], latest[[pkg]])) &&
-        (!is.null(lib) || identical(pkg_state(pkg), "ok"))
-    }, logical(1))
-    packages <- packages[!current]
+    packages <- setdiff(packages, setdiff(current, broken))
   }
   if (length(packages) == 0L) {
     update_message("All requested members are up to date.", "success")
@@ -118,7 +122,8 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
 
   if (requireNamespace("pak", quietly = TRUE)) {
     update_message("Updating packages using pak...")
-    do.call(pak::pak, c(list(packages), dots))
+    refs <- ifelse(packages %in% broken, paste0(packages, "?reinstall"), packages)
+    do.call(pak::pak, c(list(refs), dots))
   } else {
     update_message("Updating packages using install.packages()...")
     do.call(utils::install.packages, c(list(packages), dots))
@@ -127,32 +132,36 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
   # install.packages() only warns when it fails, so look at what is installed.
   now <- vapply(packages, installed_version, character(1), lib = lib)
   behind <- vapply(packages, function(pkg) {
-    !isFALSE(is_outdated(now[[pkg]], latest[[pkg]]))
+    !isFALSE(is_outdated(now[[pkg]], latest[[pkg]])) ||
+      (pkg %in% broken && !identical(pkg_state(pkg), "ok"))
   }, logical(1))
   if (any(behind)) {
     warning(
-      "Not updated to the r-universe version: ", paste(packages[behind], collapse = ", "), ".",
+      "Could not be updated or repaired: ", paste(packages[behind], collapse = ", "), ".",
       call. = FALSE
     )
   }
   done <- packages[!behind]
   if (length(done) > 0L) {
     update_message(
-      sprintf("Updated %d package%s", length(done), if (length(done) == 1L) "" else "s"), "success"
+      sprintf(
+        "%d package%s now at the r-universe version", length(done), if (length(done) == 1L) "" else "s"
+      ),
+      "success"
     )
   }
   invisible(done)
 }
 
 # Version of an installed package without loading it, NA when it is absent.
-# `lib` is the library the installer was asked to use, if any.
+# `lib` is the library the installer was asked to use, if any. Without it, look
+# through .libPaths() in order: for a loaded package, packageVersion() would
+# otherwise read the loaded copy, which can sit in a later library than the one
+# just installed to.
 #' @noRd
 installed_version <- function(pkg, lib = NULL) {
-  if (is.null(lib)) {
-    return(if (pkg_on_disk(pkg)) pkg_version(pkg) else NA_character_)
-  }
   tryCatch(
-    as.character(utils::packageVersion(pkg, lib.loc = lib[1])),
+    as.character(utils::packageVersion(pkg, lib.loc = if (is.null(lib)) .libPaths() else lib[1])),
     error = function(e) NA_character_
   )
 }

@@ -160,7 +160,7 @@ mediationverse_packages()
 
 ```{r}
 #| label: update
-# Update all packages from GitHub/CRAN
+# Update all packages from r-universe
 mediationverse_update()
 ```
 
