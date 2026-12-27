@@ -120,7 +120,7 @@ The mediationverse uses **selective loading**: only the foundation package (`med
 
 ```r
 library(mediationverse)
-#> ── Attaching mediationverse ─────────────────── 0.5.1 ──
+#> ── Attaching mediationverse ─────────────────── 0.5.2 ──
 #> ✔ medfit 0.21.3 (foundation package)
 #> ℹ Use library(probmed) for P_med effect size
 #> ℹ Use library(RMediation) for DOP/MBCO inference
