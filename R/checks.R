@@ -274,7 +274,7 @@ check_sources <- function() {
     pkg <- reg$package[i]
     if (!identical(pkg_state(pkg), "ok")) next
     from <- pkg_provenance(pkg)
-    if (!is.na(from) && !source_matches(from, reg$source[i])) {
+    if (!is.na(from) && !source_expected(pkg, from)) {
       off <- c(off, sprintf("%s (%s, recommended %s)", pkg, from, reg$source[i]))
     }
   }

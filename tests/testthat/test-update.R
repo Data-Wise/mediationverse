@@ -84,10 +84,60 @@ test_that("pak path defaults to all six packages when `packages` is NULL", {
     out,
     c("mediationverse", "medfit", "probmed", "medrobust", "medsim", "missingmed", "RMediation")
   )
-  # six GitHub slugs + the one CRAN package
-  expect_true(all(c("data-wise/mediationverse", "data-wise/medfit",
-                    "data-wise/probmed", "data-wise/medrobust",
-                    "data-wise/medsim", "data-wise/missingmed", "RMediation") %in% rec$specs))
+  # Six GitHub slugs. RMediation is not requested: missingmed installs it.
+  expect_setequal(
+    unname(rec$specs),
+    c("data-wise/mediationverse", "data-wise/medfit", "data-wise/probmed",
+      "data-wise/medrobust", "data-wise/medsim", "data-wise/missingmed")
+  )
+})
+
+test_that("pak is not asked for CRAN's RMediation together with missingmed", {
+  # missingmed pins a GitHub RMediation in its Remotes, so requesting the CRAN
+  # version as well makes pak fail with "Conflicts with RMediation".
+  skip_if_not_installed("pak")
+  rec <- new.env()
+  local_mocked_bindings(
+    pak = function(pkg, ...) {
+      rec$specs <- pkg
+      invisible(NULL)
+    },
+    .package = "pak"
+  )
+  out <- suppressMessages(mediationverse_update(c("RMediation", "missingmed")))
+  expect_equal(unname(rec$specs), "data-wise/missingmed")
+  # Still reported as updated.
+  expect_equal(out, c("RMediation", "missingmed"))
+})
+
+test_that("remotes fallback does not replace missingmed's RMediation with CRAN's", {
+  skip_if_not_installed("remotes")
+  local_mocked_bindings(
+    requireNamespace = function(package, ...) package != "pak",
+    .package = "base"
+  )
+  slugs <- character(0)
+  local_mocked_bindings(
+    install_github = function(repo, ...) slugs <<- c(slugs, repo),
+    .package = "remotes"
+  )
+  local_mocked_bindings(
+    install.packages = function(...) stop("RMediation must come with missingmed"),
+    .package = "utils"
+  )
+  suppressMessages(mediationverse_update(c("missingmed", "RMediation")))
+  expect_equal(unname(slugs), "data-wise/missingmed")
+})
+
+test_that("dry_run says that RMediation comes with missingmed", {
+  plan <- function(pkgs) {
+    paste(capture.output(
+      mediationverse_update(pkgs, dry_run = TRUE),
+      type = "message"
+    ), collapse = "\n")
+  }
+  expect_match(plan(c("missingmed", "RMediation")), "RMediation (installed with missingmed)", fixed = TRUE)
+  expect_match(plan("RMediation"), "RMediation (from CRAN)", fixed = TRUE)
 })
 
 test_that("pak path falls back to message() when cli is unavailable", {

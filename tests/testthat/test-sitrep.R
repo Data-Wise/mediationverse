@@ -240,3 +240,24 @@ test_that("is_outdated() compares numerically and tolerates unknowns", {
   expect_true(is.na(is_outdated("1.0.0", NA_character_)))
   expect_true(is.na(is_outdated("not a version", "1.0.0")))
 })
+
+test_that("sitrep() accepts a GitHub RMediation only when missingmed is installed", {
+  sources_text <- function(installed) {
+    testthat::local_mocked_bindings(
+      pkg_state = function(pkg) if (pkg %in% installed) "ok" else "absent",
+      pkg_version = function(pkg) "1.12.2",
+      pkg_provenance = function(pkg) "GitHub"
+    )
+    capture.output(mediationverse_sitrep())
+  }
+  hint <- "RMediation installed from GitHub; recommended: CRAN"
+  real_require <- base::requireNamespace
+  testthat::local_mocked_bindings(
+    requireNamespace = function(package, ...) {
+      if (identical(package, "cli")) FALSE else real_require(package, ...)
+    },
+    .package = "base"
+  )
+  expect_false(any(grepl(hint, sources_text(c("medfit", "RMediation", "missingmed")), fixed = TRUE)))
+  expect_true(any(grepl(hint, sources_text(c("medfit", "RMediation")), fixed = TRUE)))
+})
