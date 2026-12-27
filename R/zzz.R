@@ -16,7 +16,7 @@ mv_quiet <- function() {
       packageStartupMessage(
         "medfit could not be loaded.\n",
         "Please ensure it is installed:\n",
-        "  pak::pak('Data-Wise/medfit')"
+        "  ", mv_install_code("medfit")
       )
       return(invisible())
     }

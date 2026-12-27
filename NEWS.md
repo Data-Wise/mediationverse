@@ -1,3 +1,37 @@
+# mediationverse 0.5.2
+
+`mediationverse_update()` works again, and everything now installs from the Data-Wise r-universe. Distributed through GitHub and
+r-universe; not a CRAN release.
+
+**To update from 0.5.1**, run `mediationverse_update("mediationverse")` and restart R. A plain `mediationverse_update()` can stop
+with "Could not solve package dependencies" in 0.5.1.
+
+## Changes
+
+* `mediationverse_update()` installs from the Data-Wise r-universe instead of GitHub and CRAN, so all members come from one
+  place and fit together. It never replaces a package that is newer than the r-universe version, stops without installing
+  anything when r-universe cannot be reached, and reports members that were not updated. `dry_run = TRUE` shows old and new
+  versions. The remotes package is no longer used.
+* RMediation 1.12.2 or newer is now required by `mediationverse_sitrep(checks = TRUE)`. Earlier versions gave a wrong indirect
+  effect, without a warning, when `ci_mediation_data()` got a model with serial mediators or an interaction. If you used
+  them that way, update and rerun those analyses.
+* Install hints use r-universe.
+
+## Bug fixes
+
+* `mediationverse_update()` no longer stops with "Could not solve package dependencies". It asked for RMediation from CRAN while
+  missingmed needs a newer version from GitHub.
+
+## Documentation
+
+* New article "Which Package Do I Need?": start from your question and find the package, the function and an example to run.
+* One install command on every page. "Getting Started" also covers fixed releases, the development version and
+  troubleshooting.
+
+## Internal
+
+* A new CI check compares the install commands and makes sure that all members can be installed together.
+
 # mediationverse 0.5.1
 
 Documentation release: the examples in the README and articles run again, and the descriptions of probmed

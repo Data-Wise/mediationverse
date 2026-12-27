@@ -13,15 +13,15 @@ mediationverse_update(
 }
 \arguments{
 \item{packages}{Character vector of package names to update. Default is
-all core packages.}
+mediationverse and all its members.}
 
-\item{...}{Additional arguments passed to the installation function.}
+\item{...}{Additional arguments passed to the installation function, such as
+\code{lib}. \code{repos} replaces your own repositories; r-universe always comes
+first.}
 
-\item{only_outdated}{Logical. If \code{TRUE}, update only members whose installed
-version is older than the newest on their recommended source, plus members
-that are not installed. A member whose newest version cannot be determined
-(for example offline) is kept. This makes network requests to look up the
-newest versions. Default \code{FALSE}.}
+\item{only_outdated}{Logical. If \code{TRUE}, also skip members that are already
+at the r-universe version. Members that are not installed, or that cannot
+be loaded, are still installed. Default \code{FALSE}.}
 
 \item{dry_run}{Logical. If \code{TRUE}, print what would be installed and return
 it without installing anything. Default \code{FALSE}.}
@@ -31,25 +31,21 @@ Invisibly returns a character vector of updated package names (with
 \code{dry_run = TRUE}, the names that would be updated).
 }
 \description{
-Updates all mediationverse packages to their latest versions from GitHub
-or CRAN.
+Updates the mediationverse packages to their versions on the
+\href{https://data-wise.r-universe.dev}{Data-Wise r-universe}.
 }
 \details{
-This function uses \code{pak::pak()} if available (recommended), otherwise
-falls back to \code{remotes::install_github()} for GitHub packages and
-\code{utils::install.packages()} for CRAN packages.
+The version of each package on r-universe is looked up first, so this needs
+a network connection, also with \code{dry_run = TRUE}. If a version cannot be
+read, the function stops and installs nothing.
 
-Package sources:
-\itemize{
-\item \strong{mediationverse}: GitHub (data-wise/mediationverse)
-\item \strong{medfit}: GitHub (data-wise/medfit); GitHub releases can be newer than
-the CRAN release
-\item \strong{probmed}: GitHub (data-wise/probmed)
-\item \strong{RMediation}: CRAN
-\item \strong{medrobust}: GitHub (data-wise/medrobust)
-\item \strong{medsim}: GitHub (data-wise/medsim)
-\item \strong{missingmed}: GitHub (data-wise/missingmed)
-}
+A package that is newer than the r-universe version, such as a development
+version from GitHub, is kept and reported. To replace it, use
+\code{install.packages()} or \code{pak::pak()} directly.
+
+Packages are installed with \code{pak::pak()} if pak is available, otherwise with
+\code{utils::install.packages()}. Other dependencies come from your own
+repositories (\code{getOption("repos")}).
 }
 \examples{
 \dontrun{

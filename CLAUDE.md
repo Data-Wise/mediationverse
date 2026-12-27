@@ -33,7 +33,11 @@ those are separate repositories: ask before changing them. See `planning/DESIGN-
 - **Read members from the registry.** Use `mv_core_packages()`, `mv_repos()` and `mv_source()`. Do not write a new
   hardcoded list of packages.
 - **No network by default.** Only `mediationverse_sitrep(updates = TRUE)` and `mediationverse_update()` may go online,
-  and never at load time. Version lookups fail soft: they return `NA`, never an error.
+  and never at load time. Version lookups fail soft: they return `NA`, never an error. `mediationverse_update()` then stops
+  before it installs anything.
+- **Install from r-universe.** The install command, the update function and every hint (`mv_install_code()`) use the Data-Wise
+  r-universe. Never suggest plain `install.packages("RMediation")`: CRAN's version is below the minimum.
+- **Never downgrade.** `mediationverse_update()` keeps a member that is newer than the r-universe version.
 - **Leave the user's session alone.** Restore options with `on.exit()`, and wrap code that draws random numbers in
   `preserve_rng()`.
 - **Absent is not broken.** `pkg_state()` returns `"ok"`, `"broken"` (installed but will not load) or `"absent"`. Handle
@@ -43,8 +47,8 @@ those are separate repositories: ask before changing them. See `planning/DESIGN-
 
 ### Adding or changing a member package
 
-Start with `mv_registry()`, then update: `Suggests` and `Remotes` in `DESCRIPTION`, the hints in `R/zzz.R`, the source
-list in `R/update.R`, `tests/testthat/test-registry.R`, `README.md`, `pkgdown/index.md`, `vignettes/ecosystem.qmd` and
+Start with `mv_registry()`, then update: `Suggests` and `Remotes` in `DESCRIPTION`, the hints in `R/zzz.R`,
+`tests/testthat/test-registry.R`, `README.md`, `pkgdown/index.md`, `vignettes/ecosystem.qmd` and
 `_pkgdown.yml`. `STATUS.md` tables between the `rforge:badges` markers are generated; do not edit them by hand.
 
 ## Commands
@@ -55,6 +59,7 @@ Rscript -e 'devtools::test(filter = "sitrep")'      # one file
 Rscript -e 'devtools::document()'                   # after editing roxygen comments
 scripts/check-local.sh                              # quick tests plus R CMD check
 Rscript scripts/check-article-code.R                # run the README and article examples
+Rscript scripts/check-install.R                     # same install command everywhere, and it resolves (needs network)
 ```
 
 `check-article-code.R` runs against the **installed** mediationverse, so install your changes first. A local
@@ -77,6 +82,9 @@ Rscript scripts/check-article-code.R                # run the README and article
 - Describe members by what they do. P_med is a probability (0.5 is neutral), not evidence for an effect. `medrobust`
   handles misclassification, not unmeasured confounding.
 - Say that causal effects need no unmeasured confounding, positivity and consistency wherever an article interprets one.
+- The main install command is the same in the README (twice), `pkgdown/index.md`, Getting Started and the package help. Change all
+  of them and `scripts/check-install.R` together.
+- After a release, wait until r-universe serves the new version before announcing it.
 - Do not hardcode another package's latest version in prose; link to its release notes.
 - Add user-visible changes to `NEWS.md` under the development version.
 

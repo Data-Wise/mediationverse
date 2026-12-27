@@ -75,7 +75,7 @@ check_min_versions <- function() {
       return(check_row(
         check, "warn",
         sprintf("%s is not installed (needs >= %s)", pkg, min_ver),
-        sprintf("pak::pak(\"%s\")", reg$repo[i])
+        mv_install_code(pkg)
       ))
     }
 
@@ -91,7 +91,7 @@ check_min_versions <- function() {
       check_row(
         check, "fail",
         sprintf("%s %s is older than the required %s", pkg, ver, min_ver),
-        sprintf("pak::pak(\"%s\")", reg$repo[i])
+        mv_install_code(pkg)
       )
     } else {
       check_row(
@@ -177,28 +177,15 @@ check_optional_deps <- function() {
     return(check_row(
       "optional:OpenMx", "warn",
       "OpenMx is installed, but RMediation is not, so mbco() is unavailable",
-      "install.packages(\"RMediation\")"
+      mv_install_code("RMediation")
     ))
   }
 
-  reg <- mv_registry()
-  rmed_min <- reg$min_version[reg$package == "RMediation"]
-  rmed_ver <- pkg_version("RMediation")
-  if (is.na(rmed_ver)) {
+  if (is.na(pkg_version("RMediation"))) {
     return(check_row(
       "optional:OpenMx", "warn",
       "RMediation's version could not be read, so mbco() availability cannot be confirmed",
-      "install.packages(\"RMediation\")"
-    ))
-  }
-  if (package_version(rmed_ver) < package_version(rmed_min)) {
-    return(check_row(
-      "optional:OpenMx", "warn",
-      sprintf(
-        "RMediation %s is older than the required %s, so mbco() availability cannot be confirmed",
-        rmed_ver, rmed_min
-      ),
-      "install.packages(\"RMediation\")"
+      mv_install_code("RMediation")
     ))
   }
 
@@ -206,7 +193,7 @@ check_optional_deps <- function() {
     return(check_row(
       "optional:OpenMx", "warn",
       "OpenMx is installed, but the installed RMediation does not export mbco()",
-      "install.packages(\"RMediation\")"
+      mv_install_code("RMediation")
     ))
   }
 
@@ -262,7 +249,7 @@ check_conflicts <- function() {
 
 # Members installed from somewhere other than their recommended source. A
 # warning, not a failure: the version check already fails on a bad version, and
-# a differing source (say, RMediation from GitHub instead of CRAN) can be
+# a differing source (say, medfit from CRAN instead of r-universe) can be
 # deliberate.
 #' @noRd
 check_sources <- function() {
@@ -286,7 +273,7 @@ check_sources <- function() {
   check_row(
     "source", "warn",
     sprintf("Installed from a different source than recommended: %s", paste(off, collapse = "; ")),
-    "Reinstall with pak::pak() from the recommended source if this was not intended"
+    "Run mediationverse_update() if this was not intended"
   )
 }
 
@@ -390,7 +377,7 @@ run_contracts <- function() {
     return(check_row(
       "contract:medfit", "warn",
       "medfit is not available, so the member contracts were not checked",
-      "pak::pak(\"Data-Wise/medfit\")"
+      mv_install_code("medfit")
     ))
   }
 

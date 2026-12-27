@@ -19,18 +19,20 @@
 #'
 #' ## Installation
 #'
-#' Install mediationverse and medfit from r-universe:
+#' Install mediationverse (medfit comes with it), RMediation and probmed from
+#' r-universe:
 #' ```r
 #' install.packages(
-#'   "mediationverse",
-#'   repos = c("https://data-wise.r-universe.dev", "https://cloud.r-project.org")
+#'   c("mediationverse", "RMediation", "probmed"),
+#'   repos = c(
+#'     "https://data-wise.r-universe.dev",
+#'     "https://cloud.r-project.org"
+#'   )
 #' )
 #' ```
 #'
-#' Or install development versions from GitHub:
-#' ```r
-#' pak::pak("Data-Wise/mediationverse")
-#' ```
+#' For a fixed release or the development version, see
+#' \code{vignette("getting-started", package = "mediationverse")}.
 #'
 #' ## Usage
 #'

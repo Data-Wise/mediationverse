@@ -26,18 +26,20 @@ The mediationverse includes the following packages:
 
 \subsection{Installation}{
 
-Install mediationverse and medfit from r-universe:
+Install mediationverse (medfit comes with it), RMediation and probmed from
+r-universe:
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{install.packages(
-  "mediationverse",
-  repos = c("https://data-wise.r-universe.dev", "https://cloud.r-project.org")
+  c("mediationverse", "RMediation", "probmed"),
+  repos = c(
+    "https://data-wise.r-universe.dev",
+    "https://cloud.r-project.org"
+  )
 )
 }\if{html}{\out{</div>}}
 
-Or install development versions from GitHub:
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{pak::pak("Data-Wise/mediationverse")
-}\if{html}{\out{</div>}}
+For a fixed release or the development version, see
+\code{vignette("getting-started", package = "mediationverse")}.
 }
 
 \subsection{Usage}{

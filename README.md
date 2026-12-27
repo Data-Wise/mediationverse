@@ -18,8 +18,14 @@
 ## First 30 Seconds
 
 ```r
-# 1. Install (medfit is installed with it; RMediation is opt-in)
-pak::pak(c("Data-Wise/mediationverse", "RMediation"))
+# 1. Install (medfit comes with mediationverse)
+install.packages(
+  c("mediationverse", "RMediation", "probmed"),
+  repos = c(
+    "https://data-wise.r-universe.dev",
+    "https://cloud.r-project.org"
+  )
+)
 
 # 2. Load (attaches the foundation package, medfit)
 library(mediationverse)
@@ -41,10 +47,6 @@ The **mediationverse** is a collection of R packages for mediation analysis, pro
 ## Quick Start
 
 ```r
-# Install mediationverse (medfit comes with it), plus RMediation (opt-in: it is
-# not installed automatically with mediationverse)
-pak::pak(c("Data-Wise/mediationverse", "RMediation"))
-
 # Load foundation package + packages you need
 library(mediationverse)  # Loads medfit (foundation)
 library(RMediation)      # For confidence intervals
@@ -72,7 +74,7 @@ mediationverse_sitrep(checks = TRUE)
 # Check the installed members still work together (fits a small analysis through RMediation and probmed)
 mediationverse_sitrep(contracts = TRUE)
 
-# Look up newer versions (contacts CRAN and r-universe), then update only what is behind
+# Look up newer versions (contacts r-universe), then update only what is behind
 mediationverse_sitrep(updates = TRUE)
 mediationverse_update(only_outdated = TRUE, dry_run = TRUE)  # preview
 mediationverse_update(only_outdated = TRUE)
@@ -93,33 +95,22 @@ options(mediationverse.quiet = TRUE)
 
 ## Installation
 
-### From r-universe (recommended)
-
-The whole ecosystem is available as pre-built binaries at the
-[Data-Wise r-universe](https://data-wise.r-universe.dev/mediationverse) — no
-compiler needed, and GitHub-only packages resolve automatically:
-
 ```r
 install.packages(
-  "mediationverse",
-  repos = c("https://data-wise.r-universe.dev", "https://cloud.r-project.org")
+  c("mediationverse", "RMediation", "probmed"),
+  repos = c(
+    "https://data-wise.r-universe.dev",
+    "https://cloud.r-project.org"
+  )
 )
 ```
 
-### From GitHub (development)
+This installs mediationverse with medfit, plus the two packages most analyses need next: RMediation for intervals and
+probmed for an effect size. They come from the [Data-Wise r-universe](https://data-wise.r-universe.dev/mediationverse),
+which offers ready-made binaries for recent R versions on many systems; elsewhere R builds them from source.
 
-```r
-# Install via pak. This also installs medfit from GitHub (it is listed in
-# Remotes), which can be newer than the CRAN release.
-pak::pak("Data-Wise/mediationverse")
-```
-
-### From CRAN (future)
-
-```r
-# Planned — once mediationverse itself is submitted to CRAN
-install.packages("mediationverse")
-```
+For a fixed release, the development version or the other packages, see
+[Installation](https://data-wise.github.io/mediationverse/articles/getting-started.html#installation).
 
 ## Usage
 
@@ -129,7 +120,7 @@ The mediationverse uses **selective loading**: only the foundation package (`med
 
 ```r
 library(mediationverse)
-#> ── Attaching mediationverse ─────────────────── 0.5.1 ──
+#> ── Attaching mediationverse ─────────────────── 0.5.2 ──
 #> ✔ medfit 0.21.3 (foundation package)
 #> ℹ Use library(probmed) for P_med effect size
 #> ℹ Use library(RMediation) for DOP/MBCO inference
@@ -195,6 +186,7 @@ ci_result <- ci(med_data, type = "dop")
 
 ### Getting Started
 - [Quick Start Guide](https://data-wise.github.io/mediationverse/articles/getting-started.html)
+- [Which Package Do I Need?](https://data-wise.github.io/mediationverse/articles/which-package.html)
 - [A First Analysis in Four Calls](https://data-wise.github.io/mediationverse/articles/first-analysis.html)
 - [Complete Workflow](https://data-wise.github.io/mediationverse/articles/mediationverse-workflow.html)
 

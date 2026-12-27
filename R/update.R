@@ -1,35 +1,32 @@
 #' Update mediationverse Packages
 #'
 #' @description
-#' Updates all mediationverse packages to their latest versions from GitHub
-#' or CRAN.
+#' Updates the mediationverse packages to their versions on the
+#' [Data-Wise r-universe](https://data-wise.r-universe.dev).
 #'
 #' @param packages Character vector of package names to update. Default is
-#'   all core packages.
-#' @param ... Additional arguments passed to the installation function.
-#' @param only_outdated Logical. If `TRUE`, update only members whose installed
-#'   version is older than the newest on their recommended source, plus members
-#'   that are not installed. A member whose newest version cannot be determined
-#'   (for example offline) is kept. This makes network requests to look up the
-#'   newest versions. Default `FALSE`.
+#'   mediationverse and all its members.
+#' @param ... Additional arguments passed to the installation function, such as
+#'   `lib`. `repos` replaces your own repositories; r-universe always comes
+#'   first.
+#' @param only_outdated Logical. If `TRUE`, also skip members that are already
+#'   at the r-universe version. Members that are not installed, or that cannot
+#'   be loaded, are still installed. Default `FALSE`.
 #' @param dry_run Logical. If `TRUE`, print what would be installed and return
 #'   it without installing anything. Default `FALSE`.
 #'
 #' @details
-#' This function uses `pak::pak()` if available (recommended), otherwise
-
-#' falls back to `remotes::install_github()` for GitHub packages and
-#' `utils::install.packages()` for CRAN packages.
+#' The version of each package on r-universe is looked up first, so this needs
+#' a network connection, also with `dry_run = TRUE`. If a version cannot be
+#' read, the function stops and installs nothing.
 #'
-#' Package sources:
-#' - **mediationverse**: GitHub (data-wise/mediationverse)
-#' - **medfit**: GitHub (data-wise/medfit); GitHub releases can be newer than
-#'   the CRAN release
-#' - **probmed**: GitHub (data-wise/probmed)
-#' - **RMediation**: CRAN
-#' - **medrobust**: GitHub (data-wise/medrobust)
-#' - **medsim**: GitHub (data-wise/medsim)
-#' - **missingmed**: GitHub (data-wise/missingmed)
+#' A package that is newer than the r-universe version, such as a development
+#' version from GitHub, is kept and reported. To replace it, use
+#' `install.packages()` or `pak::pak()` directly.
+#'
+#' Packages are installed with `pak::pak()` if pak is available, otherwise with
+#' `utils::install.packages()`. Other dependencies come from your own
+#' repositories (`getOption("repos")`).
 #'
 #' @return Invisibly returns a character vector of updated package names (with
 #'   `dry_run = TRUE`, the names that would be updated).
@@ -56,19 +53,8 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
     }
   }
 
-  # Package sources come from the internal registry (repos lowercased, as
-  # this function has always passed them to pak/remotes).
-  github_pkgs <- tolower(mv_repos()[mv_github_packages()])
-
-  cran_pkgs <- mv_cran_packages()
-
-  # Default to all packages
-  if (is.null(packages)) {
-    packages <- c(names(github_pkgs), cran_pkgs)
-  }
-
-  # Validate package names
-  all_pkgs <- c(names(github_pkgs), cran_pkgs)
+  all_pkgs <- mv_all_packages()
+  packages <- if (is.null(packages)) all_pkgs else unique(packages)
   invalid <- setdiff(packages, all_pkgs)
   if (length(invalid) > 0) {
     stop(
@@ -78,91 +64,129 @@ mediationverse_update <- function(packages = NULL, ..., only_outdated = FALSE,
     )
   }
 
-  # Keep only members that need an update: outdated ones, and ones not
-  # installed. An unknown latest version keeps the member (install is the
-  # safe default).
+  dots <- list(...)
+  lib <- dots[["lib"]]
+
+  # Without a version from r-universe the installer could silently take an
+  # older CRAN release, so stop before anything changes.
+  latest <- vapply(packages, function(pkg) pkg_latest(pkg, mv_source(pkg)), character(1))
+  if (anyNA(latest)) {
+    stop(
+      "Could not read the r-universe version of ",
+      paste(packages[is.na(latest)], collapse = ", "), ". Nothing was installed.\n",
+      "Check your connection to ", mv_universe(), " and try again.",
+      call. = FALSE
+    )
+  }
+
+  installed <- vapply(packages, installed_version, character(1), lib = lib)
+  newer <- vapply(packages, function(pkg) {
+    isTRUE(is_outdated(latest[[pkg]], installed[[pkg]]))
+  }, logical(1))
+  for (pkg in packages[newer]) {
+    update_message(sprintf(
+      "Keeping %s %s, which is newer than %s on r-universe.", pkg, installed[[pkg]], latest[[pkg]]
+    ))
+  }
+  packages <- packages[!newer]
+
+  # pak leaves a package at the right version alone, even when it cannot be
+  # loaded, so a broken one needs a forced reinstall.
+  current <- packages[vapply(packages, function(pkg) {
+    isFALSE(is_outdated(installed[[pkg]], latest[[pkg]]))
+  }, logical(1))]
+  broken <- if (is.null(lib)) {
+    current[vapply(current, function(pkg) identical(pkg_state(pkg), "broken"), logical(1))]
+  }
   if (only_outdated) {
-    packages <- Filter(function(pkg) {
-      if (!identical(pkg_state(pkg), "ok")) {
-        return(TRUE)
-      }
-      !isFALSE(is_outdated(pkg_version(pkg), pkg_latest(pkg, mv_source(pkg))))
-    }, packages)
-    if (length(packages) == 0L) {
-      msg <- "All requested members are up to date."
-      if (requireNamespace("cli", quietly = TRUE)) cli::cli_alert_success(msg) else message(msg)
-      return(invisible(character(0)))
-    }
+    packages <- setdiff(packages, setdiff(current, broken))
+  }
+  if (length(packages) == 0L) {
+    update_message("All requested members are up to date.", "success")
+    return(invisible(character(0)))
   }
 
   if (dry_run) {
-    lines <- vapply(packages, function(pkg) {
-      sprintf("%s (from %s)", pkg, mv_source(pkg))
-    }, character(1))
-    message("Dry run: nothing installed. Would update:")
-    for (line in lines) message("  ", line)
+    message("Dry run: nothing installed. Would install from r-universe:")
+    for (pkg in packages) {
+      from <- if (is.na(installed[[pkg]])) "(not installed)" else installed[[pkg]]
+      message(sprintf("  %s %s -> %s", pkg, from, latest[[pkg]]))
+    }
     return(invisible(packages))
   }
 
-  # Check for pak
-  use_pak <- requireNamespace("pak", quietly = TRUE)
+  user_repos <- if (is.null(dots[["repos"]])) getOption("repos") else dots[["repos"]]
+  dots[["repos"]] <- NULL
+  old <- options(repos = update_repos(user_repos))
+  on.exit(options(old), add = TRUE)
 
-  if (use_pak) {
-    # Use pak (preferred)
-    if (requireNamespace("cli", quietly = TRUE)) {
-      cli::cli_alert_info("Updating packages using {.pkg pak}...")
-    } else {
-      message("Updating packages using pak...")
-    }
-
-    # Build package specs
-    specs <- character(0)
-    for (pkg in packages) {
-      if (pkg %in% names(github_pkgs)) {
-        specs <- c(specs, github_pkgs[pkg])
-      } else {
-        specs <- c(specs, pkg)
-      }
-    }
-
-    pak::pak(specs, ...)
+  if (requireNamespace("pak", quietly = TRUE)) {
+    update_message("Updating packages using pak...")
+    refs <- ifelse(packages %in% broken, paste0(packages, "?reinstall"), packages)
+    do.call(pak::pak, c(list(refs), dots))
   } else {
-    # Fall back to remotes/install.packages
-    if (requireNamespace("cli", quietly = TRUE)) {
-      cli::cli_alert_warning(
-        "Package {.pkg pak} not found. Using {.pkg remotes} instead."
-      )
-      cli::cli_text("Install pak for faster updates: {.code install.packages('pak')}")
-    } else {
-      message("Package 'pak' not found. Using remotes instead.")
-      message("Install pak for faster updates: install.packages('pak')")
-    }
-
-    # GitHub packages
-    github_to_update <- intersect(packages, names(github_pkgs))
-    if (length(github_to_update) > 0) {
-      if (!requireNamespace("remotes", quietly = TRUE)) {
-        stop("Package 'remotes' required. Install with: install.packages('remotes')",
-          call. = FALSE
-        )
-      }
-      for (pkg in github_to_update) {
-        remotes::install_github(github_pkgs[pkg], ...)
-      }
-    }
-
-    # CRAN packages
-    cran_to_update <- intersect(packages, cran_pkgs)
-    if (length(cran_to_update) > 0) {
-      utils::install.packages(cran_to_update, ...)
-    }
+    update_message("Updating packages using install.packages()...")
+    do.call(utils::install.packages, c(list(packages), dots))
   }
 
-  if (requireNamespace("cli", quietly = TRUE)) {
-    cli::cli_alert_success("Updated {length(packages)} package{?s}")
-  } else {
-    message(sprintf("Updated %d package(s)", length(packages)))
+  # install.packages() only warns when it fails, so look at what is installed.
+  now <- vapply(packages, installed_version, character(1), lib = lib)
+  behind <- vapply(packages, function(pkg) {
+    !isFALSE(is_outdated(now[[pkg]], latest[[pkg]])) ||
+      (pkg %in% broken && !identical(pkg_state(pkg), "ok"))
+  }, logical(1))
+  if (any(behind)) {
+    warning(
+      "Could not be updated or repaired: ", paste(packages[behind], collapse = ", "), ".",
+      call. = FALSE
+    )
   }
+  done <- packages[!behind]
+  if (length(done) > 0L) {
+    update_message(
+      sprintf(
+        "%d package%s now at the r-universe version", length(done), if (length(done) == 1L) "" else "s"
+      ),
+      "success"
+    )
+  }
+  invisible(done)
+}
 
-  invisible(packages)
+# Version of an installed package without loading it, NA when it is absent.
+# `lib` is the library the installer was asked to use, if any. Without it, look
+# through .libPaths() in order: for a loaded package, packageVersion() would
+# otherwise read the loaded copy, which can sit in a later library than the one
+# just installed to.
+#' @noRd
+installed_version <- function(pkg, lib = NULL) {
+  tryCatch(
+    as.character(utils::packageVersion(pkg, lib.loc = if (is.null(lib)) .libPaths() else lib[1])),
+    error = function(e) NA_character_
+  )
+}
+
+# r-universe first, then the user's repositories. An unset CRAN mirror would
+# make install.packages() stop in a non-interactive session.
+#' @noRd
+update_repos <- function(user) {
+  user <- unlist(user)
+  if (length(user) == 0L) {
+    user <- c(CRAN = "@CRAN@")
+  }
+  user[user == "@CRAN@"] <- mv_cran_mirror()
+  c(datawise = mv_universe(), user[sub("/+$", "", user) != mv_universe()])
+}
+
+# One line to the user, through cli when it is available.
+#' @noRd
+update_message <- function(text, type = c("info", "success")) {
+  type <- match.arg(type)
+  if (!requireNamespace("cli", quietly = TRUE)) {
+    message(text)
+  } else if (type == "success") {
+    cli::cli_alert_success("{text}")
+  } else {
+    cli::cli_alert_info("{text}")
+  }
 }
