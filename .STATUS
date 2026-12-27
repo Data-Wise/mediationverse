@@ -3,10 +3,10 @@ priority: P2
 progress: 92
 kind: package
 cran_state: dev
-next: ⛔ BLOCKED — cascade Phase 4 (last), still waiting on 3 of 4 deps (re-verified against CRAN 2026-11-16: only medfit 0.3.2 and RMediation 1.6.1 are published; probmed, medrobust, medsim, missingmed are not). probmed hasn't submitted (needs Remotes drop + version bump + submit, see probmed `.STATUS`); medrobust ⏸ ON HOLD (CRAN-ready 0E/0W/1N, submission paused pending its associated manuscript's journal submission — not a technical blocker); medsim ⛔ blocked purely on medrobust's hold. Once probmed + medrobust + medsim are all on CRAN: drop Remotes entries here, CRAN-check, submit.
-done: 2026-11-18 — ADHD-friendly site redesign merged to dev (PRs #50-#54, ships with the next release; `/dev/` only until then): new `pkgdown/extra.scss` (72ch measure, AA contrast, focus outlines, reduced motion, `.tldr`/`.next-action`/`.time-line`), 4-item navbar, README "First 30 Seconds", TL;DR + time line + one next-action on every article. Also merged the sibling-package plan (`planning/PLAN-sibling-packages-2026-11-18.md`, PR #49). Earlier, 2026-11-17 — 0.5.0 released (tag `v0.5.0`): `sitrep(contracts = TRUE)` fits a small analysis through medfit, RMediation and probmed and reports one pass/fail row per hand-off (plan: `planning/PLAN-release-0.5.0-2026-11-17.md`; PR #45). Earlier, r-universe serves 0.4.0 (bc3643f); added the "A First Analysis in Four Calls" article (PR #42, in dev, ships with the next release; docs-only recipe from `planning/DESIGN-mediate-pipeline-2026-11-17.md`, no `mediate()`). Earlier, 0.4.0 released (tag `v0.4.0`): `sitrep(updates = TRUE)` and `mediationverse_update(only_outdated, dry_run)` for outdated-member detection (plan: `planning/PLAN-release-0.4.0-2026-11-17.md`). Earlier, 0.3.0 released (tag `v0.3.0`): sitrep install-provenance (PR #33), `mediationverse_news()`, `mediationverse_attach_all()` and the `mediationverse.quiet` option (PR #34); plan in `planning/PLAN-release-0.3.0-2026-11-17.md`. Earlier, 2026-11-16 — registry refactor, `mediationverse_citations()`, `sitrep(checks = TRUE)` and the two Codex-review fixes were released as 0.2.0 (tag `v0.2.0`; spec/plan in `planning/*release-0.2.0*`). Earlier, 2026-06-22 — test coverage 83.1%→93.9% (sitrep.R + packages.R now 100%; cli-fallback + not-installed branches covered) via PR #12; suite is 103 tests / 0 fail (NOT the "thin 1 test_that" the old note claimed — that was stale). Removed the non-functional Gemini review bot (5 gemini-*.yml failing every PR on missing GEMINI_API_KEY) via PR #13.
+next: ⛔ BLOCKED — cascade Phase 4 (last), waiting on 3 declared deps (checked against CRAN 2026-12-27: medfit 0.21.3 and RMediation 1.11.3 are published; probmed, medrobust and medsim are not). probmed ⏸ CRAN on hold per its `.STATUS` (`Remotes` already dropped, 0.9.0 released on GitHub); medrobust ⏸ ON HOLD until its associated manuscript is submitted to a journal (0.5.0 released on GitHub); medsim ⛔ blocked on medrobust, and its `Remotes` still list medrobust and probmed. Once all three are on CRAN: drop `Remotes` entries here (medfit's can go now as far as the version floor is concerned: CRAN 0.21.3 meets `>= 0.5.0`), CRAN-check, submit.
+done: 2026-12-21 — merged to dev since the last update, ships with the next release: `STATUS.md` dashboard split and status guidance refresh (PR #56), Yazd site theme, logo and favicons (PR #57), medfit version text in README and getting-started (PR #58). Earlier, 2026-11-18 — ADHD-friendly site redesign merged to dev (PRs #50-#54, ships with the next release; `/dev/` only until then): new `pkgdown/extra.scss` (72ch measure, AA contrast, focus outlines, reduced motion, `.tldr`/`.next-action`/`.time-line`), 4-item navbar, README "First 30 Seconds", TL;DR + time line + one next-action on every article. Also merged the sibling-package plan (`planning/PLAN-sibling-packages-2026-11-18.md`, PR #49). Earlier, 2026-11-17 — 0.5.0 released (tag `v0.5.0`): `sitrep(contracts = TRUE)` fits a small analysis through medfit, RMediation and probmed and reports one pass/fail row per hand-off (plan: `planning/PLAN-release-0.5.0-2026-11-17.md`; PR #45). Earlier, r-universe serves 0.4.0 (bc3643f); added the "A First Analysis in Four Calls" article (PR #42, in dev, ships with the next release; docs-only recipe from `planning/DESIGN-mediate-pipeline-2026-11-17.md`, no `mediate()`). Earlier, 0.4.0 released (tag `v0.4.0`): `sitrep(updates = TRUE)` and `mediationverse_update(only_outdated, dry_run)` for outdated-member detection (plan: `planning/PLAN-release-0.4.0-2026-11-17.md`). Earlier, 0.3.0 released (tag `v0.3.0`): sitrep install-provenance (PR #33), `mediationverse_news()`, `mediationverse_attach_all()` and the `mediationverse.quiet` option (PR #34); plan in `planning/PLAN-release-0.3.0-2026-11-17.md`. Earlier, 2026-11-16 — registry refactor, `mediationverse_citations()`, `sitrep(checks = TRUE)` and the two Codex-review fixes were released as 0.2.0 (tag `v0.2.0`; spec/plan in `planning/*release-0.2.0*`). Earlier, 2026-06-22 — test coverage 83.1%→93.9% (sitrep.R + packages.R now 100%; cli-fallback + not-installed branches covered) via PR #12; suite is 103 tests / 0 fail (NOT the "thin 1 test_that" the old note claimed — that was stale). Removed the non-functional Gemini review bot (5 gemini-*.yml failing every PR on missing GEMINI_API_KEY) via PR #13.
 type: r
-last_updated: 2026-11-18
+last_updated: 2026-12-27
 
 ## mediationverse — Ecosystem Meta-Package
 
@@ -19,23 +19,24 @@ Meta-package that loads the core mediation ecosystem: `medfit`, `probmed`,
 
 ## CRAN Status by Dependency
 
-| Package | CRAN | Notes |
-|---------|------|-------|
-| medfit | ✅ 0.3.2 | `Imports (>= 0.2.0)`; installed from GitHub by `mediationverse_update()` because CRAN 0.3.2 predates two result-changing fixes in 0.5.0 (GitHub/r-universe) |
-| RMediation | ✅ 1.6.1 | Released 2026-07-21 |
-| probmed | ❌ | Still GitHub-only |
-| medsim | ❌ | Still in `Remotes: Data-Wise/medsim` |
-| medrobust | ❌ | Still in `Remotes: Data-Wise/medrobust` |
-| missingmed | ❌ | Core member since the dev version; not in `Remotes`/`Suggests`; the old probmed `medfit@v0.3.0` pin no longer exists (probmed 0.4.1 and missingmed 0.10.0 resolve together, verified with pak 2026-11-16), so it could be added later; 0.6.0 on r-universe |
+Checked 2026-12-27 (CRAN, r-universe and GitHub releases).
+
+| Package | CRAN | GitHub / r-universe | Notes |
+|---------|------|---------------------|-------|
+| medfit | ✅ 0.21.3 (2026-11-28) | 0.28.0 | `Imports (>= 0.5.0)`, met by CRAN; still in `Remotes` and installed from GitHub by `mediationverse_update()` |
+| RMediation | ✅ 1.11.3 (2026-12-01) | 1.12.2 | 1.12.x is GitHub only; CRAN submission held by the owner (missingmed `.STATUS`, 2026-12-26) |
+| probmed | ❌ | 0.9.0 | CRAN on hold; still in `Remotes` here |
+| medsim | ❌ | 0.7.0 | Blocked on medrobust; still in `Remotes` here |
+| medrobust | ❌ | 0.5.0 | On hold (manuscript); still in `Remotes` here |
+| missingmed | ❌ | 0.12.2 | Core member; not in `Remotes`/`Suggests`, so it does not block this package; on hold, and needs RMediation >= 1.12.0 on CRAN first |
 
 ---
 
-## Active worktrees
+## Unmerged local branch
 
-- `feature/adhd-friendly-status-dashboard` — `~/.git-worktrees/mediationverse/feature-adhd-friendly-status-dashboard`
-  (paired with atlas repo worktree at the same branch name, `~/.git-worktrees/atlas/feature-adhd-friendly-status-dashboard`).
-  ORCHESTRATE-adhd-friendly-status-dashboard.md in the mediationverse worktree root. Not started
-  (created 2026-07-23, no phases begun).
+- `feature/adhd-friendly-status-dashboard` — local only, never pushed; 1 commit not on `dev`
+  (`75757c3`, 2026-07-23, `fix(sitrep)`: CRAN status from live package metadata), 41 commits
+  behind `origin/dev`. Its worktree no longer exists (checked 2026-12-27). Decide: revive or drop.
 
 ---
 
@@ -97,8 +98,8 @@ Meta-package that loads the core mediation ecosystem: `medfit`, `probmed`,
 
 ## Next
 
-1. **CRAN path for medsim / medrobust / probmed** — unblocks dropping their `Remotes:` entries and submitting mediationverse itself to CRAN.
-2. **Test coverage** — done: 36 `test_that` blocks across 5 test files; 93.88% coverage, re-measured 2026-11-16 (was 93.9% after PR #12); weakest file is `R/zzz.R` at 64.29%.
+1. **CRAN path for medrobust / medsim / probmed** — unblocks dropping their `Remotes:` entries and submitting mediationverse itself to CRAN. All three are on hold or blocked (see `next:`).
+2. **Test coverage** — 186 `test_that` blocks across 13 test files (counted 2026-12-27); last recorded coverage 96.51% at 0.2.0 (2026-11-16), not re-measured since.
 3. **mediationverse_sitrep()** — done (shipped; covered in `test-sitrep.R`).
 
 ## Ecosystem roadmap (moved out of public README.md, 2026-08-04)
@@ -110,7 +111,7 @@ Full ecosystem roadmap, preserved here for internal tracking:
 | ---------- | ----------- | --------------- |
 | medfit     | Published   | Phase 5 — serial mediation |
 | RMediation | Published   | Maintenance only |
-| probmed    | Not on CRAN | Drop `Remotes` pin, submit to CRAN |
+| probmed    | Not on CRAN | On hold; `Remotes` dropped, submit when lifted |
 | medrobust  | Not on CRAN | On hold — pending associated manuscript submission, then CRAN |
 | medsim     | Not on CRAN | Blocked on medrobust CRAN acceptance, then CRAN |
 
