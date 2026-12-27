@@ -2,7 +2,8 @@
 #'
 #' @description
 #' The mediationverse is a collection of R packages for mediation analysis.
-#' This meta-package loads all core packages with a single `library()` command.
+#' This meta-package installs and attaches medfit, and helps you install, load,
+#' check and update the other members.
 #'
 #' @details
 #' ## Core Packages
@@ -33,9 +34,15 @@
 #'
 #' ## Usage
 #'
-#' Load all packages:
+#' Attach medfit, the foundation package:
 #' ```r
 #' library(mediationverse)
+#' ```
+#'
+#' Attach the other members with `library()` as you need them, or attach every
+#' installed member at once:
+#' ```r
+#' mediationverse_attach_all()
 #' ```
 #'
 #' Check installed packages:

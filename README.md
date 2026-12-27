@@ -129,7 +129,7 @@ The mediationverse uses **selective loading**: only the foundation package (`med
 
 ```r
 library(mediationverse)
-#> ── Attaching mediationverse ─────────────────── 0.5.0 ──
+#> ── Attaching mediationverse ─────────────────── 0.5.1 ──
 #> ✔ medfit 0.21.3 (foundation package)
 #> ℹ Use library(probmed) for P_med effect size
 #> ℹ Use library(RMediation) for DOP/MBCO inference
@@ -212,7 +212,7 @@ ci_result <- ci(med_data, type = "dop")
 
 ## Package Ecosystem
 
-The mediationverse follows a **modular architecture** with **selective loading** inspired by [tidyverse](https://www.tidyverse.org/) and [easystats](https://easystats.github.io/easystats/):
+The mediationverse follows a **modular architecture** with **selective loading** inspired by [tidyverse](https://tidyverse.org/) and [easystats](https://easystats.github.io/easystats/):
 
 ### Data Flow
 
@@ -229,7 +229,7 @@ extract_mediation()  ──────►  MediationData object
    │              │
    ▼              ▼
 RMediation::   medfit::
-medci()        bootstrap_mediation()
+ci()           bootstrap_mediation()
    │              │
    └──────────────┘
           │
@@ -323,7 +323,7 @@ For the version you have installed, run `citation("medfit")`, or
 
 The mediationverse draws inspiration from:
 
-- [**tidyverse**](https://www.tidyverse.org/) - Cohesive data science packages
+- [**tidyverse**](https://tidyverse.org/) - Cohesive data science packages
 - [**easystats**](https://easystats.github.io/easystats/) - Statistical modeling ecosystem
 - [**mlr3**](https://mlr3.mlr-org.com/) - Machine learning framework
 

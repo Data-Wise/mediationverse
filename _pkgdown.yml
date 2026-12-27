@@ -23,9 +23,9 @@ template:
 home:
   title: "mediationverse: Ecosystem for Mediation Analysis in R"
   description: >
-    Meta-package that loads all core packages in the mediation analysis
-    ecosystem with a single library() call. Provides unified access to
-    medfit, probmed, RMediation, medrobust, medsim, and missingmed.
+    Meta-package for mediation analysis in R. Attaches medfit and helps you
+    install, load, check and update probmed, RMediation, medrobust, medsim,
+    and missingmed.
   sidebar:
     structure: [package, links, license, citation, authors]
     components:
