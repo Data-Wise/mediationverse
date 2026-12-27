@@ -5,6 +5,8 @@
 * `mediationverse_update()` installs a member's newest version also right after its release. pak could use a saved package list
   that was a few hours old, and then installed the previous version.
 * The warning about members that were not updated now says why, for example "RMediation is 1.12.2, but r-universe has 1.13.0".
+* `mediationverse_sitrep()` no longer says that packages installed from GitHub "come from their recommended source". It now says
+  that r-universe, GitHub and local builds are all fine.
 
 # mediationverse 0.5.2
 

@@ -142,7 +142,7 @@ mediationverse_sitrep <- function(checks = FALSE, updates = FALSE, contracts = F
     cli::cli_rule()
     cli::cli_h2("Install sources")
     if (length(mismatched) == 0L) {
-      cli::cli_text("Installed members come from their recommended source.")
+      cli::cli_text(sources_ok_text())
     } else {
       bullets <- vapply(mismatched, function(pd) {
         sprintf("{.pkg %s} installed from %s; recommended: %s",
@@ -155,7 +155,7 @@ mediationverse_sitrep <- function(checks = FALSE, updates = FALSE, contracts = F
     cat(strrep("-", 50), "\n")
     cat("Install sources:\n")
     if (length(mismatched) == 0L) {
-      cat("  Installed members come from their recommended source.\n")
+      cat("  ", sources_ok_text(), "\n", sep = "")
     } else {
       for (pd in mismatched) {
         cat(sprintf("  [!] %s installed from %s; recommended: %s\n",
@@ -236,6 +236,13 @@ source_matches <- function(from, recommended) {
   } else {
     from %in% c("GitHub", "r-universe")
   }
+}
+
+# Shown when source_matches() accepts every member. It names the accepted sources
+# instead of claiming that each copy came from the recommended one.
+#' @noRd
+sources_ok_text <- function() {
+  "No source problems: r-universe, GitHub and local builds are all fine."
 }
 
 # TRUE when `installed` is an older version than `latest`; NA when either is

@@ -487,11 +487,12 @@ test_that("mv_checks() includes the load check and sitrep(checks = TRUE) reports
   expect_true(any(grepl("installed but cannot be loaded", r$text)))
 })
 
-test_that("source check passes when members come from their recommended source", {
+test_that("source check passes when members come from an accepted source", {
   mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
   res <- mediationverse:::check_sources()
   expect_identical(res$check, "source")
   expect_identical(res$status, "pass")
+  expect_no_match(res$message, "recommended source")
 })
 
 test_that("source check warns when a member comes from another source", {
