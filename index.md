@@ -56,9 +56,9 @@ install.packages(
 )
 ```
 
-mediationverse installs medfit. The other packages are optional: add
-them when you need them. To install from GitHub instead, use
-`pak::pak("Data-Wise/mediationverse")`.
+medfit comes with mediationverse. For the other packages, a fixed
+release or the development version, see
+[Installation](https://Data-Wise.github.io/mediationverse/articles/getting-started.html#installation).
 
 Then check your setup:
 
@@ -81,6 +81,10 @@ mediationverse_sitrep()
   the treatment or mediator is misclassified
 - [**medsim**](https://data-wise.github.io/medsim/) simulation studies
 
+Not sure? [Which package do I
+need?](https://Data-Wise.github.io/mediationverse/articles/which-package.md)
+starts from your question.
+
 [`library(mediationverse)`](https://Data-Wise.github.io/mediationverse/)
 attaches medfit only. Load the others with
 [`library()`](https://rdrr.io/r/base/library.html), or all at once with
@@ -90,10 +94,17 @@ attaches medfit only. Load the others with
 
 - `mediationverse_sitrep(checks = TRUE)` finds old versions, missing
   packages and function conflicts.
+
 - `mediationverse_sitrep(contracts = TRUE)` tests that the installed
   packages work together.
+
 - `mediationverse_update(only_outdated = TRUE, dry_run = TRUE)` previews
   which packages would be updated.
+
+- “Could not solve package dependencies” from
+  [`mediationverse_update()`](https://Data-Wise.github.io/mediationverse/reference/mediationverse_update.md)
+  is a [known problem in
+  0.5.1](https://Data-Wise.github.io/mediationverse/articles/getting-started.html#troubleshooting).
 
 Still stuck? [Report an
 issue](https://github.com/Data-Wise/mediationverse/issues).

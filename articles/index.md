@@ -4,6 +4,8 @@
 
 - [Getting Started with
   mediationverse](https://Data-Wise.github.io/mediationverse/articles/getting-started.md):
+- [Which Package Do I
+  Need?](https://Data-Wise.github.io/mediationverse/articles/which-package.md):
 - [A First Analysis in Four
   Calls](https://Data-Wise.github.io/mediationverse/articles/first-analysis.md):
 

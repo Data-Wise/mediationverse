@@ -7,7 +7,9 @@
 - **medfit** is the shared foundation: it fits models and stores the
   results other packages read.
 - The **mediationverse** meta-package loads only `medfit` by default.
-- Use the package table below to find the right package and its website.
+- Use the package table below for roles and websites. To choose by
+  question, see [Which Package Do I
+  Need?](https://Data-Wise.github.io/mediationverse/articles/which-package.md)
 
 ## What the ecosystem is
 

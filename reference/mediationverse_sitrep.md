@@ -27,11 +27,10 @@ mediationverse_sitrep(checks = FALSE, updates = FALSE, contracts = FALSE)
 - updates:
 
   Logical. If `TRUE`, look up the newest version of each installed
-  member on its recommended source (CRAN for CRAN-recommended members,
-  the Data-Wise r-universe for GitHub-recommended ones) and report which
-  are outdated. This makes network requests (a few seconds at most); a
-  failed lookup is reported as "Could not check", never an error.
-  Default `FALSE` makes no requests.
+  member on the Data-Wise r-universe and report which are outdated. This
+  makes network requests (a few seconds at most); a failed lookup is
+  reported as "Could not check", never an error. Default `FALSE` makes
+  no requests.
 
 - contracts:
 
@@ -55,16 +54,16 @@ Invisibly returns a data frame with columns `package`, `installed`,
 from the installed copy's `DESCRIPTION`: `"CRAN"`, `"GitHub"`,
 `"r-universe"`, `"base"`, `"local"` (source or `load_all()` installs),
 `"other"`, or `NA` (not installed or unreadable). `source` is the
-*recommended* install source (`"CRAN"` or `"GitHub"`) from the ecosystem
-registry; compare it with `installed_from` to see whether an install
-matches. With `updates = TRUE` two more columns are added: `latest`
-(newest version on the recommended source, `NA` when unknown or not
-installed) and `outdated` (`TRUE` when the installed version is older
-than `latest`, `NA` when either is unknown). With `checks = TRUE` (or
-`contracts = TRUE`) the checks are attached as the `"checks"` attribute:
-a data frame with columns `check`, `status` (`"pass"`, `"warn"` or
-`"fail"`), `message` and `fix`. Called mainly for its side effect of
-printing the situation report.
+*recommended* install source from the ecosystem registry
+(`"r-universe"`). A `"GitHub"` copy of a member is the same package, so
+it also counts as matching. With `updates = TRUE` two more columns are
+added: `latest` (newest version on the recommended source, `NA` when
+unknown or not installed) and `outdated` (`TRUE` when the installed
+version is older than `latest`, `NA` when either is unknown). With
+`checks = TRUE` (or `contracts = TRUE`) the checks are attached as the
+`"checks"` attribute: a data frame with columns `check`, `status`
+(`"pass"`, `"warn"` or `"fail"`), `message` and `fix`. Called mainly for
+its side effect of printing the situation report.
 
 ## Examples
 
@@ -73,61 +72,67 @@ mediationverse_sitrep()
 #> 
 #> ── mediationverse situation report ─────────────────────────────────────────────
 #> R 4.6.2 | Platform x86_64-pc-linux-gnu
-#> mediationverse 0.5.1
+#> mediationverse 0.5.2
 #> ────────────────────────────────────────────────────────────────────────────────
 #> 
 #> ── Core packages ──
 #> 
-#> ✔ medfit 0.28.0 (from GitHub) [recommended: GitHub]
-#> ✔ probmed 0.9.0 (from GitHub) [recommended: GitHub]
-#> ✔ RMediation 1.11.3 (from CRAN) [recommended: CRAN]
-#> ✔ medrobust 0.5.0 (from GitHub) [recommended: GitHub]
-#> ✔ medsim 0.7.0 (from GitHub) [recommended: GitHub]
-#> ✖ missingmed (not installed) [recommended: GitHub]
-#> Install: `pak::pak("Data-Wise/missingmed")`
+#> ✔ medfit 0.29.0 (from GitHub) [recommended: r-universe]
+#> ✔ probmed 0.9.0 (from GitHub) [recommended: r-universe]
+#> ✔ RMediation 1.11.3 (from CRAN) [recommended: r-universe]
+#> ✔ medrobust 0.5.0 (from GitHub) [recommended: r-universe]
+#> ✔ medsim 0.7.0 (from GitHub) [recommended: r-universe]
+#> ✖ missingmed (not installed) [recommended: r-universe]
+#> Install: `install.packages("missingmed", repos =
+#> c("https://data-wise.r-universe.dev", "https://cloud.r-project.org"))`
 #> ────────────────────────────────────────────────────────────────────────────────
 #> 
 #> ── Install sources ──
 #> 
-#> Installed members come from their recommended source.
+#> ! RMediation installed from CRAN; recommended: r-universe
 #> Run `mediationverse_sitrep(checks = TRUE)` for dependency checks.
 #> Use `mediationverse_sitrep(updates = TRUE)` to check for newer versions.
 mediationverse_sitrep(checks = TRUE)
 #> 
 #> ── mediationverse situation report ─────────────────────────────────────────────
 #> R 4.6.2 | Platform x86_64-pc-linux-gnu
-#> mediationverse 0.5.1
+#> mediationverse 0.5.2
 #> ────────────────────────────────────────────────────────────────────────────────
 #> 
 #> ── Core packages ──
 #> 
-#> ✔ medfit 0.28.0 (from GitHub) [recommended: GitHub]
-#> ✔ probmed 0.9.0 (from GitHub) [recommended: GitHub]
-#> ✔ RMediation 1.11.3 (from CRAN) [recommended: CRAN]
-#> ✔ medrobust 0.5.0 (from GitHub) [recommended: GitHub]
-#> ✔ medsim 0.7.0 (from GitHub) [recommended: GitHub]
-#> ✖ missingmed (not installed) [recommended: GitHub]
-#> Install: `pak::pak("Data-Wise/missingmed")`
+#> ✔ medfit 0.29.0 (from GitHub) [recommended: r-universe]
+#> ✔ probmed 0.9.0 (from GitHub) [recommended: r-universe]
+#> ✔ RMediation 1.11.3 (from CRAN) [recommended: r-universe]
+#> ✔ medrobust 0.5.0 (from GitHub) [recommended: r-universe]
+#> ✔ medsim 0.7.0 (from GitHub) [recommended: r-universe]
+#> ✖ missingmed (not installed) [recommended: r-universe]
+#> Install: `install.packages("missingmed", repos =
+#> c("https://data-wise.r-universe.dev", "https://cloud.r-project.org"))`
 #> ────────────────────────────────────────────────────────────────────────────────
 #> 
 #> ── Install sources ──
 #> 
-#> Installed members come from their recommended source.
+#> ! RMediation installed from CRAN; recommended: r-universe
 #> ────────────────────────────────────────────────────────────────────────────────
 #> 
 #> ── Checks ──
 #> 
 #> ✔ All installed members can be loaded
-#> ✔ medfit 0.28.0 meets the minimum 0.5.0
-#> ✔ RMediation 1.11.3 meets the minimum 1.5.0
-#> ✔ Installed members come from their recommended source
+#> ✔ medfit 0.29.0 meets the minimum 0.5.0
+#> ✖ RMediation 1.11.3 is older than the required 1.12.2
+#> Fix: install.packages("RMediation", repos =
+#> c("https://data-wise.r-universe.dev", "https://cloud.r-project.org"))
+#> ! Installed from a different source than recommended: RMediation (CRAN,
+#> recommended r-universe)
+#> Fix: Run mediationverse_update() if this was not intended
 #> ! OpenMx is not installed; RMediation::mbco() will not work
 #> Fix: install.packages("OpenMx")
 #> ! 1 function exported by more than one member: extract_mediation
 #> Fix: Call the version you want with package::function()
 #> Use `mediationverse_sitrep(updates = TRUE)` to check for newer versions.
 if (FALSE) { # \dontrun{
-mediationverse_sitrep(updates = TRUE)  # contacts CRAN and r-universe
+mediationverse_sitrep(updates = TRUE)  # contacts r-universe
 mediationverse_sitrep(contracts = TRUE)  # fits a small analysis through the members
 } # }
 ```

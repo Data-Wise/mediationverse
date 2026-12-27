@@ -5,13 +5,14 @@ check and update the other members."><meta property="og:description" content="Th
 This meta-package installs and attaches medfit, and helps you install, load,
 check and update the other members."><meta property="og:image" content="https://Data-Wise.github.io/mediationverse/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
-
-
-    <nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
+    <aside class="dev-note" aria-label="Development version">
+  Development docs. To install this version:
+  <code>pak::pak("Data-Wise/mediationverse@dev")</code>
+</aside><nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">mediationverse</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.5.1</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.5.2</small>
 
     <div class="site-switch" role="group" aria-label="Documentation version">
   <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
@@ -28,7 +29,8 @@ check and update the other members."><meta property="og:image" content="https://
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guides</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-guides"><li><a class="dropdown-item" href="../articles/first-analysis.html">A first analysis in four calls</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-guides"><li><a class="dropdown-item" href="../articles/which-package.html">Which package do I need?</a></li>
+    <li><a class="dropdown-item" href="../articles/first-analysis.html">A first analysis in four calls</a></li>
     <li><a class="dropdown-item" href="../articles/mediationverse-workflow.html">Workflow</a></li>
     <li><a class="dropdown-item" href="../articles/ecosystem.html">Ecosystem</a></li>
     <li><a class="dropdown-item" href="../articles/roadmap.html">Roadmap</a></li>
@@ -52,7 +54,7 @@ check and update the other members."><meta property="og:image" content="https://
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>mediationverse: Ecosystem for Mediation Analysis in R</h1>
-      <small class="dont-index">Source: <a href="https://github.com/Data-Wise/mediationverse/blob/v0.5.1/R/mediationverse-package.R" class="external-link"><code>R/mediationverse-package.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Data-Wise/mediationverse/blob/dev/R/mediationverse-package.R" class="external-link"><code>R/mediationverse-package.R</code></a></small>
       <div class="d-none name"><code>mediationverse-package.Rd</code></div>
     </div>
 
@@ -82,13 +84,17 @@ check and update the other members.</p>
 <h3 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a></h3>
 
 
-<p>Install mediationverse and medfit from r-universe:</p>
+<p>Install mediationverse (medfit comes with it), RMediation and probmed from
+r-universe:</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
-<span>  <span class="st">"mediationverse"</span>,</span>
-<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://data-wise.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mediationverse"</span>, <span class="st">"RMediation"</span>, <span class="st">"probmed"</span><span class="op">)</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"https://data-wise.r-universe.dev"</span>,</span>
+<span>    <span class="st">"https://cloud.r-project.org"</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre><p></p></div>
-<p>Or install development versions from GitHub:</p>
-<p></p><div class="sourceCode r"><pre><code><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"Data-Wise/mediationverse"</span><span class="op">)</span></span></code></pre><p></p></div>
+<p>For a fixed release or the development version, see
+<code><a href="../articles/getting-started.html">vignette("getting-started", package = "mediationverse")</a></code>.</p>
 </div>
 
 <div class="section">

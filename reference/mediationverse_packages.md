@@ -33,8 +33,8 @@ A data frame with columns:
 mediationverse_packages()
 #> 
 #> ── mediationverse packages ─────────────────────────────────────────────────────
-#> ✔ mediationverse 0.5.1 (attached)
-#> ✔ medfit 0.28.0 (attached)
+#> ✔ mediationverse 0.5.2 (attached)
+#> ✔ medfit 0.29.0 (attached)
 #> ✔ probmed 0.9.0
 #> ✔ RMediation 1.11.3
 #> ✔ medrobust 0.5.0
