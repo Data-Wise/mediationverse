@@ -2,10 +2,10 @@ test_that("registry has the expected shape and one row per package", {
   reg <- mediationverse:::mv_registry()
 
   expect_s3_class(reg, "data.frame")
-  expect_named(reg, c("package", "repo", "source", "core", "min_version", "installed_by"))
+  expect_named(reg, c("package", "repo", "source", "core", "min_version"))
   expect_false(anyDuplicated(reg$package) > 0)
   expect_type(reg$core, "logical")
-  expect_true(all(reg$source %in% c("CRAN", "GitHub")))
+  expect_true(all(reg$source %in% c("CRAN", "GitHub", "r-universe")))
   expect_true(all(grepl("^Data-Wise/", reg$repo)))
 })
 
@@ -23,14 +23,18 @@ test_that("mv_all_packages() lists mediationverse first", {
   expect_setequal(all_pkgs, c("mediationverse", mediationverse:::mv_core_packages()))
 })
 
-test_that("only RMediation is CRAN-sourced; the rest are GitHub", {
-  expect_identical(mediationverse:::mv_cran_packages(), "RMediation")
-  expect_setequal(
-    mediationverse:::mv_github_packages(),
-    c("mediationverse", "medfit", "probmed", "medrobust", "medsim", "missingmed")
-  )
-  expect_identical(mediationverse:::mv_source("RMediation"), "CRAN")
-  expect_identical(mediationverse:::mv_source("medfit"), "GitHub")
+test_that("every member is recommended from r-universe", {
+  reg <- mediationverse:::mv_registry()
+  expect_true(all(reg$source == "r-universe"))
+  expect_identical(mediationverse:::mv_source("RMediation"), "r-universe")
+})
+
+test_that("mv_install_code() is valid R that names r-universe first", {
+  code <- mediationverse:::mv_install_code(c("medfit", "RMediation"))
+  call <- parse(text = code)[[1]]
+  expect_identical(eval(call[[2]]), c("medfit", "RMediation"))
+  expect_identical(eval(call$repos), c("https://data-wise.r-universe.dev", "https://cloud.r-project.org"))
+  expect_match(mediationverse:::mv_install_code("medfit"), 'install.packages("medfit"', fixed = TRUE)
 })
 
 test_that("mv_repos() is a named vector keyed by package", {
@@ -46,14 +50,7 @@ test_that("minimum versions are valid version strings or NA", {
   expect_true(length(declared) > 0)
   expect_no_error(lapply(declared, package_version))
   expect_identical(reg$min_version[reg$package == "medfit"], "0.5.0")
-  expect_identical(reg$min_version[reg$package == "RMediation"], "1.5.0")
-})
-
-test_that("installed_by names another GitHub member, or is NA", {
-  reg <- mediationverse:::mv_registry()
-  via <- reg$installed_by[!is.na(reg$installed_by)]
-  expect_true(all(via %in% mediationverse:::mv_github_packages()))
-  expect_identical(reg$installed_by[reg$package == "RMediation"], "missingmed")
+  expect_identical(reg$min_version[reg$package == "RMediation"], "1.12.2")
 })
 
 test_that("DESCRIPTION's medfit constraint matches the registry minimum", {

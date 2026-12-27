@@ -42,253 +42,191 @@ test_that("mediationverse_update() knows all expected package names (validation 
   }
 })
 
-## ---- install-dispatch paths (mocked; never touches the network) -------------
-## These drive the installer-selection and spec-building logic without running a
-## real install: `pak::pak` / `remotes::install_github` / `utils::install.packages`
-## are mocked to recorders, and `base::requireNamespace` is mocked to force the
-## pak-vs-remotes branch.
+## ---- a fake library and a fake r-universe (no network, no installs) ----------
+## `installed` and `universe` are named version vectors. The mocked installer
+## copies versions from the universe to the library, so tests check the outcome.
 
-test_that("pak path builds GitHub slugs + bare CRAN names and returns invisibly", {
-  skip_if_not_installed("pak")
-  rec <- new.env()
-  local_mocked_bindings(
-    pak = function(pkg, ...) {
-      rec$specs <- pkg
-      invisible(NULL)
-    },
-    .package = "pak"
-  )
-  out <- expect_invisible(
-    mediationverse_update(c("medfit", "probmed", "RMediation"))
-  )
-  expect_equal(out, c("medfit", "probmed", "RMediation"))
-  # GitHub packages -> data-wise/<pkg>; CRAN package -> bare name
-  expect_equal(
-    unname(rec$specs),
-    c("data-wise/medfit", "data-wise/probmed", "RMediation")
-  )
-})
-
-test_that("pak path defaults to all six packages when `packages` is NULL", {
-  skip_if_not_installed("pak")
-  rec <- new.env()
-  local_mocked_bindings(
-    pak = function(pkg, ...) {
-      rec$specs <- pkg
-      invisible(NULL)
-    },
-    .package = "pak"
-  )
-  out <- mediationverse_update()
-  expect_setequal(
-    out,
-    c("mediationverse", "medfit", "probmed", "medrobust", "medsim", "missingmed", "RMediation")
-  )
-  # Six GitHub slugs. RMediation is not requested: missingmed installs it.
-  expect_setequal(
-    unname(rec$specs),
-    c("data-wise/mediationverse", "data-wise/medfit", "data-wise/probmed",
-      "data-wise/medrobust", "data-wise/medsim", "data-wise/missingmed")
-  )
-})
-
-test_that("pak is not asked for CRAN's RMediation together with missingmed", {
-  # missingmed pins a GitHub RMediation in its Remotes, so requesting the CRAN
-  # version as well makes pak fail with "Conflicts with RMediation".
-  skip_if_not_installed("pak")
-  rec <- new.env()
-  local_mocked_bindings(
-    pak = function(pkg, ...) {
-      rec$specs <- pkg
-      invisible(NULL)
-    },
-    .package = "pak"
-  )
-  out <- suppressMessages(mediationverse_update(c("RMediation", "missingmed")))
-  expect_equal(unname(rec$specs), "data-wise/missingmed")
-  # Still reported as updated.
-  expect_equal(out, c("RMediation", "missingmed"))
-})
-
-test_that("remotes fallback does not replace missingmed's RMediation with CRAN's", {
-  skip_if_not_installed("remotes")
-  local_mocked_bindings(
-    requireNamespace = function(package, ...) package != "pak",
-    .package = "base"
-  )
-  slugs <- character(0)
-  local_mocked_bindings(
-    install_github = function(repo, ...) slugs <<- c(slugs, repo),
-    .package = "remotes"
-  )
-  local_mocked_bindings(
-    install.packages = function(...) stop("RMediation must come with missingmed"),
-    .package = "utils"
-  )
-  suppressMessages(mediationverse_update(c("missingmed", "RMediation")))
-  expect_equal(unname(slugs), "data-wise/missingmed")
-})
-
-test_that("dry_run says that RMediation comes with missingmed", {
-  plan <- function(pkgs) {
-    paste(capture.output(
-      mediationverse_update(pkgs, dry_run = TRUE),
-      type = "message"
-    ), collapse = "\n")
+local_fake_library <- function(installed, universe, pak = TRUE, broken = character(),
+                               installer = NULL, env = parent.frame()) {
+  lib <- new.env()
+  lib$installed <- installed
+  lib$requested <- character()
+  install <- function(pkgs, ...) {
+    lib$requested <- c(lib$requested, pkgs)
+    lib$repos <- getOption("repos")
+    lib$args <- list(...)
+    if (is.null(installer)) lib$installed[pkgs] <- universe[pkgs] else installer(lib, pkgs)
+    invisible()
   }
-  expect_match(plan(c("missingmed", "RMediation")), "RMediation (installed with missingmed)", fixed = TRUE)
-  expect_match(plan("RMediation"), "RMediation (from CRAN)", fixed = TRUE)
-})
-
-test_that("pak path falls back to message() when cli is unavailable", {
-  skip_if_not_installed("pak")
-  local_mocked_bindings(
-    requireNamespace = function(package, ...) package != "cli",  # cli "missing"
-    .package = "base"
-  )
-  local_mocked_bindings(pak = function(pkg, ...) invisible(NULL), .package = "pak")
-  expect_message(
-    expect_message(mediationverse_update("medfit"), "pak"),  # "Updating ... pak"
-    "Updated"                                                 # success message
-  )
-})
-
-test_that("remotes fallback installs GitHub and CRAN packages separately", {
-  skip_if_not_installed("remotes")
-  local_mocked_bindings(
-    requireNamespace = function(package, ...) package != "pak",  # pak "missing"
-    .package = "base"
-  )
-  gh <- new.env(); gh$slugs <- character(0)
-  cran <- new.env(); cran$pkgs <- character(0)
-  local_mocked_bindings(
-    install_github = function(repo, ...) { gh$slugs <- c(gh$slugs, repo); invisible() },
-    .package = "remotes"
-  )
-  local_mocked_bindings(
-    install.packages = function(pkgs, ...) { cran$pkgs <- c(cran$pkgs, pkgs); invisible() },
-    .package = "utils"
-  )
-  out <- mediationverse_update(c("medfit", "RMediation"))
-  expect_equal(out, c("medfit", "RMediation"))
-  expect_equal(unname(gh$slugs), "data-wise/medfit")  # GitHub via install_github
-  expect_equal(cran$pkgs, "RMediation")               # CRAN via install.packages
-})
-
-test_that("remotes fallback errors when remotes itself is unavailable", {
-  local_mocked_bindings(
-    requireNamespace = function(package, ...) FALSE,  # nothing available
-    .package = "base"
-  )
-  expect_error(
-    mediationverse_update("medfit"),
-    "remotes"
-  )
-})
-
-## ---- only_outdated and dry_run (mocked; no network, no installs) -------------
-
-mock_update_env <- function(installed, latest, env = parent.frame()) {
-  # installed: named character (package -> version; absent names are not installed)
-  # latest: named character (package -> latest, NA when unknown)
   testthat::local_mocked_bindings(
-    pkg_state = function(pkg) if (pkg %in% names(installed)) "ok" else "absent",
-    pkg_version = function(pkg) installed[[pkg]],
     pkg_latest = function(pkg, source) {
-      if (pkg %in% names(latest)) latest[[pkg]] else NA_character_
+      if (pkg %in% names(universe)) universe[[pkg]] else NA_character_
     },
+    pkg_on_disk = function(pkg) pkg %in% names(lib$installed),
+    pkg_installed = function(pkg) pkg %in% setdiff(names(lib$installed), broken),
+    pkg_version = function(pkg) lib$installed[[pkg]],
     .env = env
   )
+  real_require <- base::requireNamespace
+  testthat::local_mocked_bindings(
+    requireNamespace = function(package, ...) {
+      if (identical(package, "pak")) pak else real_require(package, ...)
+    },
+    .package = "base", .env = env
+  )
+  if (pak) {
+    testthat::local_mocked_bindings(pak = function(pkg, ...) install(pkg, ...),
+                                    .package = "pak", .env = env)
+  }
+  testthat::local_mocked_bindings(install.packages = function(pkgs, ...) install(pkgs, ...),
+                                  .package = "utils", .env = env)
+  lib
 }
 
-test_that("dry_run prints the plan and installs nothing", {
-  skip_if_not_installed("pak")
-  local_mocked_bindings(
-    pak = function(...) stop("dry_run must not install"),
-    .package = "pak"
-  )
+# Run an update and return everything it said.
+update_text <- function(...) {
   msgs <- character()
-  out <- withCallingHandlers(
-    mediationverse_update(c("medfit", "RMediation"), dry_run = TRUE),
+  withCallingHandlers(
+    mediationverse_update(...),
     message = function(m) {
       msgs <<- c(msgs, conditionMessage(m))
       invokeRestart("muffleMessage")
     }
   )
-  expect_equal(out, c("medfit", "RMediation"))
-  txt <- paste(msgs, collapse = "\n")
-  expect_match(txt, "medfit")
-  expect_match(txt, "RMediation")
-  expect_match(txt, "dry run", ignore.case = TRUE)
+  gsub("\\s+", " ", paste(msgs, collapse = " "))
+}
+
+universe <- c(mediationverse = "0.5.2", medfit = "0.28.0", probmed = "0.9.0", RMediation = "1.12.2",
+              medrobust = "0.5.0", medsim = "0.7.0", missingmed = "0.12.3")
+
+test_that("the default update brings every member to its r-universe version", {
+  skip_if_not_installed("pak")
+  lib <- local_fake_library(c(medfit = "0.21.3", RMediation = "1.6.1"), universe)
+  out <- suppressMessages(mediationverse_update())
+  expect_identical(lib$installed[names(universe)], universe)
+  expect_setequal(out, names(universe))
+  expect_true(all(lib$requested %in% names(universe)))  # plain names, no GitHub refs
 })
 
-test_that("dry_run does not call the remotes fallback either", {
-  real_require <- base::requireNamespace
-  local_mocked_bindings(
-    requireNamespace = function(package, ...) {
-      if (identical(package, "pak")) FALSE else real_require(package, ...)
-    },
-    .package = "base"
-  )
-  local_mocked_bindings(
-    install_github = function(...) stop("dry_run must not install"),
-    .package = "remotes"
-  )
-  local_mocked_bindings(
-    install.packages = function(...) stop("dry_run must not install"),
-    .package = "utils"
-  )
-  expect_equal(
-    suppressMessages(mediationverse_update("medfit", dry_run = TRUE)),
+test_that("a member newer than r-universe is kept, not downgraded", {
+  skip_if_not_installed("pak")
+  lib <- local_fake_library(c(medfit = "0.29.0", medsim = "0.5.1"), universe)
+  txt <- update_text(c("medfit", "medsim"))
+  expect_identical(lib$installed, c(medfit = "0.29.0", medsim = "0.7.0"))
+  expect_match(txt, "medfit 0.29.0")
+  expect_match(txt, "newer than 0.28.0")
+})
+
+test_that("nothing is installed when an r-universe version cannot be read", {
+  skip_if_not_installed("pak")
+  lib <- local_fake_library(c(RMediation = "1.12.2"), universe["medfit"])
+  expect_error(mediationverse_update(c("medfit", "RMediation")), "RMediation")
+  expect_error(mediationverse_update("RMediation"), "[Nn]othing was installed")
+  expect_error(mediationverse_update("RMediation", dry_run = TRUE), "r-universe")
+  expect_length(lib$requested, 0)
+})
+
+test_that("r-universe comes first, the user's repositories follow, and the option is restored", {
+  skip_if_not_installed("pak")
+  mine <- c(CRAN = "https://cran.example.org")
+  old <- options(repos = mine)
+  on.exit(options(old))
+  lib <- local_fake_library(character(), universe)
+  suppressMessages(mediationverse_update("medfit"))
+  expect_identical(unname(lib$repos), c("https://data-wise.r-universe.dev", "https://cran.example.org"))
+  expect_identical(getOption("repos"), mine)
+
+  lib <- local_fake_library(character(), universe, installer = function(...) stop("boom"))
+  expect_error(suppressMessages(mediationverse_update("medfit")), "boom")
+  expect_identical(getOption("repos"), mine)
+})
+
+test_that("update_repos() fills in an unset CRAN mirror and never lists r-universe twice", {
+  uni <- "https://data-wise.r-universe.dev"
+  cloud <- "https://cloud.r-project.org"
+  expect_identical(unname(update_repos(c(CRAN = "@CRAN@"))), c(uni, cloud))
+  expect_identical(unname(update_repos(NULL)), c(uni, cloud))
+  expect_identical(unname(update_repos(c(paste0(uni, "/"), cloud))), c(uni, cloud))
+})
+
+test_that("a `repos` argument is used after r-universe and `lib` is passed on", {
+  skip_if_not_installed("pak")
+  target <- tempfile("lib")
+  dir.create(target)
+  on.exit(unlink(target, recursive = TRUE))
+  lib <- local_fake_library(c(medfit = "0.28.0"), universe)
+  suppressWarnings(suppressMessages(
+    mediationverse_update("medfit", repos = "https://cran.example.org", lib = target, only_outdated = TRUE)
+  ))
+  # medfit is current in the default library, but absent from `lib`.
+  expect_identical(lib$requested, "medfit")
+  expect_identical(lib$args, list(lib = target))
+  expect_identical(unname(lib$repos), c("https://data-wise.r-universe.dev", "https://cran.example.org"))
+})
+
+test_that("without pak, install.packages() is used with the same repositories", {
+  lib <- local_fake_library(c(medfit = "0.21.3"), universe, pak = FALSE)
+  suppressMessages(mediationverse_update(c("medfit", "missingmed", "RMediation")))
+  expect_identical(lib$installed[["RMediation"]], "1.12.2")
+  expect_identical(lib$repos[[1]], "https://data-wise.r-universe.dev")
+})
+
+test_that("a member the installer left behind is reported, not counted as updated", {
+  lib <- local_fake_library(c(medfit = "0.21.3"), universe, pak = FALSE,
+                            installer = function(lib, pkgs) lib$installed["medsim"] <- "0.7.0")
+  expect_warning(
+    out <- suppressMessages(mediationverse_update(c("medfit", "medsim"))),
     "medfit"
   )
+  expect_identical(out, "medsim")
 })
 
-test_that("only_outdated keeps outdated and not-installed members, drops current ones", {
+test_that("messages work without cli", {
   skip_if_not_installed("pak")
-  mock_update_env(
-    installed = c(medfit = "0.7.0", probmed = "0.4.1", RMediation = "1.6.1"),
-    latest = c(medfit = "0.18.0", probmed = "0.4.1", RMediation = "1.6.1",
-               medsim = "0.6.0")
+  lib <- local_fake_library(c(medfit = "0.29.0"), universe)
+  testthat::local_mocked_bindings(
+    requireNamespace = function(package, ...) if (package == "cli") FALSE else TRUE,
+    .package = "base"
   )
-  out <- suppressMessages(
-    mediationverse_update(c("medfit", "probmed", "RMediation", "medsim"),
-                          only_outdated = TRUE, dry_run = TRUE)
-  )
-  expect_equal(out, c("medfit", "medsim"))
+  txt <- update_text(c("medfit", "medsim"))
+  expect_match(txt, "medfit 0.29.0, which is newer than 0.28.0")
+  expect_match(txt, "Updated 1 package")
 })
 
-test_that("only_outdated keeps members whose latest version is unknown", {
-  mock_update_env(
-    installed = c(medfit = "0.7.0"),
-    latest = character()
+## ---- only_outdated and dry_run -----------------------------------------------
+
+test_that("dry_run shows old and new versions and installs nothing", {
+  skip_if_not_installed("pak")
+  lib <- local_fake_library(c(medfit = "0.21.3", RMediation = "1.13.0"), universe)
+  txt <- update_text(c("medfit", "medsim", "RMediation"), dry_run = TRUE)
+  expect_match(txt, "Dry run")
+  expect_match(txt, "medfit 0.21.3 -> 0.28.0", fixed = TRUE)
+  expect_match(txt, "medsim (not installed) -> 0.7.0", fixed = TRUE)
+  expect_match(txt, "RMediation 1.13.0")
+  expect_length(lib$requested, 0)
+  expect_identical(
+    suppressMessages(mediationverse_update(c("medfit", "medsim", "RMediation"), dry_run = TRUE)),
+    c("medfit", "medsim")
   )
-  out <- suppressMessages(
-    mediationverse_update("medfit", only_outdated = TRUE, dry_run = TRUE)
+})
+
+test_that("only_outdated skips current members but keeps missing and broken ones", {
+  skip_if_not_installed("pak")
+  lib <- local_fake_library(
+    c(medfit = "0.21.3", probmed = "0.9.0", medrobust = "0.5.0"), universe, broken = "medrobust"
   )
-  expect_equal(out, "medfit")
+  out <- suppressMessages(mediationverse_update(
+    c("medfit", "probmed", "medrobust", "medsim"), only_outdated = TRUE, dry_run = TRUE
+  ))
+  expect_identical(out, c("medfit", "medrobust", "medsim"))
 })
 
 test_that("only_outdated with everything current installs nothing", {
   skip_if_not_installed("pak")
-  mock_update_env(
-    installed = c(medfit = "0.18.0"),
-    latest = c(medfit = "0.18.0")
-  )
-  local_mocked_bindings(
-    pak = function(...) stop("nothing should be installed"),
-    .package = "pak"
-  )
-  msgs <- character()
-  out <- withCallingHandlers(
-    mediationverse_update("medfit", only_outdated = TRUE),
-    message = function(m) {
-      msgs <<- c(msgs, conditionMessage(m))
-      invokeRestart("muffleMessage")
-    }
-  )
-  expect_equal(out, character(0))
-  expect_match(paste(msgs, collapse = "\n"), "up to date")
+  lib <- local_fake_library(universe, universe)
+  txt <- update_text(only_outdated = TRUE)
+  expect_match(txt, "up to date")
+  expect_length(lib$requested, 0)
 })
 
 test_that("only_outdated and dry_run still validate package names first", {

@@ -1,12 +1,12 @@
 # Newest available version of a package on its recommended install source.
 #
 # Network access is opt-in: only sitrep(updates = TRUE) and
-# mediationverse_update(only_outdated = TRUE) call this, never package load.
+# mediationverse_update() call this, never package load.
 # Everything here fails soft: offline, a timeout or an unexpected payload gives
 # NA, never an error or warning.
 
 # Latest available version of one registry member from its recommended source
-# ("CRAN" -> crandb, "GitHub" -> the Data-Wise r-universe), or NA when it cannot
+# ("CRAN" -> crandb, "r-universe" -> the Data-Wise r-universe), or NA when it cannot
 # be determined. Isolated so tests can mock it.
 #' @noRd
 pkg_latest <- function(pkg, source) {
@@ -16,7 +16,7 @@ pkg_latest <- function(pkg, source) {
   url <- switch(
     as.character(source)[1],
     CRAN = paste0("https://crandb.r-pkg.org/", pkg),
-    GitHub = paste0("https://data-wise.r-universe.dev/api/packages/", pkg),
+    "r-universe" = paste0(mv_universe(), "/api/packages/", pkg),
     return(NA_character_)
   )
   parse_remote_version(read_remote(url))

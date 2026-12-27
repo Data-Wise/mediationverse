@@ -16,9 +16,7 @@ check is added (a warning, never a failure, when a member is outdated).
 Default \code{FALSE} leaves the report unchanged apart from a one-line hint.}
 
 \item{updates}{Logical. If \code{TRUE}, look up the newest version of each
-installed member on its recommended source (CRAN for CRAN-recommended
-members, the Data-Wise r-universe for GitHub-recommended ones) and report
-which are outdated. This makes network requests (a few seconds at most);
+installed member on the Data-Wise r-universe and report which are outdated. This makes network requests (a few seconds at most);
 a failed lookup is reported as "Could not check", never an error. Default
 \code{FALSE} makes no requests.}
 
@@ -37,8 +35,8 @@ Invisibly returns a data frame with columns \code{package}, \code{installed},
 the installed copy's \code{DESCRIPTION}: \code{"CRAN"}, \code{"GitHub"}, \code{"r-universe"},
 \code{"base"}, \code{"local"} (source or \code{load_all()} installs), \code{"other"}, or \code{NA}
 (not installed or unreadable). \code{source} is the \emph{recommended} install source
-(\code{"CRAN"} or \code{"GitHub"}) from the ecosystem registry; compare it with
-\code{installed_from} to see whether an install matches. With \code{updates = TRUE}
+from the ecosystem registry (\code{"r-universe"}). A \code{"GitHub"} copy of a member
+is the same package, so it also counts as matching. With \code{updates = TRUE}
 two more columns are added: \code{latest} (newest version on the recommended
 source, \code{NA} when unknown or not installed) and \code{outdated} (\code{TRUE} when the
 installed version is older than \code{latest}, \code{NA} when either is unknown).
@@ -55,7 +53,7 @@ and installation sources. Inspired by \code{tidyverse::tidyverse_sitrep()}.
 mediationverse_sitrep()
 mediationverse_sitrep(checks = TRUE)
 \dontrun{
-mediationverse_sitrep(updates = TRUE)  # contacts CRAN and r-universe
+mediationverse_sitrep(updates = TRUE)  # contacts r-universe
 mediationverse_sitrep(contracts = TRUE)  # fits a small analysis through the members
 }
 

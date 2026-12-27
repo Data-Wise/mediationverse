@@ -6,10 +6,8 @@ mock_env <- function(versions, installed = names(versions), openmx = TRUE,
     pkg_provenance = function(pkg) {
       if (!is.null(provenance) && pkg %in% names(provenance)) {
         provenance[[pkg]]
-      } else if (identical(pkg, "RMediation")) {
-        "CRAN"
       } else {
-        "GitHub"
+        "r-universe"
       }
     },
     pkg_installed = function(pkg) {
@@ -38,7 +36,7 @@ mock_env <- function(versions, installed = names(versions), openmx = TRUE,
 }
 
 test_that("mv_checks() returns the documented columns and valid statuses", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
 
   res <- mediationverse:::mv_checks()
 
@@ -49,34 +47,34 @@ test_that("mv_checks() returns the documented columns and valid statuses", {
 })
 
 test_that("a member at or above the minimum passes", {
-  mock_env(c(medfit = "0.5.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.5.0", RMediation = "1.12.2"))
   ok <- mediationverse:::check_min_versions()
   expect_identical(ok$status[ok$check == "version:medfit"], "pass")
 
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
   ok <- mediationverse:::check_min_versions()
   expect_identical(ok$status[ok$check == "version:medfit"], "pass")
 })
 
 test_that("medfit below 0.5.0, including CRAN's 0.3.2, fails with a fix", {
   for (ver in c("0.2.0", "0.3.1", "0.3.2", "0.4.0")) {
-    mock_env(c(medfit = ver, RMediation = "1.6.1"))
+    mock_env(c(medfit = ver, RMediation = "1.12.2"))
     res <- mediationverse:::check_min_versions()
     row <- res[res$check == "version:medfit", ]
     expect_identical(row$status, "fail", info = ver)
     expect_match(row$message, "older than the required 0.5.0", info = ver)
-    expect_match(row$fix, "Data-Wise/medfit", fixed = TRUE)
+    expect_match(row$fix, "r-universe.dev", fixed = TRUE)
   }
 })
 
 test_that("RMediation passes once it meets its minimum", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.5.0"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
   res <- mediationverse:::check_min_versions()
   expect_identical(res$status[res$check == "version:RMediation"], "pass")
 })
 
 test_that("a not-installed member with a minimum is a warning, not a failure", {
-  mock_env(c(RMediation = "1.6.1"), installed = "RMediation")
+  mock_env(c(RMediation = "1.12.2"), installed = "RMediation")
 
   res <- mediationverse:::check_min_versions()
 
@@ -96,7 +94,7 @@ test_that("an unreadable version is a warning", {
 })
 
 test_that("missing OpenMx warns with an install fix", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"), openmx = FALSE)
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"), openmx = FALSE)
   warn <- mediationverse:::check_optional_deps()
   expect_identical(warn$status, "warn")
   expect_match(warn$message, "mbco")
@@ -104,26 +102,26 @@ test_that("missing OpenMx warns with an install fix", {
 })
 
 test_that("OpenMx plus RMediation exporting mbco() passes", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"), openmx = TRUE, mbco = TRUE)
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"), openmx = TRUE, mbco = TRUE)
   expect_identical(mediationverse:::check_optional_deps()$status, "pass")
 })
 
 test_that("OpenMx below RMediation's declared minimum warns; at the minimum passes", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"), openmx_version = "2.12")
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"), openmx_version = "2.12")
   old <- mediationverse:::check_optional_deps()
   expect_identical(old$status, "warn")
   expect_match(old$message, "OpenMx 2.12 is older than the 2.13")
   expect_match(old$fix, "OpenMx")
 
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"), openmx_version = "2.13")
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"), openmx_version = "2.13")
   expect_identical(mediationverse:::check_optional_deps()$status, "pass")
 
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"), openmx_version = "2.22.11")
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"), openmx_version = "2.22.11")
   expect_identical(mediationverse:::check_optional_deps()$status, "pass")
 })
 
 test_that("an unreadable OpenMx version warns instead of passing", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"), openmx_version = NA_character_)
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"), openmx_version = NA_character_)
   res <- mediationverse:::check_optional_deps()
   expect_identical(res$status, "warn")
   expect_match(res$message, "version could not be read")
@@ -142,7 +140,7 @@ test_that("OpenMx present but RMediation absent does not claim mbco() is availab
 })
 
 test_that("OpenMx present but RMediation without mbco() warns", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"), openmx = TRUE, mbco = FALSE)
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"), openmx = TRUE, mbco = FALSE)
   res <- mediationverse:::check_optional_deps()
   expect_identical(res$status, "warn")
   expect_match(res$message, "does not export mbco")
@@ -152,12 +150,12 @@ test_that("mbco() is not reported available when RMediation is below its minimum
   mock_env(c(medfit = "0.7.0", RMediation = "1.4.0"), openmx = TRUE, mbco = TRUE)
   res <- mediationverse:::check_optional_deps()
   expect_identical(res$status, "warn")
-  expect_match(res$message, "RMediation 1.4.0 is older than the required 1.5.0")
+  expect_match(res$message, "RMediation 1.4.0 is older than the required 1.12.2")
   expect_match(res$fix, "RMediation")
 })
 
 test_that("RMediation at its minimum with mbco() passes", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.5.0"), openmx = TRUE, mbco = TRUE)
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"), openmx = TRUE, mbco = TRUE)
   expect_identical(mediationverse:::check_optional_deps()$status, "pass")
 })
 
@@ -265,7 +263,7 @@ test_that("sitrep() default output is unchanged apart from the hint", {
 })
 
 test_that("sitrep(checks = TRUE) prints checks and attaches them", {
-  mock_env(c(medfit = "0.2.0", RMediation = "1.6.1"), openmx = FALSE)
+  mock_env(c(medfit = "0.2.0", RMediation = "1.12.2"), openmx = FALSE)
 
   r <- run_sitrep(checks = TRUE)
 
@@ -287,7 +285,7 @@ test_that("sitrep(checks = TRUE) works on the plain-text path without cli", {
     },
     .package = "base"
   )
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"), openmx = FALSE)
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"), openmx = FALSE)
 
   out <- utils::capture.output(res <- mediationverse_sitrep(checks = TRUE))
 
@@ -357,7 +355,7 @@ test_that("mediationverse_packages() tolerates an unreadable version", {
 # Package-state mocks: `ok` loads, `broken` is on disk but fails to load,
 # anything else is absent.
 mock_states <- function(ok = character(), broken = character(),
-                        versions = c(medfit = "0.7.0", RMediation = "1.6.1"),
+                        versions = c(medfit = "0.7.0", RMediation = "1.12.2"),
                         env = parent.frame()) {
   testthat::local_mocked_bindings(
     pkg_installed = function(pkg) pkg %in% ok,
@@ -491,50 +489,50 @@ test_that("mv_checks() includes the load check and sitrep(checks = TRUE) reports
 })
 
 test_that("source check passes when members come from their recommended source", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
   res <- mediationverse:::check_sources()
   expect_identical(res$check, "source")
   expect_identical(res$status, "pass")
 })
 
 test_that("source check warns when a member comes from another source", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"),
-           provenance = c(RMediation = "GitHub"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"),
+           provenance = c(RMediation = "CRAN"))
   res <- mediationverse:::check_sources()
   expect_identical(res$status, "warn")
-  expect_match(res$message, "RMediation (GitHub, recommended CRAN)", fixed = TRUE)
-  expect_match(res$fix, "pak::pak")
+  expect_match(res$message, "RMediation (CRAN, recommended r-universe)", fixed = TRUE)
+  expect_match(res$fix, "mediationverse_update()", fixed = TRUE)
 })
 
-test_that("source check accepts a GitHub RMediation when missingmed is installed", {
-  from_github <- c(RMediation = "GitHub")
-  mock_env(c(medfit = "0.28.0", RMediation = "1.12.2", missingmed = "0.12.3"),
-           provenance = from_github)
-  expect_identical(mediationverse:::check_sources()$status, "pass")
-
-  mock_env(c(medfit = "0.28.0", RMediation = "1.12.2"), provenance = from_github)
-  expect_identical(mediationverse:::check_sources()$status, "warn")
+test_that("RMediation versions with wrong ci_mediation_data() results fail, with a fix that helps", {
+  for (ver in c("1.6.1", "1.11.3", "1.12.1")) {
+    mock_env(c(medfit = "0.28.0", RMediation = ver))
+    res <- mediationverse:::mv_checks()
+    row <- res[res$check == "version:RMediation", ]
+    expect_identical(row$status, "fail", info = ver)
+    expect_match(row$fix, "r-universe.dev", info = ver)
+  }
 })
 
-test_that("source check accepts r-universe for GitHub members and ignores local installs", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"),
-           provenance = c(medfit = "r-universe", probmed = "local"))
+test_that("source check accepts GitHub copies and ignores local installs", {
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"),
+           provenance = c(medfit = "GitHub", probmed = "local"))
   expect_identical(mediationverse:::check_sources()$status, "pass")
 })
 
 test_that("source check skips absent members and unreadable provenance", {
-  mock_env(c(RMediation = "1.6.1"), installed = "RMediation",
+  mock_env(c(RMediation = "1.12.2"), installed = "RMediation",
            provenance = c(RMediation = NA_character_))
   expect_identical(mediationverse:::check_sources()$status, "pass")
 })
 
 test_that("mv_checks() includes the source check", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
   expect_true("source" %in% mediationverse:::mv_checks()$check)
 })
 
 test_that("mv_checks() has no updates check unless asked", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
   expect_false("updates" %in% mediationverse:::mv_checks()$check)
   testthat::local_mocked_bindings(pkg_latest = function(pkg, source) NA_character_)
   res <- mediationverse:::mv_checks(updates = TRUE)
@@ -543,9 +541,9 @@ test_that("mv_checks() has no updates check unless asked", {
 })
 
 test_that("check_updates() passes when nothing is outdated", {
-  mock_env(c(medfit = "0.18.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.18.0", RMediation = "1.12.2"))
   testthat::local_mocked_bindings(
-    pkg_latest = function(pkg, source) if (pkg == "medfit") "0.18.0" else "1.6.1"
+    pkg_latest = function(pkg, source) if (pkg == "medfit") "0.18.0" else "1.12.2"
   )
   res <- mediationverse:::check_updates()
   expect_identical(res$check, "updates")
@@ -553,9 +551,9 @@ test_that("check_updates() passes when nothing is outdated", {
 })
 
 test_that("check_updates() warns and names outdated members with the fix", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
   testthat::local_mocked_bindings(
-    pkg_latest = function(pkg, source) if (pkg == "medfit") "0.18.0" else "1.6.1"
+    pkg_latest = function(pkg, source) if (pkg == "medfit") "0.18.0" else "1.12.2"
   )
   res <- mediationverse:::check_updates()
   expect_identical(res$status, "warn")
@@ -565,7 +563,7 @@ test_that("check_updates() warns and names outdated members with the fix", {
 })
 
 test_that("check_updates() warns when no lookup succeeds, and ignores uninstalled members", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
   testthat::local_mocked_bindings(pkg_latest = function(pkg, source) NA_character_)
   res <- mediationverse:::check_updates()
   expect_identical(res$status, "warn")
@@ -581,9 +579,9 @@ test_that("check_updates() warns when no lookup succeeds, and ignores uninstalle
 })
 
 test_that("sitrep(checks = TRUE, updates = TRUE) reports the updates check", {
-  mock_env(c(medfit = "0.7.0", RMediation = "1.6.1"))
+  mock_env(c(medfit = "0.7.0", RMediation = "1.12.2"))
   testthat::local_mocked_bindings(
-    pkg_latest = function(pkg, source) if (pkg == "medfit") "0.18.0" else "1.6.1"
+    pkg_latest = function(pkg, source) if (pkg == "medfit") "0.18.0" else "1.12.2"
   )
   out <- capture.output(result <- suppressMessages(
     mediationverse_sitrep(checks = TRUE, updates = TRUE)
@@ -601,7 +599,7 @@ mock_contracts <- function(ci = function(fit) c(0.1, 0.4),
                            installed = c("medfit", "RMediation", "probmed"),
                            env = parent.frame()) {
   mock_env(
-    c(medfit = "0.19.0", RMediation = "1.6.1", probmed = "0.4.1"),
+    c(medfit = "0.19.0", RMediation = "1.12.2", probmed = "0.4.1"),
     installed = installed, env = env
   )
   testthat::local_mocked_bindings(
