@@ -81,6 +81,10 @@ mediationverse_sitrep()
   the treatment or mediator is misclassified
 - [**medsim**](https://data-wise.github.io/medsim/) simulation studies
 
+Not sure? [Which package do I
+need?](https://Data-Wise.github.io/mediationverse/dev/articles/which-package.md)
+starts from your question.
+
 [`library(mediationverse)`](https://Data-Wise.github.io/mediationverse/)
 attaches medfit only. Load the others with
 [`library()`](https://rdrr.io/r/base/library.html), or all at once with

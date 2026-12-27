@@ -2,6 +2,11 @@
 
 ## mediationverse (development version)
 
+### Documentation
+
+- New article “Which Package Do I Need?”: start from your question and
+  find the package, the function and an example to run.
+
 ## mediationverse 0.5.1
 
 Documentation release: the examples in the README and articles run
