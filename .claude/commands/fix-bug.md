@@ -22,9 +22,10 @@ Debug and fix issue: $ARGUMENTS
 
 ## Phase 2: Diagnosis
 1. **Identify root cause**:
-   - Is it a statistical issue (wrong formula, incorrect calculation)?
-   - Is it a coding issue (indexing error, type mismatch)?
-   - Is it an edge case (missing data, zero variance)?
+   - Is it in mediationverse, or in a member package (medfit, RMediation, probmed, medrobust, medsim, missingmed)?
+     A wrong estimate, interval or effect size belongs to the member: report it there, and ask before changing that repo.
+   - Is it a package state that was not handled (`pkg_state()`: `"ok"`, `"broken"`, `"absent"`)?
+   - Is it the registry (`mv_registry()`): a wrong source, repository or minimum version?
    - Is it a breaking change in a dependency?
 
 2. **Check for side effects**:
@@ -92,12 +93,10 @@ Debug and fix issue: $ARGUMENTS
 ## Phase 6: Finalization
 1. **Create descriptive commit**:
    ```
-   fix: Correct bootstrap CI calculation in mediate()
+   fix: report broken members in mediationverse_sitrep()
    
-   - Fixed bug where percentile CIs were incorrectly computed
-   - Added validation for bootstrap sample size
-   - Improved error message for singular covariance matrices
-   - Added tests for edge cases
+   - A member that is installed but does not load is now "broken", not "absent"
+   - Added tests for the installed, absent, broken and outdated states
    
    Fixes #42
    ```
@@ -115,44 +114,34 @@ Use these R commands during investigation:
 
 ```r
 # Set breakpoint in function
-debugonce(mediationverse::mediate)
+debugonce(mediationverse::mediationverse_sitrep)
 
 # Trace function calls
-trace(mediationverse::mediate, tracer = browser)
+trace(mediationverse::mediationverse_update, tracer = browser)
 
-# Check object structure
-str(result)
-class(result)
+# Check object structure (classes are S3)
+x <- mediationverse::mediationverse_packages()
+str(x)
+class(x)
 
-# Validate S7 object
-S7::validate(result)
+# Inspect the member registry and one member's state
+mediationverse:::mv_registry()
+mediationverse:::pkg_state("medrobust")
 
-# Find where function is defined
-body(mediationverse::mediate)
-args(mediationverse::mediate)
+# Show a function's code and arguments
+body(mediationverse::mediationverse_sitrep)
+args(mediationverse::mediationverse_sitrep)
 ```
 
-## Common Bug Patterns in Mediation Analysis
+## Common Bug Patterns in This Package
 
-**Statistical Issues**:
-- Incorrect effect decomposition (TE ≠ NDE + NIE)
-- Wrong standard error formula
-- Bootstrap sampling without replacement
-- Mediator and outcome models using inconsistent data
-
-**Coding Issues**:
-- Off-by-one errors in indexing
-- Matrix dimension mismatches
-- Factor/character confusion
-- Missing value propagation
-- Singular matrix in variance calculation
-
-**Edge Cases**:
-- Zero variance in treatment/mediator
-- All observations in one treatment group
-- NA values not handled properly
-- Intercept-only models
-- Non-positive-definite covariance matrices
+- An optional member is assumed to be installed
+- "Broken" (installed but will not load) is treated as "absent"
+- A hardcoded package list has drifted from `mv_registry()`
+- The `cli` output and the plain-text fallback disagree
+- A version lookup throws an error offline instead of returning `NA`
+- The user's options or random-number state are not restored
+- A test passes only because a real member package is installed; mock the helpers instead
 
 ## Quality Checklist
 Before marking this complete:
