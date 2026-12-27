@@ -166,6 +166,7 @@ git push origin feature/your-feature-name
 **Pull request checklist**:
 - [ ] Tests pass (`devtools::test()`)
 - [ ] R CMD check passes (`devtools::check()`)
+- [ ] Documented examples run (`Rscript scripts/check-article-code.R`, if you changed the README or an article)
 - [ ] Documentation updated
 - [ ] NEWS.md updated
 - [ ] Code follows style guide
@@ -332,7 +333,7 @@ mediationverse/
 
 All contributions go through code review:
 
-1. **Automated checks**: CI/CD runs R CMD check, tests, coverage
+1. **Automated checks**: CI/CD runs R CMD check, tests and the code in the README and articles
 2. **Maintainer review**: Code quality, design, documentation
 3. **Feedback**: Suggestions for improvement
 4. **Approval**: Once all checks pass and feedback addressed

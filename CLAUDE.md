@@ -1,446 +1,94 @@
-# mediationverse Package Development
+# mediationverse
 
-## Project Overview
-mediationverse is a comprehensive R package ecosystem for causal mediation analysis. Core principles:
-- **Unified interface**: Consistent API across different mediation methods
-- **Modern R**: S7 object system, tidyverse-compatible
-- **Rigorous methods**: Implement state-of-art causal inference techniques
-- **Pedagogical**: Clear documentation for applied researchers
+mediationverse is a **meta-package**, like tidyverse. It installs, attaches and checks a family of R packages for
+mediation analysis. It fits no models and defines no classes of its own.
 
-## Essential Commands
+| Need | Where it lives |
+|---|---|
+| Fit a model, extract paths, bootstrap, S7 classes (`MediationData`, ...) | `medfit` (entry point: `medfit::med()`) |
+| Confidence intervals, MBCO tests | `RMediation` |
+| P_med effect size | `probmed` |
+| Bounds when the treatment or mediator is misclassified | `medrobust` |
+| Simulation studies | `medsim` |
+| Missing data | `missingmed` |
 
-### Development Workflow
-```r
-devtools::load_all()           # Load package during development (Cmd+Shift+L in RStudio)
-devtools::test()               # Run test suite (Cmd+Shift+T)
-devtools::check()              # R CMD check (Cmd+Shift+E)
-devtools::document()           # Update docs from roxygen2 (Cmd+Shift+D)
-devtools::build()              # Build package tarball
-```
+Do not add a `mediate()` function, an estimator or an S7 class here. That work belongs in one of the packages above, and
+those are separate repositories: ask before changing them. See `planning/DESIGN-mediate-pipeline-2026-11-17.md`.
 
-### Testing & Coverage
-```r
-devtools::test_active_file()   # Test current file only
-testthat::test_file("tests/testthat/test-mediation.R")
-covr::package_coverage()       # Must maintain >80% coverage
-covr::report()                 # View coverage report in browser
-```
+## What is in R/
 
-### Code Quality
-```r
-styler::style_pkg()            # Auto-format to tidyverse style
-lintr::lint_package()          # Static code analysis
-spelling::spell_check_package() # Check spelling in docs
-goodpractice::gp()             # Comprehensive package checks
-```
+| File | Role |
+|---|---|
+| `registry.R` | **Single source of truth** for members, repositories, install sources and minimum versions |
+| `zzz.R`, `attach.R`, `attach-all.R` | Startup banner, selective loading, `mediationverse_attach_all()` |
+| `sitrep.R`, `checks.R` | `mediationverse_sitrep()` and its `checks`, `updates` and `contracts` options |
+| `latest.R`, `provenance.R` | Newest available version; where an installed copy came from |
+| `update.R`, `packages.R`, `conflicts.R`, `news.R`, `citations.R` | One exported helper each |
 
-### Documentation
-```r
-pkgdown::build_site()          # Build package website
-pkgdown::build_reference()     # Just rebuild function reference
-usethis::use_vignette("name")  # Create new vignette
-```
+## Rules specific to this package
 
-## R Code Standards
+- **Selective loading.** `library(mediationverse)` attaches `medfit` only. `medfit` and `cli` are in `Imports`. The other
+  members are optional and may be missing, so never assume one is installed. (`missingmed` is a core member but is not
+  in `Suggests` or `Remotes`.)
+- **Read members from the registry.** Use `mv_core_packages()`, `mv_repos()` and `mv_source()`. Do not write a new
+  hardcoded list of packages.
+- **No network by default.** Only `mediationverse_sitrep(updates = TRUE)` and `mediationverse_update()` may go online,
+  and never at load time. Version lookups fail soft: they return `NA`, never an error.
+- **Leave the user's session alone.** Restore options with `on.exit()`, and wrap code that draws random numbers in
+  `preserve_rng()`.
+- **Absent is not broken.** `pkg_state()` returns `"ok"`, `"broken"` (installed but will not load) or `"absent"`. Handle
+  all three.
+- **Printing** uses `cli` when it is available and has a plain-text fallback. Keep both in step.
+- **Classes are S3** (for example `print.mediationverse_packages()`). There is no S7 here.
 
-### Package Structure Requirements
-- **NEVER** use `library()` or `require()` inside package code
-- **ALWAYS** use `::` notation for external functions (e.g., `dplyr::mutate()`)
-- **ALWAYS** use `@importFrom` or `@import` in roxygen2 for dependencies
-- All dependencies must be in DESCRIPTION file (Imports or Suggests)
+### Adding or changing a member package
 
-### S7 Object System Guidelines
+Start with `mv_registry()`, then update: `Suggests` and `Remotes` in `DESCRIPTION`, the hints in `R/zzz.R`, the source
+list in `R/update.R`, `tests/testthat/test-registry.R`, `README.md`, `pkgdown/index.md`, `vignettes/ecosystem.qmd` and
+`_pkgdown.yml`. `STATUS.md` tables between the `rforge:badges` markers are generated; do not edit them by hand.
 
-#### Class Definitions
-```r
-# GOOD - Complete S7 class with validator
-MediationResult <- new_class(
-  name = "MediationResult",
-  properties = list(
-    direct_effect = class_double,
-    indirect_effect = class_double,
-    total_effect = class_double,
-    standard_errors = class_double,
-    confidence_intervals = class_matrix
-  ),
-  validator = function(self) {
-    # CRITICAL: Always include validators
-    if (length(self@standard_errors) == 0) {
-      return("Standard errors cannot be empty")
-    }
-    if (any(self@standard_errors < 0)) {
-      return("Standard errors must be non-negative")
-    }
-    if (!all(is.finite(c(self@direct_effect, self@indirect_effect)))) {
-      return("Effects must be finite")
-    }
-  }
-)
-
-# BAD - Missing validator
-BadClass <- new_class(
-  name = "BadClass",
-  properties = list(x = class_double)
-  # Missing validator!
-)
-```
-
-#### Method Definitions
-```r
-# GOOD - Proper generic and method
-method(print, MediationResult) <- function(x, ...) {
-  cat("Mediation Analysis Results\n")
-  cat("Direct Effect:", format(x@direct_effect, digits = 3), "\n")
-  cat("Indirect Effect:", format(x@indirect_effect, digits = 3), "\n")
-}
-
-# BAD - Using old S3 style in S7 package
-print.MediationResult <- function(x, ...) { }  # Don't do this!
-```
-
-### Function Documentation (roxygen2)
-
-EVERY exported function MUST include:
-```r
-#' @title Brief one-line description
-#' @description Longer description with statistical details
-#' @param outcome Character. Name of outcome variable
-#' @param mediator Character. Name of mediator variable
-#' @param treatment Character. Name of treatment variable
-#' @param data Data frame containing all variables
-#' @return S7 object of class MediationResult containing:
-#'   \item{direct_effect}{Natural direct effect estimate}
-#'   \item{indirect_effect}{Natural indirect effect estimate}
-#'   \item{standard_errors}{Bootstrap standard errors}
-#' @examples
-#' \dontrun{
-#'   # Simulate data
-#'   set.seed(123)
-#'   n <- 500
-#'   data <- simulate_mediation_data(n = n)
-#'   
-#'   # Fit mediation model
-#'   fit <- mediate(
-#'     outcome = "Y",
-#'     mediator = "M", 
-#'     treatment = "A",
-#'     data = data
-#'   )
-#'   print(fit)
-#' }
-#' @references 
-#' VanderWeele, T. J. (2015). Explanation in Causal Inference: Methods for 
-#' Mediation and Interaction. Oxford University Press.
-#' @export
-```
-
-### Code Style (tidyverse)
-
-```r
-# GOOD
-calculate_natural_effects <- function(outcome, mediator, treatment, 
-                                      data, confounders = NULL) {
-  # Input validation
-  stopifnot(
-    is.character(outcome), length(outcome) == 1,
-    is.character(mediator), length(mediator) == 1,
-    is.data.frame(data)
-  )
-  
-  # Clear variable names
-  outcome_model <- fit_outcome_model(data, outcome, mediator, treatment)
-  mediator_model <- fit_mediator_model(data, mediator, treatment)
-  
-  # Compute effects
-  effects <- compute_effects(outcome_model, mediator_model)
-  
-  return(effects)
-}
-
-# BAD - Poor style
-calcNatEff <- function(y,m,a,d,c=NULL) {  # Unclear names
-  x=lm(d[,y]~d[,m]+d[,a])  # No spaces, unclear
-  # No input validation
-  return(x)
-}
-```
-
-## Testing Standards
-
-### Test Structure (testthat3)
-```r
-# tests/testthat/test-mediation.R
-
-test_that("mediate() handles continuous mediator correctly", {
-  # Arrange
-  set.seed(123)
-  n <- 200
-  data <- simulate_continuous_mediator(n)
-  
-  # Act
-  result <- mediate(
-    outcome = "Y",
-    mediator = "M",
-    treatment = "A", 
-    data = data
-  )
-  
-  # Assert
-  expect_s7_class(result, "MediationResult")
-  expect_true(is.finite(result@direct_effect))
-  expect_true(is.finite(result@indirect_effect))
-  expect_length(result@standard_errors, 2)
-})
-
-test_that("mediate() throws error with missing data", {
-  data <- data.frame(Y = c(1, 2, NA), M = c(1, 2, 3), A = c(0, 1, 0))
-  
-  expect_error(
-    mediate(outcome = "Y", mediator = "M", treatment = "A", data = data),
-    "Missing values detected"
-  )
-})
-```
-
-### Critical Edge Cases to Test
-**ALWAYS** test these scenarios:
-- Missing data (NA values)
-- Zero variance in variables
-- Perfect collinearity
-- Singular covariance matrices
-- Empty data frames
-- Single observation
-- Character vs factor variables
-- Different treatment types (binary, continuous, categorical)
-- Confounders with missing values
-- Interaction terms
-- Non-standard variable names (spaces, special characters)
-
-### Snapshot Testing
-For complex output:
-```r
-test_that("print method produces correct output", {
-  result <- create_test_mediation_result()
-  expect_snapshot(print(result))
-})
-```
-
-## Statistical Requirements
-
-### Identification Assumptions
-EVERY mediation function MUST clearly document required assumptions:
-1. **Sequential ignorability**: No unmeasured confounding
-2. **Positivity**: All combinations of treatment/mediator have positive probability
-3. **Consistency**: Well-defined interventions
-4. **Cross-world independence** (for natural effects)
-
-Include assumption checking functions where possible:
-```r
-check_positivity(data, treatment, mediator)
-assess_overlap(data, treatment, confounders)
-```
-
-### Effect Measures
-Use standard notation from VanderWeele (2015):
-- **NDE**: Natural Direct Effect
-- **NIE**: Natural Indirect Effect  
-- **TE**: Total Effect (TE = NDE + NIE under rare outcome assumption)
-- **PM**: Proportion Mediated
-
-### Inference Methods
-Support multiple inference approaches:
-- **Delta method**: Fast, asymptotic
-- **Bootstrap**: Robust, computationally intensive
-  - Use `boot` package with `parallel = "multicore"`
-  - Default B = 1000, allow user to specify
-- **Monte Carlo**: For complex mediation models
-- **Bayesian**: Via `brms` or `rstan` interfaces (future)
-
-## Common Pitfalls to Avoid
-
-### ❌ DON'T DO THIS
-```r
-# Using library() in package code
-my_function <- function(data) {
-  library(dplyr)  # WRONG!
-  data %>% mutate(x = 1)
-}
-
-# Modifying global options without reset
-my_function <- function() {
-  options(scipen = 999)  # Will affect user's R session!
-  # ... code ...
-}
-
-# Using T/F instead of TRUE/FALSE
-if (x == T) { }  # WRONG! T can be overwritten
-
-# Partial matching in data frame subsetting
-data[, "outcome"]  # Can be ambiguous
-```
-
-### ✅ DO THIS INSTEAD
-```r
-# Use :: notation
-my_function <- function(data) {
-  dplyr::mutate(data, x = 1)
-}
-
-# Save and restore options
-my_function <- function() {
-  old_opts <- options(scipen = 999)
-  on.exit(options(old_opts), add = TRUE)
-  # ... code ...
-}
-
-# Use TRUE/FALSE
-if (isTRUE(x)) { }
-
-# Exact column matching
-data[, "outcome", drop = FALSE]
-```
-
-## Git Workflow
-
-### Branch Naming
-- `feature/natural-effects-s7` - New features
-- `fix/bootstrap-ci-bug` - Bug fixes
-- `refactor/mediator-models` - Code refactoring
-- `docs/vignette-sensitivity` - Documentation
-- `test/edge-cases-missing-data` - Test additions
-
-### Commit Messages
-```
-feat: Add multiply robust mediation estimator
-
-- Implement doubly robust outcome regression
-- Add inverse probability weighting for mediator
-- Include 95% CIs via bootstrap (B=1000)
-- Add tests for continuous and binary mediators
-- Update vignette with new example
-
-Closes #42
-```
-
-### Never Commit
-- `.Rproj.user/` - RStudio user files
-- `.Rhistory` - Command history
-- `.RData` - Workspace data
-- `*.Rcheck/` - Check output
-- Personal notes in `.Rmd` files
-
-## Performance Considerations
-
-### Vectorization
-```r
-# GOOD - Vectorized
-effects <- mean((Y1 - Y0) * weights)
-
-# BAD - Slow loop
-effects <- 0
-for (i in seq_along(Y1)) {
-  effects <- effects + (Y1[i] - Y0[i]) * weights[i]
-}
-effects <- effects / length(Y1)
-```
-
-### Large Datasets
-- Use `data.table` for n > 100,000
-- Consider `collapse` package for grouped operations
-- Profile with `profvis::profvis()`
-- Use `bench::mark()` to compare implementations
-
-### Bootstrap Parallelization
-```r
-# Template for parallel bootstrap
-bootstrap_ci <- function(data, B = 1000, parallel = TRUE) {
-  ncores <- if (parallel) parallel::detectCores() - 1 else 1
-  
-  boot_results <- parallel::mclapply(
-    seq_len(B),
-    function(b) {
-      boot_data <- data[sample(nrow(data), replace = TRUE), ]
-      compute_effect(boot_data)
-    },
-    mc.cores = ncores
-  )
-  
-  unlist(boot_results)
-}
-```
-
-## Documentation Website (pkgdown)
-
-### _pkgdown.yml Structure
-```yaml
-template:
-  bootstrap: 5
-  
-reference:
-  - title: "Main Functions"
-    desc: "Core mediation analysis functions"
-    contents:
-      - mediate
-      - mediate_bootstrap
-      
-  - title: "Effect Measures"
-    contents:
-      - natural_direct_effect
-      - natural_indirect_effect
-      
-  - title: "Sensitivity Analysis"
-    contents:
-      - sensitivity_analysis
-      - evalue_mediation
-```
-
-## When Working with Claude Code
-
-### Explicitly State Goals
-Instead of: "Fix the mediation function"
-Use: "The natural_direct_effect() function gives incorrect CIs when using bootstrap with B=1000. The issue appears to be in how we're computing the percentile intervals. Please review the bootstrap_ci() helper function and fix the quantile calculation."
-
-### Request Verification
-After changes: "Run the test suite and confirm all tests pass. Then run a simple example to verify the bootstrap CIs look reasonable."
-
-### Use Iterative Development
-1. "Read the current mediate() function implementation"
-2. "Create a plan for adding multiply robust estimation without breaking existing functionality"
-3. "Implement the multiply robust estimator following our S7 class structure"
-4. "Write comprehensive tests including edge cases"
-5. "Update documentation with new parameter and examples"
-6. "Run R CMD check and fix any issues"
-
-### Reference Key Files
-"Look at how we implemented the bootstrap CI in `R/bootstrap.R` lines 45-67. Use that same pattern for the new sensitivity analysis function."
-
-## Quick Reference Links
-
-- [S7 Documentation](https://rconsortium.github.io/S7/)
-- [R Packages Book](https://r-pkgs.org/)
-- [Tidyverse Style Guide](https://style.tidyverse.org/)
-- [VanderWeele (2015)](https://doi.org/10.1093/aje/kwv034) - Mediation methods
-- [RMediation Package](https://github.com/your-username/RMediation) - Our related work
-
-## Common Commands Shortlist
+## Commands
 
 ```bash
-# Development cycle
-R -e "devtools::load_all(); devtools::test(); devtools::check()"
-
-# Before committing
-R -e "styler::style_pkg(); lintr::lint_package(); spelling::spell_check_package()"
-
-# Documentation
-R -e "devtools::document(); pkgdown::build_site()"
-
-# Coverage report
-R -e "covr::report()"
+Rscript -e 'devtools::test()'                       # all tests
+Rscript -e 'devtools::test(filter = "sitrep")'      # one file
+Rscript -e 'devtools::document()'                   # after editing roxygen comments
+scripts/check-local.sh                              # quick tests plus R CMD check
+Rscript scripts/check-article-code.R                # run the README and article examples
 ```
 
----
+`check-article-code.R` runs against the **installed** mediationverse, so install your changes first. A local
+`pkgdown::build_site()` publishes this file as a page; CI removes it first.
 
-**Last Updated**: 2026-05-09
-**Maintainer**: Update this file as patterns emerge!
+## Tests
 
-**Architecture note (2026-05-09):** mediationverse is a meta-package using selective loading (R/attach.R) — only `medfit` and `cli` are in DESCRIPTION Imports; `medsim`, `medrobust`, `probmed`, `RMediation` are in Suggests and opt-in via `library()`. See PR #2 and project memory `project_imports_suggests_selective_loading.md`.
+- testthat 3, one file per topic, next to the function it covers.
+- Tests must pass offline and with any optional member missing. Mock the small helpers with `local_mocked_bindings()`:
+  `pkg_installed()`, `pkg_on_disk()`, `pkg_version()`, `pkg_provenance()`, `pkg_latest()`, `read_remote()`.
+- Cover the installed, absent, broken and outdated states, and both the `cli` and plain-text output.
+- Use `skip_if_not_installed()` only for a test that needs a real member package.
+
+## Documentation
+
+- Articles in `vignettes/` keep `eval: false` if they call `library(mediationverse)`: R CMD check builds vignettes before
+  the package is installed. `scripts/check-article-code.R` runs that code instead, so every example must work.
+- `pkgdown/index.md` is the website home page; `README.md` is the GitHub page. Keep their claims in step.
+- `pkgdown/extra.scss` follows rforge's Yazd standard. Edit only between the `package-local` markers.
+- Describe members by what they do. P_med is a probability (0.5 is neutral), not evidence for an effect. `medrobust`
+  handles misclassification, not unmeasured confounding.
+- Say that causal effects need no unmeasured confounding, positivity and consistency wherever an article interprets one.
+- Do not hardcode another package's latest version in prose; link to its release notes.
+- Add user-visible changes to `NEWS.md` under the development version.
+
+## Code style
+
+- tidyverse style, `snake_case`, `TRUE`/`FALSE`, `vapply()` rather than `sapply()`.
+- Call other packages with `pkg::fun()`. No `library()` in package code, except in `mediationverse_attach()` and `pkg_attach()`,
+  whose job is to attach packages.
+- Internal functions get a short comment and `@noRd`. Exported functions need `@param`, `@return` and `@examples`.
+- Adding a dependency needs a good reason: `Imports` is `cli` and `medfit` only.
+
+## Git
+
+`main` (releases) ← `dev` (integration) ← feature branches. Pull requests target `dev`. Conventional commit messages.
+Project state and blockers are in `.STATUS`.
