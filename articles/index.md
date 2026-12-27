@@ -1,16 +1,22 @@
 # Articles
 
-### All vignettes
+### Start
 
-- [Contributing to
-  mediationverse](https://Data-Wise.github.io/mediationverse/articles/contributing.md):
-- [The mediationverse
-  Ecosystem](https://Data-Wise.github.io/mediationverse/articles/ecosystem.md):
-- [A First Analysis in Four
-  Calls](https://Data-Wise.github.io/mediationverse/articles/first-analysis.md):
 - [Getting Started with
   mediationverse](https://Data-Wise.github.io/mediationverse/articles/getting-started.md):
+- [A First Analysis in Four
+  Calls](https://Data-Wise.github.io/mediationverse/articles/first-analysis.md):
+
+### Guides
+
 - [Complete Mediation Analysis
   Workflow](https://Data-Wise.github.io/mediationverse/articles/mediationverse-workflow.md):
+- [The mediationverse
+  Ecosystem](https://Data-Wise.github.io/mediationverse/articles/ecosystem.md):
+
+### Project
+
 - [Development
   Roadmap](https://Data-Wise.github.io/mediationverse/articles/roadmap.md):
+- [Contributing to
+  mediationverse](https://Data-Wise.github.io/mediationverse/articles/contributing.md):

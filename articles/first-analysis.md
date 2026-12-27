@@ -1,5 +1,16 @@
 # A First Analysis in Four Calls
 
+**TL;DR**
+
+- [`medfit::med()`](https://data-wise.github.io/medfit/reference/med.html)
+  fits the mediation model in one call.
+- `RMediation` gives the confidence interval and `probmed` the effect
+  size P_(med).
+- Optional packages are guarded, so the page runs even if they are
+  missing.
+
+5 minutes · Beginner · 4 steps
+
 ## Overview
 
 mediationverse does not define its own `mediate()` function. The entry
@@ -94,7 +105,7 @@ if (requireNamespace("RMediation", quietly = TRUE)) {
 ```
 
     $CI
-    [1] 0.09453522 0.33518940
+    [1] 0.09453523 0.33518924
 
     $Estimate
     [1] 0.2070642
@@ -106,7 +117,8 @@ if (requireNamespace("RMediation", quietly = TRUE)) {
 
 [`probmed::pmed()`](https://data-wise.github.io/probmed/reference/pmed.html)
 also accepts the fitted object. P_(med) is the probability that the
-mediator shift leaves a random individual better off.
+outcome is higher with the mediator at its treated level than at its
+control level, counting ties as half. A value of 0.5 is neutral.
 
 ``` r
 
@@ -121,28 +133,32 @@ if (requireNamespace("probmed", quietly = TRUE)) {
     ====================================
 
     Estimate: 0.55
-    95% CI: [ 0.519 ,  0.58 ]
+    95% CI: [ 0.524 ,  0.58 ]
 
-    Indirect Effect (Product of Coefficients):
-    Estimate: 0.205
-    95% CI: [ 0.0898 ,  0.33 ]
+    Natural Indirect Effect (outcome scale):
+    Estimate: 0.206
+    95% CI: [ 0.0967 ,  0.338 ]
 
     Inference: parametric_bootstrap
+    P_med: exact
     Bootstrap samples: 1000
 
     Treatment contrast: X = 1 vs. X* = 0
 
     Interpretation:
-      P(Y(1, M(1)) > Y(1, M(0))) = 0.55
-      P that the mediator shift (M(0) -> M(1)) leaves a random individual better off, holding X = 1.
+      Compare Y(1, M(1)) with Y(1, M(0)).
+      P_med = P(first outcome is higher) + 0.5 * P(tie).
 
 ## Where to go next
 
 - [`mediationverse_sitrep()`](https://Data-Wise.github.io/mediationverse/reference/mediationverse_sitrep.md)
-  shows which of these packages are installed and current;
+  shows which of these packages are installed (add `updates = TRUE` to
+  see which are out of date);
   [`mediationverse_news()`](https://Data-Wise.github.io/mediationverse/reference/mediationverse_news.md)
   shows what changed in each.
-- [`vignette("mediationverse-workflow")`](https://Data-Wise.github.io/mediationverse/articles/mediationverse-workflow.md)
-  extends this to sensitivity analysis and simulation.
 - Assumptions (sequential ignorability, positivity, consistency) still
   apply; none of the four calls checks them.
+
+**Next step:** add sensitivity analysis, simulated data and a lavaan
+model in the [Complete Mediation Analysis
+Workflow](https://Data-Wise.github.io/mediationverse/articles/mediationverse-workflow.md).

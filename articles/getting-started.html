@@ -10,11 +10,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
-<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Inter-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Fira_Code-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Montserrat-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Fira_Code-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Montserrat-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="getting-started_files/libs/quarto-html/popper.min.js"></script><script src="getting-started_files/libs/quarto-html/tippy.umd.min.js"></script><link href="getting-started_files/libs/quarto-html/tippy.css" rel="stylesheet">
@@ -26,12 +26,16 @@
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">mediationverse</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.5.0</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.5.1</small>
 
+    <div class="site-switch" role="group" aria-label="Documentation version">
+  <a href="https://data-wise.github.io/mediationverse/" aria-label="Release documentation" class="external-link">Release</a>
+  <a href="https://data-wise.github.io/mediationverse/dev/" aria-label="Dev documentation" class="external-link">Dev</a>
+</div>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -40,52 +44,33 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../index.html" aria-label="Home"><span class="fa fas fa-home fa-lg"></span></a></li>
+<li class="active nav-item"><a class="nav-link" href="../articles/getting-started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
-    <li><a class="dropdown-item" href="../articles/first-analysis.html">A First Analysis in Four Calls</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-guides">
+<li><a class="dropdown-item" href="../articles/first-analysis.html">A first analysis in four calls</a></li>
+    <li><a class="dropdown-item" href="../articles/mediationverse-workflow.html">Workflow</a></li>
     <li><a class="dropdown-item" href="../articles/ecosystem.html">Ecosystem</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Ecosystem Overview</h6></li>
-    <li><a class="dropdown-item" href="../articles/mediationverse-workflow.html">mediationverse Workflow</a></li>
+    <li><a class="dropdown-item" href="../articles/roadmap.html">Roadmap</a></li>
+    <li><a class="dropdown-item" href="../articles/contributing.html">Contributing</a></li>
+    <li><a class="dropdown-item" href="../news/index.html">News</a></li>
   </ul>
 </li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-ecosystem" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Ecosystem</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-ecosystem">
-<li><a class="dropdown-item" href="../articles/ecosystem.html">📖 Ecosystem Overview (full page)</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Core Packages</h6></li>
-    <li><a class="external-link dropdown-item" href="https://Data-Wise.github.io/medfit/">medfit (Foundation)</a></li>
-    <li><a class="external-link dropdown-item" href="https://Data-Wise.github.io/probmed/">probmed (P_med Effect Size)</a></li>
-    <li><a class="external-link dropdown-item" href="https://Data-Wise.github.io/rmediation/">RMediation (Confidence Intervals)</a></li>
-    <li><a class="external-link dropdown-item" href="https://Data-Wise.github.io/medrobust/">medrobust (Sensitivity Analysis)</a></li>
-    <li><a class="external-link dropdown-item" href="https://Data-Wise.github.io/missingmed/">missingmed (Missing Data)</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Support Packages</h6></li>
-    <li><a class="external-link dropdown-item" href="https://Data-Wise.github.io/medsim/">medsim (Simulation Infrastructure)</a></li>
-  </ul>
-</li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-status" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fas fa-chart-line"></span> Status</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-status">
-<li><a class="external-link dropdown-item" href="https://github.com/Data-Wise/mediationverse/blob/main/STATUS.md">📊 Package Status Dashboard</a></li>
-    <li><a class="dropdown-item" href="../articles/roadmap.html">🗺️ Development Roadmap</a></li>
-    <li><a class="dropdown-item" href="../articles/contributing.html">🤝 Contributing Guide</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="external-link dropdown-item" href="https://github.com/Data-Wise/mediation-planning/blob/main/PROJECT-HUB.md">🧭 Planning Hub</a></li>
-    <li><a class="external-link dropdown-item" href="https://github.com/Data-Wise/mediation-planning/blob/main/docs/ECOSYSTEM-COORDINATION.md">📋 Ecosystem Coordination</a></li>
-  </ul>
-</li>
-<li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/Data-Wise/mediationverse" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-lightswitch" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" aria-label="Light switch"><span class="fa fa-sun"></span></button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-lightswitch">
+<li><button class="dropdown-item" data-bs-theme-value="light"><span class="fa fa-sun"></span> Light</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="dark"><span class="fa fa-moon"></span> Dark</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
+  </ul>
+</li>
       </ul>
 </div>
 
@@ -99,7 +84,7 @@
 
 
 
-      <small class="dont-index">Source: <a href="https://github.com/Data-Wise/mediationverse/blob/v0.5.0/vignettes/getting-started.qmd" class="external-link"><code>vignettes/getting-started.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Data-Wise/mediationverse/blob/dev/vignettes/getting-started.qmd" class="external-link"><code>vignettes/getting-started.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -108,7 +93,21 @@
 
 
 
-    <section class="level2"><h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
+    <div class="tldr">
+<p><strong>TL;DR</strong></p>
+<ul>
+<li>Install the meta-package with <code>pak::pak("data-wise/mediationverse")</code>.</li>
+<li>
+<code><a href="https://Data-Wise.github.io/mediationverse/">library(mediationverse)</a></code> attaches only <code>medfit</code>; load the other packages when you need them.</li>
+<li>
+<code><a href="../reference/mediationverse_sitrep.html">mediationverse_sitrep()</a></code> shows what is installed; add <code>updates = TRUE</code> to see what is out of date.</li>
+<li>The core workflow is fit, extract, then choose an analysis (interval, effect size, sensitivity, bootstrap).</li>
+</ul>
+</div>
+<div class="time-line">
+<p>15 minutes · Beginner · 5 steps (install, load, manage, workflow, design)</p>
+</div>
+<section class="level2"><h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
 <p>The <strong>mediationverse</strong> is a collection of R packages for mediation analysis. It provides a unified ecosystem for model fitting, effect size computation, confidence interval estimation, sensitivity analysis, and simulation studies.</p>
 <p>This vignette introduces the core concepts and shows how to get started with the mediationverse ecosystem.</p>
@@ -123,7 +122,7 @@
 <span><span class="co"># Or with remotes</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"data-wise/mediationverse"</span><span class="op">)</span></span></code></pre></div>
 </div>
-<p>This installs <code>medfit</code> from GitHub (it is listed in <code>Remotes:</code>, because CRAN’s 0.3.2 predates result-changing fixes in 0.5.0). <code>RMediation</code> is optional and not installed automatically: <code>install.packages("RMediation")</code>. <code>probmed</code>, <code>medrobust</code>, <code>medsim</code>, and <code>missingmed</code> are not on CRAN yet — install them individually as needed:</p>
+<p>This installs <code>medfit</code> from GitHub (it is listed in <code>Remotes:</code>), which can be newer than the <a href="https://cran.r-project.org/package=medfit" class="external-link">CRAN release</a>. <code>RMediation</code> is optional and not installed automatically: <code>install.packages("RMediation")</code>. <code>probmed</code>, <code>medrobust</code>, <code>medsim</code>, and <code>missingmed</code> are not on CRAN yet — install them individually as needed:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
@@ -140,7 +139,7 @@
 <li>
 <strong>RMediation</strong> - Confidence intervals (Distribution of Product, MBCO)</li>
 <li>
-<strong>medrobust</strong> - Sensitivity analysis (bounds, falsification)</li>
+<strong>medrobust</strong> - Sensitivity analysis for a misclassified treatment or mediator (bounds, falsification)</li>
 <li>
 <strong>medsim</strong> - Simulation infrastructure</li>
 <li>
@@ -155,20 +154,22 @@
 <span><span class="co"># Check what's installed and available</span></span>
 <span><span class="fu"><a href="../reference/mediationverse_sitrep.html">mediationverse_sitrep</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
-<p><code><a href="../reference/mediationverse_sitrep.html">mediationverse_sitrep()</a></code> prints a situation report of all ecosystem packages, their versions, and installation sources — useful for diagnosing missing or outdated packages. Add <code>updates = TRUE</code> to look up the newest version of each installed package (this contacts CRAN and r-universe), and use <code>mediationverse_update(only_outdated = TRUE)</code> to update only what is behind (<code>dry_run = TRUE</code> previews it). Add <code>contracts = TRUE</code> to confirm the installed packages still work together: it fits a small simulated analysis with <code><a href="https://data-wise.github.io/medfit/reference/med.html" class="external-link">medfit::med()</a></code> and hands the fit to RMediation and probmed, reporting a failing row if a hand-off breaks (it takes a few seconds and leaves your random-number state alone).</p>
+<p><code><a href="../reference/mediationverse_sitrep.html">mediationverse_sitrep()</a></code> prints a situation report of all ecosystem packages, their versions, and installation sources — useful for diagnosing missing or outdated packages.</p>
+<p>Add <code>updates = TRUE</code> to look up the newest version of each installed package (this contacts CRAN and r-universe), and use <code>mediationverse_update(only_outdated = TRUE)</code> to update only what is behind (<code>dry_run = TRUE</code> previews it).</p>
+<p>Add <code>contracts = TRUE</code> to confirm the installed packages still work together: it fits a small simulated analysis with <code><a href="https://data-wise.github.io/medfit/reference/med.html" class="external-link">medfit::med()</a></code> and hands the fit to RMediation and probmed, reporting a failing row if a hand-off breaks (it takes a few seconds and leaves your random-number state alone).</p>
 <p>Three more helpers cover everyday sessions:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/mediationverse_news.html">mediationverse_news</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>       <span class="co"># latest NEWS of every installed member</span></span>
 <span><span class="fu"><a href="../reference/mediationverse_attach_all.html">mediationverse_attach_all</a></span><span class="op">(</span><span class="op">)</span>      <span class="co"># attach every installed member at once</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>mediationverse.quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># silence the banner (e.g. in ~/.Rprofile)</span></span></code></pre></div>
-<p>This attaches medfit and displays helpful information:</p>
-<pre><code>── Attaching mediationverse 0.2.0 ──
-✔ medfit 0.3.2 (foundation package)
+<p><code><a href="https://Data-Wise.github.io/mediationverse/">library(mediationverse)</a></code> attaches medfit and prints a short banner:</p>
+<pre><code>── Attaching mediationverse ─────────────────── 0.5.1 ──
+✔ medfit 0.21.3 (foundation package)
 ℹ Use library(probmed) for P_med effect size
 ℹ Use library(RMediation) for DOP/MBCO inference
 ℹ Use library(medrobust) for sensitivity analysis
 ℹ Use library(medsim) for simulation utilities
-──────────────────────────────────────────</code></pre>
+────────────────────────────────────────────────────────</code></pre>
 <p>Load additional packages as needed for your analysis:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
@@ -185,7 +186,7 @@
 <li>
 <strong>Explicit</strong>: You control which packages are loaded</li>
 <li>
-<strong>Foundation always available</strong>: <code>medfit</code> is loaded automatically since all other packages depend on it</li>
+<strong>Foundation always available</strong>: <code>medfit</code> is loaded automatically because the other packages build on it or read its fitted objects</li>
 </ul></section><section class="level2"><h2 id="package-management">Package Management<a class="anchor" aria-label="anchor" href="#package-management"></a>
 </h2>
 <p>The mediationverse provides utility functions to manage the ecosystem:</p>
@@ -217,7 +218,8 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://data-wise.github.io/probmed/" class="external-link">probmed</a></span><span class="op">)</span>      <span class="co"># For this example</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://data-wise.github.io/rmediation/" class="external-link">RMediation</a></span><span class="op">)</span>   <span class="co"># For this example</span></span></code></pre></div>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://data-wise.github.io/rmediation/" class="external-link">RMediation</a></span><span class="op">)</span>   <span class="co"># For this example</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/data-wise/medrobust" class="external-link">medrobust</a></span><span class="op">)</span>    <span class="co"># For this example</span></span></code></pre></div>
 </div>
 <section class="level3"><h3 id="fit-models">1. Fit Models<a class="anchor" aria-label="anchor" href="#fit-models"></a>
 </h3>
@@ -267,29 +269,44 @@
 </h4>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Partial identification bounds under misclassification</span></span>
-<span><span class="co"># (medrobust works from the raw data; returns a medrobust_bounds object)</span></span>
+<code class="sourceCode R"><span><span class="co"># Bounds on the natural effects when the treatment is misclassified. medrobust</span></span>
+<span><span class="co"># works from the raw data, and the mediator and outcome must be binary (0/1).</span></span>
+<span><span class="va">sim_dm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://data-wise.github.io/medrobust/reference/simulate_dm_data.html" class="external-link">simulate_dm_data</a></span><span class="op">(</span></span>
+<span>  n <span class="op">=</span> <span class="fl">500</span>,</span>
+<span>  true_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>beta_AM <span class="op">=</span> <span class="fl">0.405</span>, theta_AY <span class="op">=</span> <span class="fl">0.405</span>, theta_MY <span class="op">=</span> <span class="fl">0.405</span><span class="op">)</span>,</span>
+<span>  dm_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>sn0 <span class="op">=</span> <span class="fl">0.85</span>, sp0 <span class="op">=</span> <span class="fl">0.85</span>, psi_sn <span class="op">=</span> <span class="fl">1.5</span>, psi_sp <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span>,</span>
+<span>  misclass_type <span class="op">=</span> <span class="st">"exposure"</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">12345</span></span>
+<span><span class="op">)</span></span>
+<span></span>
 <span><span class="va">bounds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://data-wise.github.io/medrobust/reference/bound_ne.html" class="external-link">bound_ne</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">mydata</span>,</span>
-<span>  exposure <span class="op">=</span> <span class="st">"X"</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">sim_dm</span><span class="op">@</span><span class="va">observed</span>,</span>
+<span>  exposure <span class="op">=</span> <span class="st">"A_star"</span>,</span>
 <span>  mediator <span class="op">=</span> <span class="st">"M"</span>,</span>
 <span>  outcome <span class="op">=</span> <span class="st">"Y"</span>,</span>
-<span>  confounders <span class="op">=</span> <span class="st">"C"</span>,</span>
+<span>  confounders <span class="op">=</span> <span class="st">"C1"</span>,</span>
 <span>  misclassified_variable <span class="op">=</span> <span class="st">"exposure"</span>,</span>
 <span>  sensitivity_region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    sn0_range    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.80</span>, <span class="fl">0.90</span><span class="op">)</span>,</span>
 <span>    sp0_range    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.80</span>, <span class="fl">0.90</span><span class="op">)</span>,</span>
 <span>    psi_sn_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.0</span>, <span class="fl">2.0</span><span class="op">)</span>,</span>
 <span>    psi_sp_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.0</span>, <span class="fl">1.0</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  n_grid <span class="op">=</span> <span class="fl">10</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 </section><section class="level4"><h4 id="bootstrap-inference-medfit">Bootstrap Inference (medfit)<a class="anchor" aria-label="anchor" href="#bootstrap-inference-medfit"></a>
 </h4>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Nonparametric bootstrap</span></span>
-<span><span class="va">boot_result</span> <span class="op">&lt;-</span> <span class="fu">bootstrap_mediation</span><span class="op">(</span><span class="va">med_data</span>, n_boot <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># Parametric bootstrap of the indirect effect a * b</span></span>
+<span><span class="va">boot_result</span> <span class="op">&lt;-</span> <span class="fu">bootstrap_mediation</span><span class="op">(</span></span>
+<span>  <span class="kw">function</span><span class="op">(</span><span class="va">theta</span><span class="op">)</span> <span class="va">theta</span><span class="op">[[</span><span class="st">"a"</span><span class="op">]</span><span class="op">]</span> <span class="op">*</span> <span class="va">theta</span><span class="op">[[</span><span class="st">"b"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>  method <span class="op">=</span> <span class="st">"parametric"</span>,</span>
+<span>  mediation_data <span class="op">=</span> <span class="va">med_data</span>,</span>
+<span>  n_boot <span class="op">=</span> <span class="fl">2000</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">123</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 </section></section></section><section class="level2"><h2 id="ecosystem-design">Ecosystem Design<a class="anchor" aria-label="anchor" href="#ecosystem-design"></a>
 </h2>
@@ -326,7 +343,7 @@
 </tr>
 <tr class="odd">
 <td>medrobust</td>
-<td>Sensitivity</td>
+<td>Sensitivity to misclassification</td>
 <td><code><a href="https://data-wise.github.io/medrobust/reference/bound_ne.html" class="external-link">bound_ne()</a></code></td>
 </tr>
 <tr class="even">
@@ -334,25 +351,24 @@
 <td>Simulation</td>
 <td><code><a href="https://data-wise.github.io/medsim/reference/medsim_run.html" class="external-link">medsim_run()</a></code></td>
 </tr>
+<tr class="odd">
+<td>missingmed</td>
+<td>Missing data</td>
+<td>See its <a href="https://data-wise.github.io/missingmed/" class="external-link">website</a>
+</td>
+</tr>
 </tbody>
 </table></section><section class="level3"><h3 id="type-safety">Type Safety<a class="anchor" aria-label="anchor" href="#type-safety"></a>
 </h3>
-<p>All packages use S7 classes for type safety and validation:</p>
+<p>medfit stores its results in <a href="https://rconsortium.github.io/S7/" class="external-link">S7</a> classes, which check their contents when they are created or changed. Use <code>@</code> to read a value:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># MediationData validates input</span></span>
-<span><span class="va">med_data</span> <span class="op">&lt;-</span> <span class="fu">MediationData</span><span class="op">(</span></span>
-<span>  a_path <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>  b_path <span class="op">=</span> <span class="fl">0.4</span>,</span>
-<span>  c_prime <span class="op">=</span> <span class="fl">0.1</span>,</span>
-<span>  estimates <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">0.5</span>, b <span class="op">=</span> <span class="fl">0.4</span>, c_prime <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>,</span>
-<span>  vcov <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0.01</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0.01</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">S7</span><span class="fu">::</span><span class="fu"><a href="https://rconsortium.github.io/S7/reference/S7_inherits.html" class="external-link">S7_inherits</a></span><span class="op">(</span><span class="va">med_data</span>, <span class="va">MediationData</span><span class="op">)</span></span>
+<span><span class="va">med_data</span><span class="op">@</span><span class="va">a_path</span></span></code></pre></div>
 </div>
-</section></section><section class="level2"><h2 id="next-steps">Next Steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>
+</section></section><section class="level2"><h2 id="package-documentation">Package documentation<a class="anchor" aria-label="anchor" href="#package-documentation"></a>
 </h2>
 <ul>
-<li>Read the <a href="mediationverse-workflow.html">mediationverse Workflow</a> article for a complete analysis example</li>
 <li>Explore individual package documentation:
 <ul>
 <li><a href="https://data-wise.github.io/medfit/" class="external-link">medfit</a></li>
@@ -391,10 +407,13 @@ attached base packages:
 
 loaded via a namespace (and not attached):
  [1] compiler_4.6.2  fastmap_1.2.0   cli_3.6.6       tools_4.6.2
- [5] htmltools_0.5.9 otel_0.3.0      yaml_2.3.12     rmarkdown_2.32
- [9] knitr_1.52      jsonlite_2.0.0  xfun_0.62       digest_0.6.39
+ [5] htmltools_0.5.9 otel_0.3.0      yaml_2.3.12     rmarkdown_2.33
+ [9] knitr_1.53      jsonlite_2.1.0  xfun_0.64       digest_0.6.39
 [13] rlang_1.3.0     evaluate_1.0.5 </code></pre>
 </div>
+</div>
+<div class="next-action">
+<p><strong>Next step:</strong> run a complete analysis in four calls with <a href="first-analysis.html">A First Analysis in Four Calls</a>.</p>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

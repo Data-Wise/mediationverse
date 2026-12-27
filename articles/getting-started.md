@@ -1,5 +1,19 @@
 # Getting Started with mediationverse
 
+**TL;DR**
+
+- Install the meta-package with `pak::pak("data-wise/mediationverse")`.
+- [`library(mediationverse)`](https://Data-Wise.github.io/mediationverse/)
+  attaches only `medfit`; load the other packages when you need them.
+- [`mediationverse_sitrep()`](https://Data-Wise.github.io/mediationverse/reference/mediationverse_sitrep.md)
+  shows what is installed; add `updates = TRUE` to see what is out of
+  date.
+- The core workflow is fit, extract, then choose an analysis (interval,
+  effect size, sensitivity, bootstrap).
+
+15 minutes · Beginner · 5 steps (install, load, manage, workflow,
+design)
+
 ## Introduction
 
 The **mediationverse** is a collection of R packages for mediation
@@ -23,8 +37,9 @@ pak::pak("data-wise/mediationverse")
 remotes::install_github("data-wise/mediationverse")
 ```
 
-This installs `medfit` from GitHub (it is listed in `Remotes:`, because
-CRAN’s 0.3.2 predates result-changing fixes in 0.5.0). `RMediation` is
+This installs `medfit` from GitHub (it is listed in `Remotes:`), which
+can be newer than the [CRAN
+release](https://cran.r-project.org/package=medfit). `RMediation` is
 optional and not installed automatically:
 `install.packages("RMediation")`. `probmed`, `medrobust`, `medsim`, and
 `missingmed` are not on CRAN yet — install them individually as needed:
@@ -43,7 +58,8 @@ Core packages in the ecosystem:
   bootstrap)
 - **probmed** - Probabilistic effect size (P_med)
 - **RMediation** - Confidence intervals (Distribution of Product, MBCO)
-- **medrobust** - Sensitivity analysis (bounds, falsification)
+- **medrobust** - Sensitivity analysis for a misclassified treatment or
+  mediator (bounds, falsification)
 - **medsim** - Simulation infrastructure
 - **missingmed** - Mediation with multiple imputation and IPW for
   missing data
@@ -65,12 +81,15 @@ mediationverse_sitrep()
 [`mediationverse_sitrep()`](https://Data-Wise.github.io/mediationverse/reference/mediationverse_sitrep.md)
 prints a situation report of all ecosystem packages, their versions, and
 installation sources — useful for diagnosing missing or outdated
-packages. Add `updates = TRUE` to look up the newest version of each
-installed package (this contacts CRAN and r-universe), and use
+packages.
+
+Add `updates = TRUE` to look up the newest version of each installed
+package (this contacts CRAN and r-universe), and use
 `mediationverse_update(only_outdated = TRUE)` to update only what is
-behind (`dry_run = TRUE` previews it). Add `contracts = TRUE` to confirm
-the installed packages still work together: it fits a small simulated
-analysis with
+behind (`dry_run = TRUE` previews it).
+
+Add `contracts = TRUE` to confirm the installed packages still work
+together: it fits a small simulated analysis with
 [`medfit::med()`](https://data-wise.github.io/medfit/reference/med.html)
 and hands the fit to RMediation and probmed, reporting a failing row if
 a hand-off breaks (it takes a few seconds and leaves your random-number
@@ -85,15 +104,16 @@ mediationverse_attach_all()      # attach every installed member at once
 options(mediationverse.quiet = TRUE)  # silence the banner (e.g. in ~/.Rprofile)
 ```
 
-This attaches medfit and displays helpful information:
+[`library(mediationverse)`](https://Data-Wise.github.io/mediationverse/)
+attaches medfit and prints a short banner:
 
-    ── Attaching mediationverse 0.2.0 ──
-    ✔ medfit 0.3.2 (foundation package)
+    ── Attaching mediationverse ─────────────────── 0.5.1 ──
+    ✔ medfit 0.21.3 (foundation package)
     ℹ Use library(probmed) for P_med effect size
     ℹ Use library(RMediation) for DOP/MBCO inference
     ℹ Use library(medrobust) for sensitivity analysis
     ℹ Use library(medsim) for simulation utilities
-    ──────────────────────────────────────────
+    ────────────────────────────────────────────────────────
 
 Load additional packages as needed for your analysis:
 
@@ -111,7 +131,7 @@ library(medsim)       # For simulation studies (if needed)
 - **Clean namespace**: Avoids function name conflicts
 - **Explicit**: You control which packages are loaded
 - **Foundation always available**: `medfit` is loaded automatically
-  since all other packages depend on it
+  because the other packages build on it or read its fitted objects
 
 ## Package Management
 
@@ -152,6 +172,7 @@ mediationverse):
 
 library(probmed)      # For this example
 library(RMediation)   # For this example
+library(medrobust)    # For this example
 ```
 
 ### 1. Fit Models
@@ -210,21 +231,30 @@ pmed_result <- pmed(med_data)
 
 ``` r
 
-# Partial identification bounds under misclassification
-# (medrobust works from the raw data; returns a medrobust_bounds object)
+# Bounds on the natural effects when the treatment is misclassified. medrobust
+# works from the raw data, and the mediator and outcome must be binary (0/1).
+sim_dm <- simulate_dm_data(
+  n = 500,
+  true_params = list(beta_AM = 0.405, theta_AY = 0.405, theta_MY = 0.405),
+  dm_params = list(sn0 = 0.85, sp0 = 0.85, psi_sn = 1.5, psi_sp = 1.0),
+  misclass_type = "exposure",
+  seed = 12345
+)
+
 bounds <- bound_ne(
-  data = mydata,
-  exposure = "X",
+  data = sim_dm@observed,
+  exposure = "A_star",
   mediator = "M",
   outcome = "Y",
-  confounders = "C",
+  confounders = "C1",
   misclassified_variable = "exposure",
   sensitivity_region = list(
     sn0_range    = c(0.80, 0.90),
     sp0_range    = c(0.80, 0.90),
     psi_sn_range = c(1.0, 2.0),
     psi_sp_range = c(1.0, 1.0)
-  )
+  ),
+  n_grid = 10
 )
 ```
 
@@ -232,8 +262,14 @@ bounds <- bound_ne(
 
 ``` r
 
-# Nonparametric bootstrap
-boot_result <- bootstrap_mediation(med_data, n_boot = 2000)
+# Parametric bootstrap of the indirect effect a * b
+boot_result <- bootstrap_mediation(
+  function(theta) theta[["a"]] * theta[["b"]],
+  method = "parametric",
+  mediation_data = med_data,
+  n_boot = 2000,
+  seed = 123
+)
 ```
 
 ## Ecosystem Design
@@ -257,30 +293,24 @@ Each package focuses on one methodological contribution:
 |----|----|----|
 | probmed | Effect sizes | [`pmed()`](https://data-wise.github.io/probmed/reference/pmed.html) |
 | RMediation | Confidence intervals | [`ci()`](https://data-wise.github.io/rmediation/reference/ci.html), [`medci()`](https://data-wise.github.io/rmediation/reference/medci.html), [`mbco()`](https://data-wise.github.io/rmediation/reference/mbco.html) |
-| medrobust | Sensitivity | [`bound_ne()`](https://data-wise.github.io/medrobust/reference/bound_ne.html) |
+| medrobust | Sensitivity to misclassification | [`bound_ne()`](https://data-wise.github.io/medrobust/reference/bound_ne.html) |
 | medsim | Simulation | [`medsim_run()`](https://data-wise.github.io/medsim/reference/medsim_run.html) |
+| missingmed | Missing data | See its [website](https://data-wise.github.io/missingmed/) |
 
 ### Type Safety
 
-All packages use S7 classes for type safety and validation:
+medfit stores its results in [S7](https://rconsortium.github.io/S7/)
+classes, which check their contents when they are created or changed.
+Use `@` to read a value:
 
 ``` r
 
-# MediationData validates input
-med_data <- MediationData(
-  a_path = 0.5,
-  b_path = 0.4,
-  c_prime = 0.1,
-  estimates = c(a = 0.5, b = 0.4, c_prime = 0.1),
-  vcov = matrix(c(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01), 3, 3)
-)
+S7::S7_inherits(med_data, MediationData)
+med_data@a_path
 ```
 
-## Next Steps
+## Package documentation
 
-- Read the [mediationverse
-  Workflow](https://Data-Wise.github.io/mediationverse/articles/mediationverse-workflow.md)
-  article for a complete analysis example
 - Explore individual package documentation:
   - [medfit](https://data-wise.github.io/medfit/)
   - [probmed](https://data-wise.github.io/probmed/)
@@ -318,6 +348,10 @@ sessionInfo()
 
     loaded via a namespace (and not attached):
      [1] compiler_4.6.2  fastmap_1.2.0   cli_3.6.6       tools_4.6.2
-     [5] htmltools_0.5.9 otel_0.3.0      yaml_2.3.12     rmarkdown_2.32
-     [9] knitr_1.52      jsonlite_2.0.0  xfun_0.62       digest_0.6.39
+     [5] htmltools_0.5.9 otel_0.3.0      yaml_2.3.12     rmarkdown_2.33
+     [9] knitr_1.53      jsonlite_2.1.0  xfun_0.64       digest_0.6.39
     [13] rlang_1.3.0     evaluate_1.0.5 
+
+**Next step:** run a complete analysis in four calls with [A First
+Analysis in Four
+Calls](https://Data-Wise.github.io/mediationverse/articles/first-analysis.md).

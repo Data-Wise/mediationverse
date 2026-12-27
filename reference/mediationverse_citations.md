@@ -47,7 +47,7 @@ mediationverse_citations()
 #> ── medfit ──
 #> 
 #> Tofighi D (2026). _medfit: Infrastructure for Mediation Model Fitting
-#> and Extraction_. R package version 0.19.0,
+#> and Extraction_. R package version 0.28.0,
 #> <https://data-wise.github.io/medfit/>.
 #> 
 #> MacKinnon D, Lockwood C, Williams J (2004). “Confidence Limits for the
@@ -73,22 +73,23 @@ mediationverse_citations()
 #> ── probmed ──
 #> 
 #> Tofighi D (2026). _probmed: Probabilistic Effect Sizes for Causal
-#> Mediation Analysis_. R package version 0.4.1, commit
-#> ab411df7f083e169dd4b56f264e867e4fd51e1c4,
+#> Mediation Analysis_. R package version 0.9.0, commit
+#> dc89be62bca0fc86caf4e0290805a99139a14e2c,
 #> <https://github.com/Data-Wise/probmed>.
 #> ── medrobust ──
 #> 
-#> Tofighi D (2025). _medrobust: Robust Causal Mediation Analysis Under
-#> Differential Misclassification_. R package version 0.4.4,
+#> Tofighi D (2026). _medrobust: Robust Causal Mediation Analysis Under
+#> Differential Misclassification_. R package version 0.5.0,
 #> <https://github.com/data-wise/medrobust>.
 #> 
-#> Tofighi D (2025). “Partial Identification of Causal Mediation Effects
-#> Under Differential Misclassification.” _Biostatistics_, *XX*, XXX-XXX.
+#> Tofighi D (2026). “A Semiparametric Bounding Framework for Causal
+#> Mediation Effects Under Differential Misclassification of the
+#> Mediator.” Manuscript in preparation.
 #> ── medsim ──
 #> 
 #> Tofighi D (2026). _medsim: Simulation Infrastructure for Mediation
-#> Analysis_. R package version 0.6.0, commit
-#> 0caced58c78b72e5d47c68c1261709ec974e219a,
+#> Analysis_. R package version 0.7.0, commit
+#> 0f8492e0620f1d6932b19319fd94730a7df3453b,
 #> <https://github.com/Data-Wise/medsim>.
 #> ℹ No citation available for: RMediation
 #> ℹ Not installed: missingmed
@@ -103,7 +104,7 @@ mediationverse_citations(style = "bibtex")
 #>   title = {{medfit}: Infrastructure for Mediation Model Fitting and Extraction},
 #>   author = {Davood Tofighi},
 #>   year = {2026},
-#>   note = {R package version 0.19.0},
+#>   note = {R package version 0.28.0},
 #>   url = {https://data-wise.github.io/medfit/},
 #> }
 #> 
@@ -156,7 +157,7 @@ mediationverse_citations(style = "bibtex")
 #>   title = {probmed: Probabilistic Effect Sizes for Causal Mediation Analysis},
 #>   author = {Davood Tofighi},
 #>   year = {2026},
-#>   note = {R package version 0.4.1, commit ab411df7f083e169dd4b56f264e867e4fd51e1c4},
+#>   note = {R package version 0.9.0, commit dc89be62bca0fc86caf4e0290805a99139a14e2c},
 #>   url = {https://github.com/Data-Wise/probmed},
 #> }
 #> ── medrobust ──
@@ -164,18 +165,16 @@ mediationverse_citations(style = "bibtex")
 #> @Manual{,
 #>   title = {medrobust: Robust Causal Mediation Analysis Under Differential Misclassification},
 #>   author = {Davood Tofighi},
-#>   year = {2025},
-#>   note = {R package version 0.4.4},
+#>   year = {2026},
+#>   note = {R package version 0.5.0},
 #>   url = {https://github.com/data-wise/medrobust},
 #> }
 #> 
-#> @Article{,
-#>   title = {Partial Identification of Causal Mediation Effects Under Differential Misclassification},
+#> @Unpublished{,
+#>   title = {A Semiparametric Bounding Framework for Causal Mediation Effects Under Differential Misclassification of the Mediator},
 #>   author = {Davood Tofighi},
-#>   journal = {Biostatistics},
-#>   year = {2025},
-#>   volume = {XX},
-#>   pages = {XXX--XXX},
+#>   year = {2026},
+#>   note = {Manuscript in preparation},
 #> }
 #> ── medsim ──
 #> 
@@ -183,7 +182,7 @@ mediationverse_citations(style = "bibtex")
 #>   title = {medsim: Simulation Infrastructure for Mediation Analysis},
 #>   author = {Davood Tofighi},
 #>   year = {2026},
-#>   note = {R package version 0.6.0, commit 0caced58c78b72e5d47c68c1261709ec974e219a},
+#>   note = {R package version 0.7.0, commit 0f8492e0620f1d6932b19319fd94730a7df3453b},
 #>   url = {https://github.com/Data-Wise/medsim},
 #> }
 #> ℹ No citation available for: RMediation

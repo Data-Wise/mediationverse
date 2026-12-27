@@ -1,8 +1,8 @@
 # mediationverse: Ecosystem for Mediation Analysis in R
 
 The mediationverse is a collection of R packages for mediation analysis.
-This meta-package loads all core packages with a single
-[`library()`](https://rdrr.io/r/base/library.html) command.
+This meta-package installs and attaches medfit, and helps you install,
+load, check and update the other members.
 
 ## Details
 
@@ -17,7 +17,8 @@ The mediationverse includes the following packages:
 
 - **RMediation**: Confidence intervals (DOP, MBCO, MC methods)
 
-- **medrobust**: Sensitivity analysis for unmeasured confounding
+- **medrobust**: Sensitivity analysis for a misclassified treatment or
+  mediator
 
 - **medsim**: Simulation infrastructure for mediation research
 
@@ -26,9 +27,12 @@ The mediationverse includes the following packages:
 
 ### Installation
 
-Install all packages at once:
+Install mediationverse and medfit from r-universe:
 
-    install.packages("mediationverse")
+    install.packages(
+      "mediationverse",
+      repos = c("https://data-wise.r-universe.dev", "https://cloud.r-project.org")
+    )
 
 Or install development versions from GitHub:
 
@@ -36,9 +40,15 @@ Or install development versions from GitHub:
 
 ### Usage
 
-Load all packages:
+Attach medfit, the foundation package:
 
     library(mediationverse)
+
+Attach the other members with
+[`library()`](https://rdrr.io/r/base/library.html) as you need them, or
+attach every installed member at once:
+
+    mediationverse_attach_all()
 
 Check installed packages:
 
