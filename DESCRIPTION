@@ -7,10 +7,10 @@ Authors@R: person("Davood", "Tofighi",
     role = c("aut", "cre"),
     comment = c(ORCID = "0000-0001-8523-7776"))
 Maintainer: Davood Tofighi <dtofighi@gmail.com>
-Description: A meta-package that loads the core packages in the mediation
-    analysis ecosystem: 'medfit' (infrastructure) and 'RMediation'
-    (confidence intervals). This package simplifies installation and provides
-    a unified entry point for mediation analysis in R. Inspired by the
+Description: A meta-package for the mediation analysis ecosystem. Attaches
+    'medfit' (model fitting and inference) and helps install, load, check and
+    update the optional members, such as 'RMediation' (confidence intervals)
+    and 'probmed' (effect size). Inspired by the
     'tidyverse' and 'easystats' ecosystems.
 License: GPL (>= 3)
 URL: https://Data-Wise.github.io/mediationverse/, https://github.com/Data-Wise/mediationverse

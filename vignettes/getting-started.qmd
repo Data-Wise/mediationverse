@@ -14,7 +14,7 @@ execute:
 
 - Install the meta-package with `pak::pak("data-wise/mediationverse")`.
 - `library(mediationverse)` attaches only `medfit`; load the other packages when you need them.
-- `mediationverse_sitrep()` shows what is installed and current.
+- `mediationverse_sitrep()` shows what is installed; add `updates = TRUE` to see what is out of date.
 - The core workflow is fit, extract, then choose an analysis (interval, effect size, sensitivity, bootstrap).
 :::
 

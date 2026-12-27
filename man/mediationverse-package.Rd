@@ -7,7 +7,8 @@
 \title{mediationverse: Ecosystem for Mediation Analysis in R}
 \description{
 The mediationverse is a collection of R packages for mediation analysis.
-This meta-package loads all core packages with a single \code{library()} command.
+This meta-package installs and attaches medfit, and helps you install, load,
+check and update the other members.
 }
 \details{
 \subsection{Core Packages}{
@@ -41,9 +42,15 @@ Or install development versions from GitHub:
 
 \subsection{Usage}{
 
-Load all packages:
+Attach medfit, the foundation package:
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{library(mediationverse)
+}\if{html}{\out{</div>}}
+
+Attach the other members with \code{library()} as you need them, or attach every
+installed member at once:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{mediationverse_attach_all()
 }\if{html}{\out{</div>}}
 
 Check installed packages:

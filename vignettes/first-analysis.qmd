@@ -101,8 +101,8 @@ if (requireNamespace("probmed", quietly = TRUE)) {
 
 ## Where to go next
 
-- `mediationverse_sitrep()` shows which of these packages are installed and
-  current; `mediationverse_news()` shows what changed in each.
+- `mediationverse_sitrep()` shows which of these packages are installed (add
+  `updates = TRUE` to see which are out of date); `mediationverse_news()` shows what changed in each.
 - Assumptions (sequential ignorability, positivity, consistency) still apply;
   none of the four calls checks them.
 

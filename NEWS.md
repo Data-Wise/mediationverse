@@ -14,12 +14,13 @@ and medrobust are correct. No function changed. Distributed through GitHub and r
 * New website home page with a worked example, package badges and a Release/Dev switch. The site now follows the shared
   Yazd stylesheet.
 * Articles open with a short summary, a time estimate and one next step.
-* The `mediationverse_update()` and package help pages no longer describe CRAN's medfit as outdated, and show how to
-  install from r-universe.
+* The `mediationverse_update()` help page no longer describes CRAN's medfit as outdated. The package help page shows how
+  to install from r-universe, and says that `library(mediationverse)` attaches medfit only.
+* The README workflow diagram names `RMediation::ci()`, which accepts a medfit result, instead of `medci()`, which does not.
 
 ## Internal
 
-* A new CI check runs the code shown in the README, home page and articles on every pull request and once a week.
+* A new CI check runs the code shown in the README, home page and tutorial articles on every pull request and once a week.
 
 # mediationverse 0.5.0
 
